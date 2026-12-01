@@ -73,7 +73,8 @@ def format_elapsed(seconds: float) -> str:
 
 def runner(heuristica_name, arq, file, ite: int = None, ants: int = 20, evapor=0.1, k=3, worst=False, elitist=False,
            num_populations=5, total_iters=100, AG=False, alpha=1.0, beta=2.0, patience=None, seed=None,
-           ag_generations=1, save_routes=False, fleet_limit=True):
+           ag_generations=1, save_routes=False, fleet_limit=True, granular=None, time_limit=None,
+           ls_iters=None, cost_scale=None):
     """Solve one instance (optional GA seed + ACO). Returns the CSV row; also appends it to `arq` if given."""
     if seed is None:
         seed = random.randrange(2 ** 31)
@@ -82,7 +83,10 @@ def runner(heuristica_name, arq, file, ite: int = None, ants: int = 20, evapor=0
     if ite is None:
         ite = 100
 
-    cvrp = CVRP(str(file))
+    cvrp = CVRP(str(file), cost_scale=cost_scale)
+    if granular is None:
+        # Full neighborhood scans are fine (and validated) up to ~200 nodes; beyond that use candidate lists
+        granular = 0 if cvrp.n <= 200 else 30
     heuristicas = Heuristicas(cvrp, plot=False)
     name = os.path.basename(str(file))
     print("Start :" + name)
@@ -99,26 +103,29 @@ def runner(heuristica_name, arq, file, ite: int = None, ants: int = 20, evapor=0
 
     cost, routes, interacao = heuristicas.ant_colony(sol=transformation, ite=ite, ants=ants, k=k, worst=worst,
                                                      elitist=elitist, evapor=evapor, alpha=alpha, beta=beta,
-                                                     patience=patience,
-                                                     max_vehicles=cvrp.max_vehicles if fleet_limit else None)
+                                                     patience=patience, ls_iters=ls_iters,
+                                                     max_vehicles=cvrp.max_vehicles if fleet_limit else None,
+                                                     granular=granular or None, time_limit=time_limit)
     fim = time.time()
     print("Finalizado " + name)
     for route in routes:
         print("Rotas: ", route, " Custo: ", cvrp.route_one_cost(route))
 
-    cost_result = cvrp.route_cost(routes)
+    # Report the cost in the original distance unit (integer for TSPLIB-rounded instances)
+    cost_result = cvrp.route_cost(routes) if cvrp.cost_scale == 1 else round(cvrp.real_cost(routes), 3)
     optimal_value = cvrp.optimal_value
     if optimal_value is not None:
         desvio = statistics.stdev([cost_result, optimal_value])
         gap = round(100.0 * (cost_result - optimal_value) / optimal_value, 2)
         # Known optima in .sol files are integers for EUC_2D-rounded instances (A, B); some sets (Li) use real costs
         within_fleet = cvrp.max_vehicles is None or len(routes) <= cvrp.max_vehicles
-        reached = "Sim" if cost_result <= optimal_value and within_fleet else "Não"
+        # Relative tolerance absorbs fixed-point rounding of real-valued distances
+        reached = "Sim" if cost_result <= optimal_value * (1 + 1e-5) and within_fleet else "Não"
     else:
         optimal_value, desvio, gap, reached = "", "", "", ""
     row = [heuristica_name, name, len(routes), cost_result, format_elapsed(fim - inicio), interacao,
            optimal_value, desvio, gap, reached, seed]
-    if save_routes and save_best_routes(cvrp, name, routes, cost_result):
+    if save_routes and save_best_routes(cvrp, name, routes, cvrp.route_cost(routes)):
         print("Rotas salvas em arq_sol/" + name + ".result")
     if arq:
         cria_csv(row[0], arq, *row[1:])
@@ -184,6 +191,14 @@ if __name__ == '__main__':
     parser.add_argument("--workers", type=int, default=1, help="Instâncias processadas em paralelo")
     parser.add_argument("--no_fleet_limit", action="store_true",
                         help="Não prioriza soluções com até k veículos (k do nome da instância, ex.: -k7)")
+    parser.add_argument("--granular", type=int, default=None,
+                        help="Vizinhos mais próximos por cliente na construção e na busca local "
+                             "(padrão: 0 = varredura completa se n ≤ 200, senão 30)")
+    parser.add_argument("--ls_iters", type=int, default=None,
+                        help="Rodadas da Busca Tabu na melhor formiga (padrão: min(max(2, n/10), 8))")
+    parser.add_argument("--time_limit", type=float, default=None, help="Limite de tempo do ACO por instância (s)")
+    parser.add_argument("--cost_scale", type=int, default=None,
+                        help="Escala do custo inteiro (padrão: 1 se coordenadas inteiras, senão 1000)")
     parser.add_argument("--save_routes", action="store_true",
                         help="Salva a melhor rota em arq_sol/<instancia>.result (só se melhor que a existente)")
     parser.add_argument("--output", type=str, default=None, help="CSV de saída (padrão: analise/analise_Ant_*.csv)")
@@ -200,7 +215,8 @@ if __name__ == '__main__':
                   elitist=args.elitist, num_populations=args.num_populations, total_iters=args.total_iters,
                   AG=args.AG, alpha=args.alpha, beta=args.beta, patience=args.patience, seed=args.seed,
                   ag_generations=args.ag_generations, save_routes=args.save_routes,
-                  fleet_limit=not args.no_fleet_limit)
+                  fleet_limit=not args.no_fleet_limit, granular=args.granular, time_limit=args.time_limit,
+                  ls_iters=args.ls_iters, cost_scale=args.cost_scale)
 
     if args.workers <= 1:
         for file in files:

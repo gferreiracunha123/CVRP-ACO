@@ -9,11 +9,16 @@ código, isso é dito explicitamente.
 - Todos os veículos têm capacidade `q`. O número de veículos não é uma restrição rígida; quando a
   instância indica a frota (`-kN` no nome, `CVRP.max_vehicles`), o ACO **prioriza** soluções com até N
   rotas (ver §4). O ótimo conhecido do CVRPLIB assume no máximo N rotas.
-- Distância (ACO): euclidiana arredondada para o inteiro mais próximo (`cvrp.py:27`).
+- Distância (ACO): `rint(euclidiana · cost_scale)`, inteira. `cost_scale = 1` (convenção TSPLIB
+  `EUC_2D`) quando todas as coordenadas são inteiras (A, B); senão `1000` (ponto fixo com 3 casas),
+  pois conjuntos como Li publicam ótimos com distâncias reais. O CSV reporta `custo / cost_scale`.
 - Custo de uma rota `[0, c1..ck]`: soma das arestas consecutivas **mais** o retorno `ck→0`
   (`cvrp.py:103-113`, índice `i-1` fecha o ciclo). Custo total = `floor` da soma.
-- Viabilidade (`CVRP.is_feasible`): carga de cada rota ≤ `q`; cada cliente visitado exatamente uma
-  vez. Não verifica se a rota começa no depósito.
+- Comprimento máximo por rota (DVRP): quando a instância tem limite (`DISTANCE` no `.vrp` ou
+  `route_length_limits.csv` na pasta do conjunto — caso do Li), o comprimento fechado de cada rota
+  deve ser ≤ limite. A e B não têm limite.
+- Viabilidade (`CVRP.is_feasible`): carga de cada rota ≤ `q`; comprimento ≤ limite (se houver); cada
+  cliente visitado exatamente uma vez. Não verifica se a rota começa no depósito.
 
 ## 2. Orquestração (`main.runner`)
 
@@ -60,10 +65,26 @@ Parâmetros: `ite` (máx. iterações), `ants`, `evapor` (ρ, 0,1), `k` (3), `wo
   carga restante; só então voltam ao depósito.
 - Próximo nó por roleta com peso `τ[v,i]^alpha · (1/c[v,i])^beta` (distâncias 0 tratadas como 1).
 
+### Restrição de comprimento na busca
+
+Com limite `L`: a construção só considera clientes `i` com `comprimento atual + c[v,i] + c[i,0] ≤ L`;
+swap e replace mantêm o comprimento de cada rota e rejeitam movimentos que o excedam; 2-opt*
+recalcula o comprimento das duas rotas novas antes de aceitar; 2-opt/3-opt intra-rota só encurtam.
+Sem limite, nenhuma verificação extra é feita (resultados de A e B idênticos).
+
+### Listas de candidatos (instâncias grandes)
+
+Com `granular = K` (automático: K = 30 se n > 200): a construção sorteia só entre os K clientes
+mais próximos do nó atual que ainda cabem (se nenhum, entre todos), e o VND usa as versões
+granulares de swap, replace e 2-opt*, que só avaliam pares (cliente, um de seus K vizinhos).
+Com n ≤ 200 o padrão é a varredura completa, e os resultados de A e B não mudam.
+
 ### Busca local
 
 - Toda formiga: `VND` (ordem aleatória de `swap`, `replace`, `two_opt_star`, `intra_route` com 2-opt
   e 3-opt; primeira melhoria; remove rotas vazias).
+- `intra_route` guarda as rotas que já são ótimo local de 2-opt/3-opt e não as reprocessa (exato:
+  os dois movimentos são determinísticos).
 - Melhor formiga da iteração: `tabu_search(ls_iters, k, tenure, reset_factor=1.01)`:
   - `_shake` destrói `min(k, nº de rotas)` rotas aleatórias (viram tabu com o custo atual) e recria
     cada cliente como rota trivial `[0, i]`; em seguida, `VND`;
@@ -88,7 +109,8 @@ Não é garantido encontrar solução com ≤ N rotas; nesse caso a melhor encon
 
 ### Critério de parada
 
-Para após `ite` iterações ou `patience` iterações seguidas sem melhorar o melhor custo.
+Para após `ite` iterações, `patience` iterações seguidas sem melhorar o melhor custo, ou ao
+exceder `time_limit` segundos (verificado após cada formiga e ao fim de cada iteração).
 Retorna `(melhor_custo, melhores_rotas, índice da última iteração executada)`.
 
 ### Reprodutibilidade

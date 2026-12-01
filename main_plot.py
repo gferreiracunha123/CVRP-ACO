@@ -49,6 +49,6 @@ if __name__ == '__main__':
             for language in ("pt", "in"):
                 cvrp.plot(routes=routes, clear_edges=True, stop=False, nome=vrp_name, language=language,
                           sleep_time=0, ext=args.ext)
-            print(f"Plot {vrp_name}: custo {cvrp.route_cost(routes)}")
+            print(f"Plot {vrp_name}: custo {cvrp.real_cost(routes)}")
         except (OSError, ValueError, SyntaxError, IndexError) as e:
             print(f"Erro plot {fold}: {e!r}")

@@ -1,3 +1,4 @@
+import csv
 import os
 import random
 import re
@@ -24,10 +25,27 @@ class CVRP:
 
     @property
     def c(self) -> np.ndarray:
-        """Integer cost matrix: Euclidean distance rounded to nearest int (TSPLIB EUC_2D)."""
+        """Integer cost matrix: rint(Euclidean distance * cost_scale).
+
+        cost_scale = 1 is the TSPLIB EUC_2D convention (A, B sets); a larger scale keeps real-valued
+        distances as fixed point (e.g. 1000 -> 0.001 precision), so all search arithmetic stays exact."""
         if self._c is None:
-            self._c = np.rint(squareform(pdist(self.coord))).astype(np.int64)
+            self._c = np.rint(squareform(pdist(self.coord)) * self.cost_scale).astype(np.int64)
         return self._c
+
+    _neighbors = {}
+
+    def neighbors(self, k: int) -> np.ndarray:
+        """Array [n, k]: for each node, its k nearest customers (depot and the node itself excluded)."""
+        if k not in self._neighbors:
+            order = np.argsort(self.c, axis=1, kind='stable')
+            k = min(k, self.n - 2)
+            nb = np.empty((self.n, k), dtype=np.int64)
+            for v in range(self.n):
+                row = order[v]
+                nb[v] = row[(row != v) & (row != 0)][:k]
+            self._neighbors = {**self._neighbors, k: nb}
+        return self._neighbors[min(k, self.n - 2)]
 
     @property
     def cl(self) -> list:
@@ -39,7 +57,7 @@ class CVRP:
     def __str__(self):
         return self.info['NAME']
 
-    def __init__(self, path: str):
+    def __init__(self, path: str, cost_scale: int = None, max_route_length: float = None):
 
         assert os.path.exists(path), path + ' - arquivo não existe.'
         problem = tsplib95.load(path)
@@ -48,10 +66,38 @@ class CVRP:
         self.coord = np.array(list(problem.node_coords.values()))
         self.d = np.array(list(problem.demands.values()))
         self.dl = self.d.tolist()
+        # Integer coordinates -> TSPLIB rounding (scale 1); real coordinates -> fixed point with 3 decimals
+        if cost_scale is None:
+            cost_scale = 1 if np.all(self.coord == np.round(self.coord)) else 1000
+        self.cost_scale = int(cost_scale)
         self.optimal_value = self.read_optimal_value(path)
+        if self.optimal_value is None:
+            # Some sets (e.g. Li_30) only state the best known cost as a bare number in COMMENT
+            try:
+                self.optimal_value = float(str(problem.comment).strip())
+            except (TypeError, ValueError):
+                pass
+        # Maximum length (distance) per route: explicit argument > DISTANCE in the .vrp >
+        # route_length_limits.csv next to the instance (Li set: the files omit it). None = unconstrained.
+        if max_route_length is None:
+            max_route_length = getattr(problem, 'distance', None) or self.read_route_length_limit(path, problem.name)
+        self.max_length = float(max_route_length) if max_route_length else None
+        self.max_length_scaled = int(round(self.max_length * self.cost_scale)) if self.max_length else None
         # Fleet size of CVRPLIB benchmarks ("-k<N>" in the name); the known optimum assumes at most N routes
         match = re.search(r'-k(\d+)', os.path.basename(path))
         self.max_vehicles = int(match.group(1)) if match else None
+
+    @staticmethod
+    def read_route_length_limit(path: str, name: str):
+        """Look up `name` in route_length_limits.csv (columns: name, ..., max_route_length) beside the instance."""
+        table = os.path.join(os.path.dirname(path), 'route_length_limits.csv')
+        if not os.path.exists(table):
+            return None
+        with open(table, newline='', encoding='utf-8') as f:
+            for row in csv.DictReader(f):
+                if row.get('name') == name and row.get('max_route_length'):
+                    return float(row['max_route_length'])
+        return None
 
     @staticmethod
     def read_optimal_value(path: str):
@@ -144,6 +190,10 @@ class CVRP:
                 total_cost += c[route[i - 1]][route[i]]
         return int(total_cost)
 
+    def real_cost(self, routes) -> float:
+        """Cost in the original distance unit (route_cost / cost_scale)."""
+        return self.route_cost(routes) / self.cost_scale
+
     def route_one_cost(self, routesAux):
         return self.route_cost([routesAux])
 
@@ -163,5 +213,9 @@ class CVRP:
         if min(count[1:]) < 1:
             print("Cliente não visitado")
             return False
+        if self.max_length_scaled is not None:
+            if max(self.route_cost([r]) for r in routes) > self.max_length_scaled:
+                print("Comprimento máximo de rota violado")
+                return False
 
         return True

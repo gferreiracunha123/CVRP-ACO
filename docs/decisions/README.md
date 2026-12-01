@@ -28,6 +28,7 @@ Efeito em resultados, compatibilidade com CSVs anteriores, trabalho futuro.
 | Nº | Título | Status |
 |---|---|---|
 | [0001](0001-aco-otimizacao-desempenho-precisao.md) | Otimização de desempenho e precisão do ACO | aceita |
+| [0002](0002-instancias-grandes-li.md) | Suporte às instâncias grandes (Li): ponto fixo, limite de comprimento, listas de candidatos | aceita |
 
 ## Decisões implícitas identificadas no código (não registradas, [não confirmado] pelo autor)
 
