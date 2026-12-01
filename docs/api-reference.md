@@ -5,50 +5,66 @@ a linha de comando e as classes Python.
 
 ## CLI — `main.py`
 
-| Argumento | Tipo / padrão | Efeito real |
+| Argumento | Tipo / padrão | Efeito |
 |---|---|---|
-| `--ite` | int / `None` | iterações do ACO; se omitido vira 2 e força `ants=20` |
-| `--ants` | int / 20 | formigas por iteração (ignorado se `--ite` omitido) |
-| `--evapor` | float / 0.1 | taxa de evaporação (sem efeito: ver business-rules §4) |
-| `-k` | int / 3 | nº de rotas destruídas no `_shake` e nº de soluções reforçadas |
-| `--worst` | flag | reforço negativo da pior solução (sem efeito) |
-| `--elitist` | flag | reforço da melhor global (sem efeito) |
-| `--AG` | flag | **só** altera o nome do CSV (`ACO` × `AG_ACO`); o AG roda sempre |
+| `--ite` | int / 100 | máximo de iterações do ACO |
+| `--ants` | int / 20 | formigas por iteração |
+| `--evapor` | float / 0.1 | taxa de evaporação ρ |
+| `-k` | int / 3 | formigas que reforçam (ranking) e rotas destruídas no shake |
+| `--worst` | flag | evaporação extra nas arestas da pior formiga |
+| `--elitist` | flag | a melhor solução global também reforça |
+| `--alpha` / `--beta` | float / 1.0 / 2.0 | expoentes do feromônio e da heurística 1/distância |
+| `--patience` | int / `max(10, ite/3)` | iterações sem melhora até parar |
+| `--AG` | flag | gera solução inicial com o AG |
 | `--num_populations` | int / 5 | populações do AG |
-| `--total_iters` | int / 100 | escala da penalidade do AG (não é critério de parada) |
+| `--total_iters` | int / 100 | escala da penalidade do AG |
+| `--ag_generations` | int / 1 | gerações executadas pelo AG |
 | `--file` | str / `''` | filtro por substring no caminho da instância |
+| `--dataset` | uma ou mais pastas / `dataset` | onde procurar `.vrp` (na pasta e em subpastas imediatas) |
+| `--seed` | int / aleatória | semente (registrada no CSV) |
+| `--workers` | int / 1 | instâncias em paralelo (processos) |
+| `--no_fleet_limit` | flag | não prioriza soluções com até k rotas (k do `-kN` no nome) |
+| `--save_routes` | flag | grava a melhor rota em `arq_sol/<instancia>.vrp.result`, só se melhor que a existente |
+| `--output` | caminho / `analise/analise_Ant_<ACO\|AG_ACO>_<timestamp>.csv` | CSV de saída |
 
 Saída: um CSV novo em `analise/` por execução, prints no stdout.
 
 ## CLI — `main_plot.py`
 
-Sem argumentos. Plota cada `arq_sol/*Li*.result` em `images/pt` e `images/in`. Atualmente falha
-(silenciosamente) porque procura as instâncias em `dataset/Vrp-Set-Li/`, que não existe mais.
+`python main_plot.py [--dataset DIR ...] [--filter TEXTO] [--ext png|svg]`
+
+Para cada `arq_sol/*.result` (filtrado por substring), encontra a instância nas pastas de `--dataset`
+(padrão: `dataset/Vrp-Set-A` e todas as `Vrp-Set-*` da raiz) e grava `images/pt/<instancia>.<ext>` e
+`images/in/<instancia>.<ext>` (padrão `png`, como as imagens existentes).
 
 ## Classes e funções principais
 
 ### `cvrp.CVRP(path: str)`
-- Atributos: `n`, `q`, `coord: ndarray[n,2]`, `d: ndarray[n]`, `c: np.matrix` (lazy, arredondada),
-  `optimal_value` (= 0).
+- Atributos: `n`, `q`, `coord: ndarray[n,2]`, `d: ndarray[n]`, `dl: list`, `c: ndarray[int]` (lazy,
+  arredondada), `cl: list[list[int]]` (mesma matriz em listas, para laços quentes),
+  `optimal_value: float | None` (lido do `.sol`), `max_vehicles: int | None` (`-kN` do nome).
+- `read_optimal_value(path) -> float | None` (estático).
 - `route_cost(routes: list[list[int]]) -> int`, `route_one_cost(route) -> int`
 - `is_feasible(routes) -> bool` (imprime o motivo)
 - `plot(routes=None, edges=None, clear_edges=True, stop=True, sleep_time=0.01, nome=None, language="pt")`
-  — com `routes=None` lança `NameError` (`colors` indefinido).
+
+### `main.runner(heuristica_name, arq, file, ..., alpha, beta, patience, seed, ag_generations) -> list`
+Resolve uma instância e devolve a linha do CSV (grava em `arq` se informado).
 
 ### `heuristicas.Heuristicas(cvrp: CVRP, plot=False)`
-- `ant_colony(sol, ite, ants, evapor=0.1, k=1, worst=False, elitist=False) -> (cost, routes, last_iter)`
+- `ant_colony(sol, ite, ants, evapor=0.1, k=1, worst=False, elitist=False, alpha=1.0, beta=2.0, patience=None, ls_iters=None, tenure=10, max_vehicles=None) -> (cost, routes, last_iter)`
 - `tabu_search(ite, k, tenure, reset_factor=1.05, cost=None, sol=None) -> (cost, sol)`
 - `VND(sol, cost=None) -> (cost, sol)`
 - Vizinhanças `swap`, `replace`, `two_opt_star`, `intra_route`: `(route, cost) -> (changed, cost)`,
   **modificam `route` in-place** e fazem `assert is_feasible`.
 
 ### `tsp.two_opt(route, mat)`, `tsp.three_opt(route, mat) -> bool`
-In-place; retornam se houve mudança.
+In-place; `mat` é a matriz em listas (`cvrp.cl`); retornam se houve mudança.
 
 ### AG
 - `CVRPInfo(data_file, debug=False)` — instância 1-based.
 - `CVRPAdvancedGA(info, num_populations, total_iters)` — `.step() -> Solution`, `.best_solution`.
-- `CVRPRunnerAg(algorithm, iterations).run() -> Solution | None` (ver bug do laço em business-rules §3).
+- `CVRPRunnerAg(algorithm, iterations).run() -> Solution | None`.
 - `Route.cast_list_int() -> list[int]`.
 
 ### `assignment.assignment(C: np.matrix) -> (dcost, x, v, u)`
