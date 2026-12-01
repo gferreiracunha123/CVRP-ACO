@@ -1,0 +1,38 @@
+# Registro de decisões (ADR)
+
+Cada decisão relevante vira um arquivo `NNNN-titulo-curto.md` nesta pasta. São obrigatórias para
+mudanças que alterem **resultados experimentais** (parâmetros, operadores, critérios de parada,
+métricas) ou a estrutura do projeto. Mudanças grandes podem ser planejadas antes via OpenSpec
+(`openspec/changes/`) e a ADR referencia o change.
+
+## Modelo
+
+```markdown
+# NNNN — Título
+
+- Status: proposta | aceita | substituída por NNNN
+- Data: AAAA-MM-DD
+
+## Contexto
+O problema e as restrições.
+
+## Decisão
+O que foi decidido.
+
+## Consequências
+Efeito em resultados, compatibilidade com CSVs anteriores, trabalho futuro.
+```
+
+## Índice
+
+| Nº | Título | Status |
+|---|---|---|
+| — | nenhuma registrada ainda | — |
+
+## Decisões implícitas identificadas no código (não registradas, [não confirmado] pelo autor)
+
+- Leitura de instâncias via `tsplib95`; depósito = primeiro nó.
+- Distâncias do ACO arredondadas ao inteiro (convenção TSPLIB `EUC_2D`); AG usa distâncias float.
+- Hibridização: AG gera solução inicial para o ACO; cada formiga é refinada por Busca Tabu + VND.
+- Paralelismo das formigas com threads.
+- Resultados experimentais versionados no repositório (`analise/`, `arq_sol/`, `images/`).
