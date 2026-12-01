@@ -28,6 +28,13 @@ Formato CVRPLIB: linhas `Route #i: c1 c2 ...` (clientes 1-based, sem depósito) 
 Lidos por `CVRP.read_optimal_value` (linha `Cost N`) para preencher `Valor Otimo` e `Gap (%)`.
 Prefixos de ordem no nome do `.vrp` são removidos na busca (`1-Li_21.vrp` → `Li_21.sol`).
 
+### Limites de comprimento de rota — `Vrp-Set-Li/route_length_limits.csv`
+
+Os `.vrp` do conjunto Li não trazem o campo `DISTANCE`, mas as instâncias têm comprimento máximo
+por rota. A tabela (`name, capacity, max_route_length, source`) foi extraída da tese de F. Li (2005,
+Univ. of Maryland, hdl.handle.net/1903/2824), páginas indicadas na coluna `source`. As capacidades
+conferem com os `.vrp` e todas as rotas das soluções `.sol` respeitam os limites.
+
 ### Localização
 
 `main.py --dataset <pasta> [<pasta> ...]` lê os `.vrp` da pasta e das subpastas imediatas
@@ -44,13 +51,13 @@ Uma linha por instância (`main.runner`). Com `--workers > 1`, as linhas saem em
 | `Algoritmo` | `ACO` ou `AG_ACO` |
 | `Nome` | nome do arquivo `.vrp` |
 | `qnt Veiculos` | nº de rotas da melhor solução |
-| `custo` | `CVRP.route_cost` da melhor solução (inteiro) |
+| `custo` | custo da melhor solução na unidade original (inteiro com `cost_scale = 1`; 3 casas caso contrário) |
 | `Tempo` | `HH:MM:SS` do processamento da instância (inclui AG) |
 | `iteracao` | índice (0-based) da última iteração do ACO executada |
 | `Valor Otimo` | `Cost` do `.sol` (vazio se não houver) |
 | `Desvio padrão` | `statistics.stdev([custo, ótimo])` (mesma fórmula dos CSVs antigos) |
 | `Gap (%)` | `100·(custo − ótimo)/ótimo`, 2 casas |
-| `Otimo atingido` | `Sim` se `custo ≤ ótimo` **e** `rotas ≤ k` (frota do nome); `Não` caso contrário; vazio sem `.sol` |
+| `Otimo atingido` | `Sim` se `custo ≤ ótimo·(1+10⁻⁵)` **e** `rotas ≤ k` (frota do nome); `Não` caso contrário; vazio sem `.sol` |
 | `Semente` | semente usada |
 
 Os CSVs versionados em `analise/` têm colunas diferentes (ótimo preenchido, colunas extras) e foram

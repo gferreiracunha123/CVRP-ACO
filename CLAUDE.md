@@ -55,14 +55,17 @@ python main.py --dataset dataset/Vrp-Set-A Vrp-Set-B --elitist --seed 1 --worker
 python main.py --file A-n36-k5 --AG --num_populations 1 --elitist   # com solução inicial do AG
 python main.py --dataset dataset/Vrp-Set-A Vrp-Set-B --elitist --save_routes  # guarda a melhor rota
 python main_plot.py --filter A-n   # gráficos PNG em images/pt e images/in
+# instâncias grandes (Li, 560–1200 nós): ver ADR 0002
+python main.py --dataset Vrp-Set-Li --granular 30 --beta 4 --ants 10 --ite 1000 --patience 60 --time_limit 600 --elitist --save_routes --workers 6
 ```
 
 - `--dataset` aceita várias pastas (padrão `dataset`); `--file` filtra por **substring** do caminho.
 - `--ite` (padrão 100) é o máximo de iterações; `--patience` para por estagnação.
 - `--seed` torna a execução reprodutível; `--workers` paraleliza **entre instâncias**.
 - CSV traz `Valor Otimo` (lido do `.sol`), `Gap (%)` e `Semente`.
-- A e B (31–80 nós) levam ~10–40 s por instância. Li e X levam bem mais (ainda não medidos com a
-  versão nova; a antiga levou ~9h na Li_22).
+- A e B (31–80 nós) levam ~1–30 s por instância. Li usa `--time_limit` (10 min por instância).
+- Li: custo em ponto fixo (×1000, distâncias reais) e comprimento máximo por rota lido de
+  `Vrp-Set-Li/route_length_limits.csv` (os `.vrp` não trazem `DISTANCE`).
 
 ## Testes
 

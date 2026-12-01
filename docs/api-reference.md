@@ -23,6 +23,10 @@ a linha de comando e as classes Python.
 | `--dataset` | uma ou mais pastas / `dataset` | onde procurar `.vrp` (na pasta e em subpastas imediatas) |
 | `--seed` | int / aleatória | semente (registrada no CSV) |
 | `--workers` | int / 1 | instâncias em paralelo (processos) |
+| `--granular` | int / auto | vizinhos mais próximos por cliente na construção e na busca local; `0` = varredura completa (auto: 0 se n ≤ 200, senão 30) |
+| `--ls_iters` | int / `min(max(2, n/10), 8)` | rodadas da Busca Tabu na melhor formiga |
+| `--time_limit` | float / sem limite | segundos de ACO por instância (checado entre formigas) |
+| `--cost_scale` | int / auto | escala do custo inteiro: 1 se coordenadas inteiras (TSPLIB), senão 1000 (3 casas) |
 | `--no_fleet_limit` | flag | não prioriza soluções com até k rotas (k do `-kN` no nome) |
 | `--save_routes` | flag | grava a melhor rota em `arq_sol/<instancia>.vrp.result`, só se melhor que a existente |
 | `--output` | caminho / `analise/analise_Ant_<ACO\|AG_ACO>_<timestamp>.csv` | CSV de saída |
@@ -42,7 +46,11 @@ Para cada `arq_sol/*.result` (filtrado por substring), encontra a instância nas
 ### `cvrp.CVRP(path: str)`
 - Atributos: `n`, `q`, `coord: ndarray[n,2]`, `d: ndarray[n]`, `dl: list`, `c: ndarray[int]` (lazy,
   arredondada), `cl: list[list[int]]` (mesma matriz em listas, para laços quentes),
-  `optimal_value: float | None` (lido do `.sol`), `max_vehicles: int | None` (`-kN` do nome).
+  `optimal_value: float | None` (lido do `.sol`; senão do `COMMENT` se for só um número),
+  `max_vehicles: int | None` (`-kN` do nome), `cost_scale: int`.
+- `CVRP(path, cost_scale=None, max_route_length=None)`; `max_length` / `max_length_scaled`
+  (limite de comprimento por rota, None se não houver); `read_route_length_limit(path, name)`; `neighbors(k) -> ndarray[n, k]` (k clientes mais próximos);
+  `real_cost(routes) -> float` (custo na unidade original).
 - `read_optimal_value(path) -> float | None` (estático).
 - `route_cost(routes: list[list[int]]) -> int`, `route_one_cost(route) -> int`
 - `is_feasible(routes) -> bool` (imprime o motivo)
@@ -52,7 +60,9 @@ Para cada `arq_sol/*.result` (filtrado por substring), encontra a instância nas
 Resolve uma instância e devolve a linha do CSV (grava em `arq` se informado).
 
 ### `heuristicas.Heuristicas(cvrp: CVRP, plot=False)`
-- `ant_colony(sol, ite, ants, evapor=0.1, k=1, worst=False, elitist=False, alpha=1.0, beta=2.0, patience=None, ls_iters=None, tenure=10, max_vehicles=None) -> (cost, routes, last_iter)`
+- `ant_colony(sol, ite, ants, evapor=0.1, k=1, worst=False, elitist=False, alpha=1.0, beta=2.0, patience=None, ls_iters=None, tenure=10, max_vehicles=None, granular=None, time_limit=None) -> (cost, routes, last_iter)`
+- `set_granular(k)`; vizinhanças granulares `swap_granular`, `replace_granular`, `two_opt_star_granular`
+  (mesmo contrato das vizinhanças completas)
 - `tabu_search(ite, k, tenure, reset_factor=1.05, cost=None, sol=None) -> (cost, sol)`
 - `VND(sol, cost=None) -> (cost, sol)`
 - Vizinhanças `swap`, `replace`, `two_opt_star`, `intra_route`: `(route, cost) -> (changed, cost)`,
