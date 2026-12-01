@@ -20,12 +20,21 @@ class CVRP:
         return self._graph
 
     _c = None
+    _cl = None
 
     @property
-    def c(self):
+    def c(self) -> np.ndarray:
+        """Integer cost matrix: Euclidean distance rounded to nearest int (TSPLIB EUC_2D)."""
         if self._c is None:
-            self._c = np.round(np.matrix(data=squareform(pdist(self.coord))))
+            self._c = np.rint(squareform(pdist(self.coord))).astype(np.int64)
         return self._c
+
+    @property
+    def cl(self) -> list:
+        """Cost matrix as nested Python lists; much faster than numpy for scalar access in hot loops."""
+        if self._cl is None:
+            self._cl = self.c.tolist()
+        return self._cl
 
     def __str__(self):
         return self.info['NAME']
@@ -38,10 +47,30 @@ class CVRP:
         self.n = problem.dimension
         self.coord = np.array(list(problem.node_coords.values()))
         self.d = np.array(list(problem.demands.values()))
-        try:
-            self.optimal_value = 0
-        except:
-            self.optimal_value = 0
+        self.dl = self.d.tolist()
+        self.optimal_value = self.read_optimal_value(path)
+        # Fleet size of CVRPLIB benchmarks ("-k<N>" in the name); the known optimum assumes at most N routes
+        match = re.search(r'-k(\d+)', os.path.basename(path))
+        self.max_vehicles = int(match.group(1)) if match else None
+
+    @staticmethod
+    def read_optimal_value(path: str):
+        """Return the 'Cost' of the known solution (.sol next to the .vrp), or None if unavailable.
+
+        Handles files named with an order prefix, e.g. '1-Li_21.vrp' -> 'Li_21.sol'.
+        """
+        folder, name = os.path.split(path)
+        stem = os.path.splitext(name)[0]
+        for candidate in (stem, re.sub(r'^\d+-', '', stem)):
+            sol_path = os.path.join(folder, candidate + '.sol')
+            if not os.path.exists(sol_path):
+                continue
+            with open(sol_path, encoding='utf-8', errors='ignore') as f:
+                for line in f:
+                    match = re.match(r'\s*cost\s+([0-9.]+)', line, re.IGNORECASE)
+                    if match:
+                        return float(match.group(1))
+        return None
 
     def generate_random_colors(self, num_colors):
         colors = []
@@ -52,7 +81,9 @@ class CVRP:
             colors.append('#{:02x}{:02x}{:02x}'.format(r, g, b))
         return colors
 
-    def plot(self, routes=None, edges=None, clear_edges=True, stop=True, sleep_time=0.01, nome=None, language="pt"):
+    def plot(self, routes=None, edges=None, clear_edges=True, stop=True, sleep_time=0.01, nome=None, language="pt",
+             ext="svg"):
+        colors = []
         if clear_edges:
             self.graph.clear_edges()
         if routes is not None:
@@ -75,7 +106,7 @@ class CVRP:
         plt.title(str(nome).split(".")[0])
 
         # Adicionar legenda para cada rota
-        for idx, color in enumerate(colors[:len(routes)]):
+        for idx, color in enumerate(colors):
             labelRota = "Rota" if "pt" in language else "Route"
             plt.plot([], [], color=color, label=f'{labelRota} {idx + 1}')
 
@@ -97,20 +128,21 @@ class CVRP:
         else:
             plt.draw()
             save = "pt/" if "pt" in language else "in/"
-            plt.savefig('images/' + save + str(nome).replace(".vrp", ".svg"), bbox_inches='tight')
-            plt.pause(sleep_time)
+            stem = os.path.basename(str(nome))
+            if stem.endswith(".vrp"):
+                stem = stem[:-4]
+            plt.savefig('images/' + save + stem + "." + ext, bbox_inches='tight')
+            if sleep_time:
+                plt.pause(sleep_time)
 
     def route_cost(self, routes):
+        c = self.cl
         total_cost = 0
         for route in routes:
-            # Soma dos custos entre cada par de pontos consecutivos
+            # Sum of consecutive edges; index -1 closes the cycle back to the depot
             for i in range(len(route)):
-                total_cost += self.c[route[i - 1], route[i % len(route)]]
-
-        # Arredonda o custo total para baixo
-        total_cost = int(np.floor(total_cost))
-
-        return total_cost
+                total_cost += c[route[i - 1]][route[i]]
+        return int(total_cost)
 
     def route_one_cost(self, routesAux):
         return self.route_cost([routesAux])

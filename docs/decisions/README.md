@@ -27,7 +27,7 @@ Efeito em resultados, compatibilidade com CSVs anteriores, trabalho futuro.
 
 | Nº | Título | Status |
 |---|---|---|
-| — | nenhuma registrada ainda | — |
+| [0001](0001-aco-otimizacao-desempenho-precisao.md) | Otimização de desempenho e precisão do ACO | aceita |
 
 ## Decisões implícitas identificadas no código (não registradas, [não confirmado] pelo autor)
 

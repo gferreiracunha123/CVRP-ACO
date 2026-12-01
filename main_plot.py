@@ -1,38 +1,54 @@
+"""Plot the routes saved in arq_sol/*.result into images/pt and images/in.
+
+Usage: python main_plot.py [--dataset DIR ...] [--filter TEXT] [--ext png|svg]
+"""
+import argparse
+import os
+
+import matplotlib
+
+matplotlib.use("Agg")  # file output only; no window needed
+
 from cvrp import CVRP
-from os import listdir
+from main import read_routes_file
+
+DEFAULT_DATASETS = ["dataset/Vrp-Set-A", "Vrp-Set-B", "Vrp-Set-D", "Vrp-Set-E", "Vrp-Set-Li", "Vrp-Set-M",
+                    "Vrp-Set-X"]
 
 
-def ler_arquivo_e_transformar_em_array(nome_arquivo):
-    with open(nome_arquivo, 'r') as file:
-        conteudo = file.read().strip()
-        array = eval(conteudo)
-        string = array.strip('[]')
-        sublists = string.split('], [')
-        lista_de_listas = []
-        for sublist in sublists:
-            sublist = sublist.split(', ')
-            sublist = [int(element) for element in sublist]
-            lista_de_listas.append(sublist)
-    return lista_de_listas
+def find_instance(vrp_name, folders):
+    for folder in folders:
+        if not os.path.isdir(folder):
+            continue
+        for entry in os.listdir(folder):
+            # exact match, or match ignoring an order prefix such as "1-Li_21.vrp"
+            if entry == vrp_name or entry.split("-", 1)[-1] == vrp_name:
+                return os.path.join(folder, entry)
+    return None
 
 
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description="Gera gráficos das rotas salvas em arq_sol/")
+    parser.add_argument("--dataset", nargs="+", default=DEFAULT_DATASETS, help="Pastas onde procurar as instâncias")
+    parser.add_argument("--filter", default="", help="Plota só arquivos cujo nome contém este texto")
+    parser.add_argument("--ext", default="png", help="Formato da imagem (png, svg, ...)")
+    args = parser.parse_args()
+
     folds_raiz = 'arq_sol/'
-    # Lista os diretórios dentro do diretório raiz
-    folds = listdir(folds_raiz)
-    for fold in folds:
-        # Concatena o caminho do diretório raiz com o nome do arquivo
-        if fold.__contains__("Li"):
-            try:
-                nome_arquivo_array_plot = [folds_raiz + fold]
-                array = ler_arquivo_e_transformar_em_array(nome_arquivo_array_plot[0])
-                if fold.__contains__("-"):
-                    A_B = fold.split("-")[0]
-                else:
-                    A_B = fold.split("_")[0]
-                nome = 'dataset/Vrp-Set-' + A_B + '/' + fold.replace(".result", "")
-                cvrp = CVRP(str(nome))
-                cvrp.plot(routes=array, clear_edges=True, stop=False, nome=fold.replace(".result", ""), language="pt")
-                cvrp.plot(routes=array, clear_edges=True, stop=False, nome=fold.replace(".result", ""), language="in")
-            except:
-                print('Erro plot %s',fold)
+    for fold in sorted(os.listdir(folds_raiz)):
+        if not fold.endswith(".result") or args.filter not in fold:
+            continue
+        vrp_name = fold.replace(".result", "")
+        instance = find_instance(vrp_name, args.dataset)
+        if instance is None:
+            print(f"Instância não encontrada para {fold}; ignorado")
+            continue
+        try:
+            routes = read_routes_file(folds_raiz + fold)
+            cvrp = CVRP(instance)
+            for language in ("pt", "in"):
+                cvrp.plot(routes=routes, clear_edges=True, stop=False, nome=vrp_name, language=language,
+                          sleep_time=0, ext=args.ext)
+            print(f"Plot {vrp_name}: custo {cvrp.route_cost(routes)}")
+        except (OSError, ValueError, SyntaxError, IndexError) as e:
+            print(f"Erro plot {fold}: {e!r}")

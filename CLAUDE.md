@@ -29,7 +29,7 @@ Instâncias: benchmarks CVRPLIB (formato TSPLIB `.vrp` + solução conhecida `.s
 
 ```
 main.py                 CLI: varre dataset/, roda AG→ACO por instância, grava CSV em analise/
-main_plot.py            plota soluções salvas em arq_sol/ (só arquivos com "Li" no nome)
+main_plot.py            plota soluções salvas em arq_sol/ (filtro por nome, PNG/SVG)
 cvrp.py                 CVRP: instância (0-based), matriz de custos arredondada, custo, viabilidade, plot
 heuristicas.py          Heuristicas: ACO, Busca Tabu, VND e vizinhanças (swap, replace, 2-opt*, intra-rota)
 tsp.py                  2-opt e 3-opt intra-rota
@@ -38,8 +38,8 @@ cvrp_ag_advancedga.py   AGAPopulation, CVRPAdvancedGA
 cvrp_ag_algorithm.py    classe base mínima do AG
 cvrp_ag_runner.py       CVRPRunnerAg: laço de execução do AG
 assignment.py, custo.py código morto / script avulso (ver docs/architecture.md)
-dataset/Vrp-Set-A/      ÚNICA pasta lida por main.py
-Vrp-Set-{B,D,E,Li,M,X}/ instâncias na raiz, NÃO lidas por main.py (mova para dataset/ para rodar)
+dataset/Vrp-Set-A/      pasta lida por padrão por main.py
+Vrp-Set-{B,D,E,Li,M,X}/ instâncias na raiz; rode com --dataset Vrp-Set-B etc.
 analise/                CSVs de resultados (versionados)
 arq_sol/                rotas salvas por instância (gerados por versão anterior do código)
 images/{pt,in}/         SVGs das soluções (legenda em português / inglês)
@@ -51,14 +51,18 @@ openspec/               fluxo de especificação OpenSpec (changes/specs)
 ```bash
 conda env create -f environment.yml   # cria cvrp-env
 conda activate cvrp-env
-python main.py --ite 20 --ants 20 --evapor 0.1 -k 3 --elitist --file A-n36-k5
-python main_plot.py
+python main.py --dataset dataset/Vrp-Set-A Vrp-Set-B --elitist --seed 1 --workers 4
+python main.py --file A-n36-k5 --AG --num_populations 1 --elitist   # com solução inicial do AG
+python main.py --dataset dataset/Vrp-Set-A Vrp-Set-B --elitist --save_routes  # guarda a melhor rota
+python main_plot.py --filter A-n   # gráficos PNG em images/pt e images/in
 ```
 
-- `--file` é um filtro por **substring** do caminho; vazio = todas as instâncias de `dataset/`.
-- Sem `--ite`, o código força `ite=2, ants=20` (ignora `--ants`).
-- O AG **sempre** roda (o flag `--AG` só muda o nome do CSV). Ver `docs/business-rules.md`.
-- Instâncias grandes (Li, X) levam horas (Li_22: ~9h registradas em `analise/`).
+- `--dataset` aceita várias pastas (padrão `dataset`); `--file` filtra por **substring** do caminho.
+- `--ite` (padrão 100) é o máximo de iterações; `--patience` para por estagnação.
+- `--seed` torna a execução reprodutível; `--workers` paraleliza **entre instâncias**.
+- CSV traz `Valor Otimo` (lido do `.sol`), `Gap (%)` e `Semente`.
+- A e B (31–80 nós) levam ~10–40 s por instância. Li e X levam bem mais (ainda não medidos com a
+  versão nova; a antiga levou ~9h na Li_22).
 
 ## Testes
 
@@ -72,8 +76,10 @@ instância pequena de `dataset/Vrp-Set-A` e compare o custo com o `.sol` corresp
 - Regras detalhadas: `.claude/rules/` (`architecture.md`, `python.md`, `testing.md`, `security.md`).
 - Duas convenções de índice coexistem: **ACO/CVRP = 0-based, depósito 0, rota `[0, c1, c2, ...]`**
   (retorno implícito); **AG = 1-based, depósito 1, rota `[1, ..., 1]`**. A conversão fica em `main.py`.
-- Custos do ACO usam distância euclidiana **arredondada** (`np.round`); o AG usa distância **float**.
+- Custos do ACO usam distância euclidiana **arredondada** (inteira); o AG usa distância **float**.
   Não misture custos dos dois lados sem converter.
+- Desempenho: nos laços quentes use `cvrp.cl` / `cvrp.dl` (listas Python), não `cvrp.c` (ndarray)
+  com acesso escalar. Use `cvrp.c` para operações vetorizadas.
 - Qualquer mudança em `heuristicas.py` altera resultados experimentais: registre a decisão em
   `docs/decisions/` e regenere resultados de comparação.
 
@@ -86,13 +92,11 @@ instância pequena de `dataset/Vrp-Set-A` e compare o custo com o `.sol` corresp
 - Execuções longas: avise o usuário antes de rodar instâncias além de `Vrp-Set-A`.
 - Sem deploy, nuvem ou serviços externos neste projeto.
 
-## Bugs conhecidos de alto impacto (resumo — detalhes em `docs/roadmap.md`)
+## Estado do algoritmo
 
-1. Feromônio nunca é atualizado (`_reinforcement` retorna cópia descartada) — o "ACO" é construção
-   aleatória guiada só pela heurística + Busca Tabu. Verificado empiricamente.
-2. A solução do AG não influencia o ACO (consequência do item 1).
-3. `CVRPRunnerAg.run` nunca incrementa `self.iter`: o AG roda até alguma exceção interromper.
-4. `Valor Otimo` é sempre 0 e `Desvio padrão` = `stdev([custo, 0])`.
+Desde a ADR `docs/decisions/0001-*`, o ACO é MAX-MIN com reforço por ranking, VND em toda formiga e
+Busca Tabu na melhor formiga de cada iteração. Os bugs P0 originais (feromônio sem efeito, laço do
+AG, `--AG` ignorado, ótimo = 0) foram corrigidos. Pendências: `docs/roadmap.md`.
 
 ## Qual documento consultar
 

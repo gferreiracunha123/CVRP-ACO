@@ -25,16 +25,16 @@ raiz). Há um `__init__.py` vazio na raiz, mas o código não é usado como paco
 
 ```mermaid
 flowchart TD
-    A[main.py: lista dataset/*/*] --> B[filtra .vrp e --file]
+    A[main.py: lista .vrp de --dataset] --> B[filtra --file; --workers processos]
     B --> C[cria analise/analise_Ant_<ACO|AG_ACO>_<timestamp>.csv]
     C --> D{para cada instância}
-    D --> E[CVRP + Heuristicas]
-    E --> F[AG sempre: CVRPRunnerAg → CVRPAdvancedGA]
+    D --> E[CVRP + Heuristicas, semente]
+    E --> F[AG se --AG: CVRPRunnerAg → CVRPAdvancedGA]
     F --> G[converte rotas 1-based → 0-based]
     G --> H[Heuristicas.ant_colony]
-    H --> I[por iteração: N formigas em ThreadPoolExecutor → _ant_run]
-    I --> J[cada solução: tabu_search 2 iterações → _shake + VND]
-    J --> K[atualização de feromônio — sem efeito, ver roadmap]
+    H --> I[por iteração: N formigas sequenciais → _ant_run vetorizado]
+    I --> J[VND em cada formiga; tabu_search na melhor da iteração]
+    J --> K[evaporação + reforço por ranking, limites MAX-MIN]
     K --> H
     H --> L[append linha no CSV]
 ```
@@ -61,15 +61,13 @@ não é removido na conversão.
   (`tabu_list`) no objeto, o que impede rodar tabu em paralelo.
 - **Configuração embutida**: dezenas de constantes mágicas (800 cromossomos, 12 pais, `0.4·ants`,
   `0.7·ite`, tenure 10, reset 1.01, `q·0.5`, `max_route_len=10`) sem ponto único de configuração.
-- **Paralelismo ineficaz** [não confirmado por benchmark]: `ThreadPoolExecutor` com código Python
-  puro está sujeito ao GIL; a construção das formigas é praticamente sequencial.
-- **Sem reprodutibilidade**: nenhuma semente fixa (`random.seed()` sem argumento no AG).
-- **Caminhos frágeis**: `main.py` lê só `dataset/`; `main_plot.py` aponta para `dataset/Vrp-Set-Li`,
-  que foi movida para a raiz no commit `7eb2ab1`.
+- ~~Paralelismo com threads~~ e ~~sem reprodutibilidade~~: resolvidos na ADR 0001 (execução
+  sequencial com `--seed`, paralelismo entre instâncias com `--workers`).
+- **Caminhos frágeis**: `main_plot.py` aponta para `dataset/Vrp-Set-Li`, que foi movida para a raiz
+  no commit `7eb2ab1`.
 - **Erros silenciados**: `except: pass`/`break` em `cvrp_ag_runner.py`, `cvrp_ag_advancedga.py`,
   `main_plot.py`.
-- **Código morto**: `assignment.py`, `custo.py`, `main.calculate_stop_criteria`, `main.cria_arq_plot`,
-  `CVRP.optimal_value` (sempre 0), `progress`/`timeit` em `heuristicas.py`, `trailLocal`.
+- **Código morto**: `assignment.py`, `custo.py`, `main.calculate_stop_criteria`, `main.cria_arq_plot`.
 
 ## 2. Arquitetura desejada (proposta)
 

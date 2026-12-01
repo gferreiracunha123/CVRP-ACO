@@ -3,6 +3,10 @@
 Priorizado por impacto na **validade dos resultados experimentais**, depois em manutenção.
 Toda correção de P0 muda resultados: registre em `docs/decisions/` e regenere as comparações.
 
+> **Resolvidos pela ADR 0001** (dez/2026): #1, #2, #3, #4, #5, #6, #7, #8 (via `--dataset`), #13,
+> #18 (threads removidas; paralelismo entre instâncias), #21, e parte do #19 (imports/funções
+> mortas de `heuristicas.py` e `cvrp_ag_runner.py`), #9 (`main_plot.py` corrigido, sem `eval`). Os itens abaixo ficam como histórico.
+
 ## P0 — Corretude do algoritmo / métricas
 
 | # | Problema | Onde | Impacto |
@@ -45,10 +49,11 @@ Toda correção de P0 muda resultados: registre em `docs/decisions/` e regenere 
 
 ## Melhorias sugeridas (ordem recomendada)
 
-1. Adicionar sementes + testes de caracterização (#7, #11) — base para tudo o resto.
-2. Corrigir #1, #3, #4 juntos e reexecutar Vrp-Set-A para comparar ACO puro × AG+ACO honestamente.
-3. Corrigir #2 e #5 (iterações explícitas e previsíveis).
-4. Unificar leitura de instância e diretório de dados (#8, #15), ler ótimo do `.sol`, reportar gap %.
-5. Corrigir dependências e README (#10, #23).
-6. Refatoração incremental rumo à arquitetura desejada (`architecture.md` §2).
-7. Avaliar `ProcessPoolExecutor` ou vetorização para o ACO (#18).
+Pendentes, em ordem:
+
+1. Testes automatizados (#11): agora há sementes, então dá para escrever testes determinísticos.
+2. Comparar ACO puro × AG+ACO com várias sementes (o AG ficou opcional e funcional).
+3. Medir e ajustar para instâncias grandes (Li, X): lista de candidatos (k vizinhos mais próximos) na
+   construção e nas vizinhanças, que hoje são O(n²) por passo.
+4. Corrigir dependências e README (#10, #23).
+5. Unificar modelos de instância/solução (#15) e refatorar rumo a `architecture.md` §2.

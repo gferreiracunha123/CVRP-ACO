@@ -25,32 +25,33 @@ conjunto E/M podem ter) [não confirmado] não são tratadas corretamente.
 ### Soluções conhecidas `.sol`
 
 Formato CVRPLIB: linhas `Route #i: c1 c2 ...` (clientes 1-based, sem depósito) e `Cost N`.
-**O código atual não lê esses arquivos**; `main.py` só os exclui da lista. O nome do `.sol` nem sempre
-casa com o `.vrp` (ex.: `Vrp-Set-Li/1-Li_21.vrp` × `Li_21.sol`).
+Lidos por `CVRP.read_optimal_value` (linha `Cost N`) para preencher `Valor Otimo` e `Gap (%)`.
+Prefixos de ordem no nome do `.vrp` são removidos na busca (`1-Li_21.vrp` → `Li_21.sol`).
 
 ### Localização
 
-| Pasta | Lida por `main.py`? |
-|---|---|
-| `dataset/Vrp-Set-A/` (23 instâncias) | sim — única subpasta de `dataset/` |
-| `Vrp-Set-B`, `D`, `E`, `Li`, `M`, `X` (raiz) | não |
+`main.py --dataset <pasta> [<pasta> ...]` lê os `.vrp` da pasta e das subpastas imediatas
+(padrão: `dataset`, que contém só `Vrp-Set-A`). Os demais conjuntos ficam na raiz (`Vrp-Set-B` etc.).
 
 ## Saída
 
-### CSV de análise — `analise/analise_Ant_<ACO|AG_ACO>_<YYYYmmddHHMMSS>.csv`
+### CSV de análise — `analise/analise_Ant_<ACO|AG_ACO>_<YYYYmmddHHMMSS>.csv` (ou `--output`)
 
-Criado em `main.py:197-205`, uma linha por instância (`main.py:19-23`):
+Uma linha por instância (`main.runner`). Com `--workers > 1`, as linhas saem em ordem de conclusão.
 
-| Coluna | Conteúdo real |
+| Coluna | Conteúdo |
 |---|---|
-| `Algoritmo` | sempre `+AG` (fixo em `main.py:215`) |
+| `Algoritmo` | `ACO` ou `AG_ACO` |
 | `Nome` | nome do arquivo `.vrp` |
 | `qnt Veiculos` | nº de rotas da melhor solução |
 | `custo` | `CVRP.route_cost` da melhor solução (inteiro) |
-| `Tempo` | `HH:MM:SS` desde o início do processamento da instância (inclui AG) |
+| `Tempo` | `HH:MM:SS` do processamento da instância (inclui AG) |
 | `iteracao` | índice (0-based) da última iteração do ACO executada |
-| `Valor Otimo` | **sempre 0** no código atual |
-| `Desvio padrão` | `statistics.stdev([custo, 0])` — sem significado estatístico |
+| `Valor Otimo` | `Cost` do `.sol` (vazio se não houver) |
+| `Desvio padrão` | `statistics.stdev([custo, ótimo])` (mesma fórmula dos CSVs antigos) |
+| `Gap (%)` | `100·(custo − ótimo)/ótimo`, 2 casas |
+| `Otimo atingido` | `Sim` se `custo ≤ ótimo` **e** `rotas ≤ k` (frota do nome); `Não` caso contrário; vazio sem `.sol` |
+| `Semente` | semente usada |
 
 Os CSVs versionados em `analise/` têm colunas diferentes (ótimo preenchido, colunas extras) e foram
 gerados por **versões anteriores** do código e/ou editados manualmente [não confirmado qual].
@@ -59,9 +60,9 @@ gerados por **versões anteriores** do código e/ou editados manualmente [não c
 ### Soluções — `arq_sol/<instancia>.vrp.result`
 
 Uma linha CSV com a string da lista de rotas 0-based, ex.: `"[[0, 26, 7, ...], [0, 20, ...]]"`.
-Gerado por `main.cria_arq_plot`, **que não é mais chamado**; os 57 arquivos existentes vêm de versões
-anteriores. Lidos por `main_plot.py` com `eval`.
+Gerado por `main.py --save_routes` (`save_best_routes`): o arquivo só é sobrescrito se a nova solução
+for melhor pela chave `(rotas acima de k, custo)` que a existente (ou se a existente for inválida). Lido por `main_plot.py` com `ast.literal_eval`.
 
-### Gráficos — `images/pt/*.svg`, `images/in/*.svg`
+### Gráficos — `images/pt/*.png`, `images/in/*.png`
 
-Gerados por `CVRP.plot(..., stop=False)` com legenda "Rota"/"Route". Cores aleatórias por rota.
+Gerados por `main_plot.py` via `CVRP.plot(..., stop=False, ext=...)` com legenda "Rota"/"Route". Cores aleatórias por rota.
