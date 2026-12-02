@@ -75,7 +75,7 @@ def runner(heuristica_name, arq, file, ite: int = None, ants: int = 20, evapor=0
            num_populations=5, total_iters=100, AG=False, alpha=1.0, beta=2.0, patience=None, seed=None,
            ag_generations=1, save_routes=False, fleet_limit=True, granular=None, time_limit=None,
            ls_iters=None, cost_scale=None, ag_legacy=False, restart=None, eliminate=True,
-           ga_pop=20, ga_every=5, ga_children=10):
+           ga_pop=20, ga_every=1, ga_children=30, penalty=True, split_rate=0.5):
     """Solve one instance with the ACO (AG=True adds the memetic GA; ag_legacy=True seeds it with the legacy GA).
     Returns the CSV row; also appends it to `arq` if given."""
     if seed is None:
@@ -110,7 +110,8 @@ def runner(heuristica_name, arq, file, ite: int = None, ants: int = 20, evapor=0
                                                      max_vehicles=cvrp.max_vehicles if fleet_limit else None,
                                                      granular=granular or None, time_limit=time_limit,
                                                      restart=restart, eliminate=eliminate, ga=AG, ga_pop=ga_pop,
-                                                     ga_every=ga_every, ga_children=ga_children)
+                                                     ga_every=ga_every, ga_children=ga_children,
+                                                     penalty=penalty, split_rate=split_rate)
     fim = time.time()
     print("Finalizado " + name)
     for route in routes:
@@ -188,11 +189,15 @@ if __name__ == '__main__':
     parser.add_argument("--AG", action="store_true",
                         help="AG memético integrado ao ACO (população inicial evoluída + filhos periódicos)")
     parser.add_argument("--ga_pop", type=int, default=20, help="Tamanho da população do AG memético")
-    parser.add_argument("--ga_every", type=int, default=5, help="Iterações do ACO entre rodadas do AG")
-    parser.add_argument("--ga_children", type=int, default=10, help="Filhos gerados por rodada do AG")
+    parser.add_argument("--ga_every", type=int, default=1, help="Iterações do ACO entre rodadas do AG")
+    parser.add_argument("--ga_children", type=int, default=30, help="Filhos gerados por rodada do AG")
     parser.add_argument("--restart", type=int, default=None,
                         help="Iterações sem melhora até reiniciar o feromônio (padrão: desligado)")
     parser.add_argument("--no_eliminate", action="store_true", help="Desliga a eliminação de rota")
+    parser.add_argument("--no_penalty", action="store_true",
+                        help="Eliminação de rota e AG sem a busca penalizada (só soluções viáveis; ADR 0004)")
+    parser.add_argument("--split_rate", type=float, default=0.5,
+                        help="Probabilidade de o AG usar cruzamento OX + Split em vez do cruzamento por setor")
     parser.add_argument("--ag_legacy", action="store_true",
                         help="Solução inicial com o AG antigo (cvrp_ag_*); não respeita limite de comprimento")
     parser.add_argument("--num_populations", type=int, default=5, help="Número de populações do AG antigo")
@@ -232,7 +237,8 @@ if __name__ == '__main__':
                   fleet_limit=not args.no_fleet_limit, granular=args.granular, time_limit=args.time_limit,
                   ls_iters=args.ls_iters, cost_scale=args.cost_scale, ag_legacy=args.ag_legacy,
                   restart=args.restart, eliminate=not args.no_eliminate, ga_pop=args.ga_pop,
-                  ga_every=args.ga_every, ga_children=args.ga_children)
+                  ga_every=args.ga_every, ga_children=args.ga_children,
+                  penalty=not args.no_penalty, split_rate=args.split_rate)
 
     if args.workers <= 1:
         for file in files:
