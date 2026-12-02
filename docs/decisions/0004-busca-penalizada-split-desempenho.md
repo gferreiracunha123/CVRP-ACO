@@ -48,6 +48,19 @@ Com 5 min, a configuração escolhida já supera a da ADR 0003 com 30 min (2,93%
 A + B (46 instâncias, semente 1, `--AG`): gap médio 0,279% → **0,020%**; ótimos 24 → **41**; tempo
 médio 11 s → 29 s por instância (9 processos simultâneos).
 
+Rodada oficial com `--save_routes` (`analise/analise_Ant_AG_ACO_20261202085837.csv`, semente 1):
+41/46 ótimos. Nas 5 restantes, sementes 2–9 com `--ite 500 --patience 200` (3–15 min cada)
+fecharam todas; `arq_sol/` guarda a melhor rota de cada uma (46/46 viáveis e no ótimo, conferido
+recalculando o custo a partir das coordenadas):
+
+| Instância | Ótimo | Semente 1 | Sementes que atingiram o ótimo (de 2–9) |
+|---|---|---|---|
+| A-n61-k9 | 1034 | 1035 | 4, 7 |
+| A-n65-k9 | 1174 | 1178 | 2, 5 |
+| A-n80-k10 | 1763 | 1766 | 5, 6, 8, 9 |
+| B-n50-k8 | 1312 | 1313 | 7 de 8 (todas menos a 8) |
+| B-n68-k9 | 1272 | 1275 | 4, 7 |
+
 ## Resultado oficial no Li (6 h por instância, semente 1, 12 em paralelo em 10 núcleos)
 
 `analise/analise_Ant_AG_ACO_20261201225533.csv`, 12/12 viáveis, gap médio **0,43%** (ADR 0003, 30 min:
@@ -70,6 +83,45 @@ médio 11 s → 29 s por instância (9 processos simultâneos).
 
 Diferenças de ~0,02 nos ótimos atingidos vêm do arredondamento em ponto fixo (ADR 0002). Li_25 e Li_27
 seguem com uma rota a mais que a solução conhecida.
+
+### Sementes extras nas 8 instâncias abertas (2 h cada)
+
+Sementes 2, 3 e 4, 8 instâncias em paralelo (`analise/analise_Ant_AG_ACO_20261202142500_Li_sementes.csv`).
+`arq_sol/` guarda a melhor rota de cada instância; os valores abaixo foram recalculados das
+rotas salvas (distância real, capacidade e comprimento conferidos, 12/12 viáveis):
+
+| Instância | Ótimo | 6 h (semente 1) | Semente 2 | Semente 3 | Semente 4 | Melhor salva | Gap | Rotas (ótimo) |
+|---|---|---|---|---|---|---|---|---|
+| Li_22 | 14499,04 | **14597,97** | 14637,35 | 14625,12 | 14631,07 | 14597,99 | 0,68% | 15 (15) |
+| Li_24 | 21389,43 | 21393,04 | 21390,65 | **21389,45** | **21389,45** | 21389,43 | 0,00% (atingido) | 10 (10) |
+| Li_25 | 16665,70 | 17033,38 | **16996,70** | 17039,38 | 17019,26 | 16996,74 | 1,99% | 20 (19) |
+| Li_27 | 17320,00 | 17682,93 | 17685,23 | **17554,04** | 17623,26 | 17554,07 | 1,35% | 20 (20) |
+| Li_28 | 26566,03 | 26567,25 | 26567,25 | 26567,25 | **26566,05** | 26566,04 | 0,00% (atingido) | 10 (10) |
+| Li_30 | 31742,51 | 31745,05 | 31747,44 | 31746,24 | **31743,85** | 31743,84 | 0,004% | 10 (–) |
+| Li_31 | 34330,94 | 34332,15 | 34333,35 | **34330,95** | **34330,95** | 34330,94 | 0,00% (atingido) | 10 (10) |
+| Li_32 | 37159,41 | 37193,09 | 37308,69 | 37241,82 | **37183,79** | 37183,79 | 0,066% | 11 (11) |
+
+Com a melhor rota de cada instância, 7 dos 12 ótimos do Li foram atingidos (Li_21, 23, 24, 26,
+28, 29, 31) e o gap médio cai de 0,43% para **0,34%**. Li_27 passou a usar 20 rotas, como a solução
+conhecida; Li_25 segue com uma rota a mais (20 × 19). A variação entre sementes (ex.: Li_32 de
+0,07% a 0,40%) indica que várias sementes curtas rendem mais que uma única execução longa.
+
+## Comparação com a literatura (Uchoa et al., 2017)
+
+Fonte: E. Uchoa et al., "New Benchmark Instances for the Capacitated Vehicle Routing Problem",
+EJOR 2017 (preprint: optimization-online.org/wp-content/uploads/2014/10/4597.pdf), Tabela 10 (BKS
+do Li) e Tabela 14 (HGS de Vidal et al., melhor de 10 execuções). O site do CVRPLIB não respondeu
+nesta consulta (2026-12-02); valores posteriores a 2017 não foram conferidos.
+
+- A coluna MD (duração máxima da rota) da Tabela 10 coincide com os 12 limites de
+  `Vrp-Set-Li/route_length_limits.csv` (confirmação independente da tese de F. Li).
+- Li_25 e Li_27: os `.sol` do repositório (16665,70 e 17320,00) são **menores** que o BKS de 2017
+  (16668,51 e 17343,38); são melhorias posteriores.
+- Li_21/23/24/26/28/31: a Tabela 10 traz BKS levemente menores que os `.sol` (ex.: Li_26 23971,74 ×
+  23977,73), mas o HGS em 2017 chegou exatamente aos valores dos `.sol`. A origem dessas diferenças
+  [não confirmada] (possivelmente outra convenção de distância nos trabalhos originais).
+- Nossas soluções empatam com o HGS de 2017 em Li_21, 23, 26 e 29 e ficam a até 3,7 unidades dele
+  em Li_24, 28, 30 e 31.
 
 ## Consequências
 
