@@ -33,7 +33,8 @@ main_plot.py            plota soluções salvas em arq_sol/ (filtro por nome, PN
 cvrp.py                 CVRP: instância (0-based), matriz de custos arredondada, custo, viabilidade, plot
 heuristicas.py          Heuristicas: ACO, Busca Tabu, VND e vizinhanças (swap, replace, 2-opt*, intra-rota)
 tsp.py                  2-opt e 3-opt intra-rota
-cvrp_ag_info.py         Route, Solution, CVRPInfo: modelo próprio do AG (1-based, rotas fechadas [1..1])
+memetic_ga.py           MemeticGA: AG memético integrado ao ACO (--AG), mesmo modelo/restrições do ACO
+cvrp_ag_info.py         Route, Solution, CVRPInfo: modelo do AG antigo (--ag_legacy; 1-based, rotas [1..1])
 cvrp_ag_advancedga.py   AGAPopulation, CVRPAdvancedGA
 cvrp_ag_algorithm.py    classe base mínima do AG
 cvrp_ag_runner.py       CVRPRunnerAg: laço de execução do AG
@@ -56,11 +57,12 @@ python main.py --file A-n36-k5 --AG --num_populations 1 --elitist   # com soluç
 python main.py --dataset dataset/Vrp-Set-A Vrp-Set-B --elitist --save_routes  # guarda a melhor rota
 python main_plot.py --filter A-n   # gráficos PNG em images/pt e images/in
 # instâncias grandes (Li, 560–1200 nós): ver ADR 0002
-python main.py --dataset Vrp-Set-Li --granular 30 --beta 4 --ants 10 --ite 1000 --patience 60 --time_limit 600 --elitist --save_routes --workers 6
+python main.py --dataset Vrp-Set-Li --granular 30 --beta 4 --ants 10 --ite 5000 --patience 150 --time_limit 1800 --elitist --AG --save_routes --workers 6
 ```
 
 - `--dataset` aceita várias pastas (padrão `dataset`); `--file` filtra por **substring** do caminho.
 - `--ite` (padrão 100) é o máximo de iterações; `--patience` para por estagnação.
+- `--AG` ativa o AG memético integrado (melhores rotas; ADR 0003). O AG antigo é `--ag_legacy`.
 - `--seed` torna a execução reprodutível; `--workers` paraleliza **entre instâncias**.
 - CSV traz `Valor Otimo` (lido do `.sol`), `Gap (%)` e `Semente`.
 - A e B (31–80 nós) levam ~1–30 s por instância. Li usa `--time_limit` (10 min por instância).

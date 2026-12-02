@@ -28,7 +28,24 @@ código, isso é dito explicitamente.
 4. Grava uma linha no CSV: rotas, custo, tempo, última iteração, ótimo, desvio, gap, semente.
    Com `--workers > 1` as instâncias rodam em processos separados e só o processo pai escreve o CSV.
 
-## 3. Algoritmo genético (`cvrp_ag_*`)
+## 3. AG memético (`memetic_ga.py`, `--AG`)
+
+Usa o mesmo modelo, custos e restrições do ACO (capacidade, comprimento máximo, frota).
+
+- **População inicial** (`--ga_pop`, 20): a solução gulosa + construções aleatórias guiadas só pela
+  heurística, cada uma melhorada por VND; depois `2·ga_pop` filhos antes de o ACO começar.
+- **Seleção**: torneio binário. **Substituição**: estado estacionário — o filho entra se não for
+  duplicado (mesmo custo e mesmas rotas) e for melhor que o pior membro.
+- **Cruzamento por setor**: uma rota aleatória do pai B e suas vizinhas em ângulo em torno do depósito
+  (1 a ⌊rotas/3⌋ rotas) são copiadas inteiras para o pai A, depois de retirar seus clientes das rotas
+  de A. O filho é descartado se ficar inviável.
+- **Mutação** (30%): move um cliente aleatório para uma posição aleatória viável de outra rota.
+- **Educação**: VND; com 30% de chance, eliminação de rota.
+- **Integração**: a melhor formiga de cada iteração entra na população; a cada `--ga_every` (5)
+  iterações são gerados `--ga_children` (10) filhos; se um filho for melhor que a melhor formiga da
+  iteração, ele a substitui (e portanto reforça o feromônio e pode virar a melhor global).
+
+## 3b. AG antigo (`cvrp_ag_*`, `--ag_legacy`)
 
 - `num_populations` populações independentes (`--num_populations`, padrão 5).
 - Cada população: 800 soluções iniciais gulosas-aleatórias (próximo cliente mais próximo do último
@@ -91,6 +108,13 @@ Com n ≤ 200 o padrão é a varredura completa, e os resultados de A e B não m
   - movimentos que recriam uma rota tabu com custo ≥ ao registrado são proibidos;
   - aceita melhoria global; se o custo corrente passar de `melhor·1,01`, volta para a melhor.
 
+### Eliminação de rota (padrão ligado; `--no_eliminate` desliga)
+
+Na melhor formiga de cada iteração: para as 2 menores rotas, retira a rota, reinsere seus clientes
+(maior demanda primeiro) na posição mais barata que respeite capacidade e comprimento, e aplica VND.
+Aceita o primeiro resultado melhor que a solução original. Em A e B não tem efeito (a frota já é a
+mínima pela capacidade).
+
 ### Atualização de feromônio (por iteração)
 
 1. Evaporação: `τ ← (1−ρ)·τ`.
@@ -99,6 +123,8 @@ Com n ≤ 200 o padrão é a varredura completa, e os resultados de A e B não m
 3. `elitist`: a melhor solução global deposita `k/melhor`.
 4. `worst`: arestas da pior formiga que não estão na melhor da iteração sofrem evaporação extra `(1−ρ)`.
 5. `τ` é limitado a `[τmin, τmax]`; os limites são recalculados quando o melhor custo melhora.
+6. Reinício (`--restart R`, desligado por padrão): a cada R iterações seguidas sem melhora, `τ = τmax`
+   em todas as arestas; a melhor solução é mantida.
 
 ### Limite de frota
 

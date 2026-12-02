@@ -74,8 +74,10 @@ def format_elapsed(seconds: float) -> str:
 def runner(heuristica_name, arq, file, ite: int = None, ants: int = 20, evapor=0.1, k=3, worst=False, elitist=False,
            num_populations=5, total_iters=100, AG=False, alpha=1.0, beta=2.0, patience=None, seed=None,
            ag_generations=1, save_routes=False, fleet_limit=True, granular=None, time_limit=None,
-           ls_iters=None, cost_scale=None):
-    """Solve one instance (optional GA seed + ACO). Returns the CSV row; also appends it to `arq` if given."""
+           ls_iters=None, cost_scale=None, ag_legacy=False, restart=None, eliminate=True,
+           ga_pop=20, ga_every=5, ga_children=10):
+    """Solve one instance with the ACO (AG=True adds the memetic GA; ag_legacy=True seeds it with the legacy GA).
+    Returns the CSV row; also appends it to `arq` if given."""
     if seed is None:
         seed = random.randrange(2 ** 31)
     random.seed(seed)
@@ -92,9 +94,10 @@ def runner(heuristica_name, arq, file, ite: int = None, ants: int = 20, evapor=0
     print("Start :" + name)
     inicio = time.time()
 
-    # Optional GA to build the initial solution (GA uses 1-based nodes; convert to 0-based)
+    # Legacy GA (cvrp_ag_*): builds one initial solution (1-based nodes; converted to 0-based).
+    # It ignores route-length limits and caps routes at 10 customers, so the ACO discards it when infeasible.
     transformation = None
-    if AG:
+    if ag_legacy:
         cvrp_ag = CVRPRunnerAg(CVRPAdvancedGA(CVRPInfo(file, debug=False), num_populations, total_iters),
                                ag_generations)
         result = cvrp_ag.run()
@@ -105,7 +108,9 @@ def runner(heuristica_name, arq, file, ite: int = None, ants: int = 20, evapor=0
                                                      elitist=elitist, evapor=evapor, alpha=alpha, beta=beta,
                                                      patience=patience, ls_iters=ls_iters,
                                                      max_vehicles=cvrp.max_vehicles if fleet_limit else None,
-                                                     granular=granular or None, time_limit=time_limit)
+                                                     granular=granular or None, time_limit=time_limit,
+                                                     restart=restart, eliminate=eliminate, ga=AG, ga_pop=ga_pop,
+                                                     ga_every=ga_every, ga_children=ga_children)
     fim = time.time()
     print("Finalizado " + name)
     for route in routes:
@@ -180,10 +185,19 @@ if __name__ == '__main__':
     parser.add_argument("--beta", type=float, default=2.0, help="Peso da heurística 1/distância")
     parser.add_argument("--patience", type=int, default=None,
                         help="Iterações sem melhoria até parar (padrão: max(10, ite/3))")
-    parser.add_argument("--AG", action="store_true", help="Inicia a população inicial com Algoritmo genético")
-    parser.add_argument("--num_populations", type=int, default=5, help="Número de populações AG")
-    parser.add_argument("--total_iters", type=int, default=100, help="Total de iterações AG (escala da penalidade)")
-    parser.add_argument("--ag_generations", type=int, default=1, help="Gerações executadas pelo AG")
+    parser.add_argument("--AG", action="store_true",
+                        help="AG memético integrado ao ACO (população inicial evoluída + filhos periódicos)")
+    parser.add_argument("--ga_pop", type=int, default=20, help="Tamanho da população do AG memético")
+    parser.add_argument("--ga_every", type=int, default=5, help="Iterações do ACO entre rodadas do AG")
+    parser.add_argument("--ga_children", type=int, default=10, help="Filhos gerados por rodada do AG")
+    parser.add_argument("--restart", type=int, default=None,
+                        help="Iterações sem melhora até reiniciar o feromônio (padrão: desligado)")
+    parser.add_argument("--no_eliminate", action="store_true", help="Desliga a eliminação de rota")
+    parser.add_argument("--ag_legacy", action="store_true",
+                        help="Solução inicial com o AG antigo (cvrp_ag_*); não respeita limite de comprimento")
+    parser.add_argument("--num_populations", type=int, default=5, help="Número de populações do AG antigo")
+    parser.add_argument("--total_iters", type=int, default=100, help="Escala da penalidade do AG antigo")
+    parser.add_argument("--ag_generations", type=int, default=1, help="Gerações executadas pelo AG antigo")
     parser.add_argument("--file", type=str, default='', help="Filtro (substring) do nome do arquivo")
     parser.add_argument("--dataset", nargs="+", default=["dataset"],
                         help="Pastas de instâncias (ex.: dataset/Vrp-Set-A Vrp-Set-B)")
@@ -204,7 +218,7 @@ if __name__ == '__main__':
     parser.add_argument("--output", type=str, default=None, help="CSV de saída (padrão: analise/analise_Ant_*.csv)")
     args = parser.parse_args()
 
-    ag = "AG_ACO" if args.AG else "ACO"
+    ag = "AG_ACO" if args.AG else ("AGlegacy_ACO" if args.ag_legacy else "ACO")
     timestamp = datetime.datetime.now().strftime("%Y%m%d%H%M%S")
     arq = args.output or "analise/analise_Ant_" + ag + "_" + timestamp + ".csv"
     with open(arq, 'w', newline='', encoding='utf-8') as f:
@@ -216,7 +230,9 @@ if __name__ == '__main__':
                   AG=args.AG, alpha=args.alpha, beta=args.beta, patience=args.patience, seed=args.seed,
                   ag_generations=args.ag_generations, save_routes=args.save_routes,
                   fleet_limit=not args.no_fleet_limit, granular=args.granular, time_limit=args.time_limit,
-                  ls_iters=args.ls_iters, cost_scale=args.cost_scale)
+                  ls_iters=args.ls_iters, cost_scale=args.cost_scale, ag_legacy=args.ag_legacy,
+                  restart=args.restart, eliminate=not args.no_eliminate, ga_pop=args.ga_pop,
+                  ga_every=args.ga_every, ga_children=args.ga_children)
 
     if args.workers <= 1:
         for file in files:
