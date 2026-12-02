@@ -713,7 +713,7 @@ class Heuristicas:
         :param granular: candidate-list size for construction and neighborhoods (None = full scans)
         :param time_limit: stop (between ants) once this many seconds have elapsed
         :param restart: iterations without improvement after which the pheromone is reset to tau_max
-            (MAX-MIN restart; the best solution is kept). Default max(5, patience // 3); 0 disables it
+            (MAX-MIN restart; the best solution is kept). None/0 disables it (it hurt short runs on A/B)
         :param eliminate: try route elimination on the iteration best
         :param ga: run the memetic GA (memetic_ga.MemeticGA): an evolved initial population before the
             colony, and `ga_children` children every `ga_every` iterations from an elite pool fed by the ants
@@ -731,8 +731,6 @@ class Heuristicas:
             patience = max(10, ite // 3)
         if ls_iters is None:
             ls_iters = min(max(2, n // 10), 8)
-        if restart is None:
-            restart = max(5, patience // 3)
 
         def elapsed():
             return time.time() - start

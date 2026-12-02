@@ -13,7 +13,8 @@ raiz). Há um `__init__.py` vazio na raiz, mas o código não é usado como paco
 | `cvrp.py` — `CVRP` | Carrega `.vrp` (tsplib95), matriz `c` arredondada (lazy), `route_cost`, `is_feasible`, `plot` | tsplib95, numpy, scipy, networkx, matplotlib |
 | `heuristicas.py` — `Heuristicas` | ACO (`ant_colony`, `_ant_run`, `_reinforcement`), Busca Tabu (`tabu_search`, `_shake`, `_is_tabu`), `VND` e vizinhanças | `cvrp`, `tsp`, tqdm (importado, não usado) |
 | `tsp.py` | `two_opt`, `three_opt` intra-rota (in-place) | numpy |
-| `cvrp_ag_info.py` | Modelo do AG: `Route`, `Solution`, `CVRPInfo` (leitura própria, distâncias float, 1-based) | tsplib95 |
+| `memetic_ga.py` | AG memético (`--AG`): população de soluções do ACO, cruzamento por setor, mutação, VND, eliminação de rota | `heuristicas` (via instância) |
+| `cvrp_ag_info.py` | Modelo do AG antigo (`--ag_legacy`): `Route`, `Solution`, `CVRPInfo` (leitura própria, distâncias float, 1-based) | tsplib95 |
 | `cvrp_ag_advancedga.py` | `AGAPopulation` (operadores) e `CVRPAdvancedGA` (multi-população) | `cvrp_ag_algorithm` |
 | `cvrp_ag_algorithm.py` | Classe base trivial `CVRPAlgorithm` | — |
 | `cvrp_ag_runner.py` | `CVRPRunnerAg.run` — laço do AG | `future` (`past.builtins`, import não usado) |
