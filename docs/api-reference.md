@@ -17,10 +17,12 @@ a linha de comando e as classes Python.
 | `--patience` | int / `max(10, ite/3)` | iterações sem melhora até parar |
 | `--AG` | flag | AG memético integrado ao ACO (`memetic_ga.py`) |
 | `--ga_pop` | int / 20 | tamanho da população do AG memético |
-| `--ga_every` | int / 5 | iterações do ACO entre rodadas do AG |
-| `--ga_children` | int / 10 | filhos por rodada do AG |
+| `--ga_every` | int / 1 | iterações do ACO entre rodadas do AG |
+| `--ga_children` | int / 30 | filhos por rodada do AG |
 | `--restart` | int / desligado | iterações sem melhora até reiniciar o feromônio |
 | `--no_eliminate` | flag | desliga a eliminação de rota |
+| `--no_penalty` | flag | eliminação de rota e AG só com soluções viáveis (sem busca penalizada nem OX + Split) |
+| `--split_rate` | float / 0.5 | probabilidade de o AG usar OX + Split em vez do cruzamento por setor |
 | `--ag_legacy` | flag | solução inicial com o AG antigo (`cvrp_ag_*`; ignora limite de comprimento) |
 | `--num_populations` | int / 5 | populações do AG antigo |
 | `--total_iters` | int / 100 | escala da penalidade do AG antigo |
@@ -66,7 +68,7 @@ Para cada `arq_sol/*.result` (filtrado por substring), encontra a instância nas
 Resolve uma instância e devolve a linha do CSV (grava em `arq` se informado).
 
 ### `heuristicas.Heuristicas(cvrp: CVRP, plot=False)`
-- `ant_colony(sol, ite, ants, evapor=0.1, k=1, worst=False, elitist=False, alpha=1.0, beta=2.0, patience=None, ls_iters=None, tenure=10, max_vehicles=None, granular=None, time_limit=None, restart=None, eliminate=True, ga=False, ga_pop=20, ga_every=5, ga_children=10, ga_init_children=None) -> (cost, routes, last_iter)`
+- `ant_colony(sol, ite, ants, evapor=0.1, k=1, worst=False, elitist=False, alpha=1.0, beta=2.0, patience=None, ls_iters=None, tenure=10, max_vehicles=None, granular=None, time_limit=None, restart=None, eliminate=True, ga=False, ga_pop=20, ga_every=1, ga_children=30, ga_init_children=None, penalty=True, split_rate=0.5) -> (cost, routes, last_iter)`
 - `set_granular(k)`; vizinhanças granulares `swap_granular`, `replace_granular`, `two_opt_star_granular`
   (mesmo contrato das vizinhanças completas)
 - `tabu_search(ite, k, tenure, reset_factor=1.05, cost=None, sol=None) -> (cost, sol)`
@@ -76,10 +78,17 @@ Resolve uma instância e devolve a linha do CSV (grava em `arq` se informado).
 
 ### `tsp.two_opt(route, mat)`, `tsp.three_opt(route, mat) -> bool`
 In-place; `mat` é a matriz em listas (`cvrp.cl`); retornam se houve mudança.
+`tsp.three_opt_np(route, cmat) -> bool | None`: mesma sequência de movimentos com numpy (`cmat` =
+`cvrp.c`, simétrica); devolve `None` para rotas com menos de 30 nós (use `three_opt`).
 
-### AG memético — `memetic_ga.MemeticGA(heuristicas, rank, pop_size=20, mutation_rate=0.3, elimination_rate=0.3)`
-- `add(cost, routes) -> bool`, `best`, `crossover(a, b)`, `mutate(routes)`, `make_child()`,
+### AG memético — `memetic_ga.MemeticGA(heuristicas, rank, pop_size=20, mutation_rate=0.3, elimination_rate=0.3, penalized=None, split_rate=0.5)`
+- `add(cost, routes) -> bool`, `best`, `crossover(a, b, require_feasible=True)`, `giant_tour(routes)`,
+  `order_crossover(tour_a, tour_b)`, `split(tour)`, `mutate(routes)`, `make_child()`,
   `evolve(children, deadline=None, clock=None)`.
+
+### Busca penalizada — `penalized_search.PenalizedSearch(heuristicas, target_feasible=0.3, granular=None, rng=random)`
+- `run(routes, scale=1.0) -> (routes, feasible)`, `repair(routes)`, `educate(routes, repair_rate=0.5)
+  -> routes | None`, `record(routes)` (adapta `pq`/`pl`), `eliminate_route(sol, cost, rank, attempts=2)`.
 - `Heuristicas.eliminate_route(sol, cost, rank=None, attempts=3)`, `Heuristicas._insert_all(routes, customers)`.
 
 ### AG antigo (`--ag_legacy`)

@@ -24,6 +24,9 @@ class Heuristicas:
         self.L = cvrp.max_length_scaled
         # Routes already at a 2-opt/3-opt local optimum (both moves are deterministic, so skipping is exact)
         self._intra_done = set()
+        # The vectorized 3-opt assumes a symmetric matrix (true for EUC_2D instances)
+        self._sym = bool(np.array_equal(cvrp.c, cvrp.c.T))
+        self._ls = None  # granular-neighborhood state of the running VND (see _ls_state)
 
     def _rlen(self, r):
         """Closed length of one route (depot return included), in scaled cost units."""
@@ -41,21 +44,30 @@ class Heuristicas:
 
     def intra_route(self, route, cost=0):
         c = self.cvrp.cl
+        cmat = self.cvrp.c
         chg = False
         done = self._intra_done
         if len(done) > 200000:
             done.clear()
-        for r in route:
+        st = getattr(self, "_ls", None)
+        if st is not None and st["sol"] is not route:
+            st = None
+        for idx, r in enumerate(route):
             key = tuple(r)
             if key in done:
                 continue
+            route_changed = False
             imp = True
             while imp:
                 imp = tsp.two_opt(r, c)
                 if not imp:
-                    imp = tsp.three_opt(r, c)
+                    imp = tsp.three_opt_np(r, cmat) if self._sym else None
+                    if imp is None:
+                        imp = tsp.three_opt(r, c)
                 if imp:
-                    chg = True
+                    chg = route_changed = True
+            if route_changed:
+                self._touch(st, idx)
             done.add(tuple(r))
         if chg:
             cost = self.cvrp.route_cost(route)
@@ -302,6 +314,35 @@ class Heuristicas:
             where_r[r[i]] = a
             where_i[r[i]] = i
 
+    @staticmethod
+    def _prefix_lengths(r, c):
+        """out[i] = length from the depot to r[i] along the route; out[len(r)] = closed length."""
+        acc = 0
+        out = [0]
+        for i in range(1, len(r)):
+            acc += c[r[i - 1]][r[i]]
+            out.append(acc)
+        out.append(acc + c[r[-1]][r[0]])
+        return out
+
+    def _ls_state(self, route, name):
+        """Route modification stamps shared by the granular neighborhoods during one VND call.
+
+        A pair (customer, neighbor) is re-evaluated only if one of their two routes changed since the
+        customer's last evaluation that found no move (the move delta and feasibility depend only on
+        those two routes, so skipping is exact). Returns (stamp, tested) or (None, None) outside VND."""
+        st = getattr(self, "_ls", None)
+        if st is None or st["sol"] is not route:
+            return None, None
+        tested = st["tested"].setdefault(name, [-1] * self.cvrp.n)
+        return st, tested
+
+    def _touch(self, st, *routes):
+        if st is not None:
+            st["clock"] += 1
+            for r_id in routes:
+                st["stamp"][r_id] = st["clock"]
+
     def swap_granular(self, route, cost=0):
         q, c, d, nb, n = self.cvrp.q, self.cvrp.cl, self.cvrp.dl, self._nb, self.cvrp.n
         chg = False
@@ -309,17 +350,23 @@ class Heuristicas:
         L = self.L
         rlen = [self._rlen(r) for r in route] if L is not None else None
         where_r, where_i = self._positions(route, n)
+        st, tested = self._ls_state(route, "swap")
+        stamp = st["stamp"] if st is not None else None
         while True:
             imp = False
             for vi in range(1, n):
                 a, i = where_r[vi], where_i[vi]
+                t = tested[vi] if st is not None else -1
+                full = stamp is None or stamp[a] > t
+                blocked = False
                 ra = route[a]
                 la = len(ra)
                 pa, na = ra[i - 1], ra[(i + 1) % la]
                 out_a = c[pa][vi] + c[vi][na]
+                moved = False
                 for vj in nb[vi]:
                     b = where_r[vj]
-                    if b == a:
+                    if b == a or (not full and stamp[b] <= t):
                         continue
                     rb = route[b]
                     j = where_i[vj]
@@ -334,6 +381,7 @@ class Heuristicas:
                                 continue
                         if self.tabu_list is not None:
                             if self._is_tabu(ra, cost + delta) or self._is_tabu(rb, cost + delta):
+                                blocked = True
                                 continue
                         if L is not None:
                             rlen[a] += da
@@ -344,8 +392,11 @@ class Heuristicas:
                         load[a] += d[vj] - d[vi]
                         load[b] += d[vi] - d[vj]
                         cost += delta
-                        chg = imp = True
+                        chg = imp = moved = True
+                        self._touch(st, a, b)
                         break
+                if st is not None and not moved and not blocked:
+                    tested[vi] = st["clock"]
             if not imp:
                 break
         assert self.cvrp.is_feasible(route)
@@ -358,6 +409,8 @@ class Heuristicas:
         L = self.L
         rlen = [self._rlen(r) for r in route] if L is not None else None
         where_r, where_i = self._positions(route, n)
+        st, tested = self._ls_state(route, "replace")
+        stamp = st["stamp"] if st is not None else None
         while True:
             imp = False
             for vi in range(1, n):
@@ -367,10 +420,12 @@ class Heuristicas:
                 rem_cost = c[prv][nxt] - c[prv][vi] - c[vi][nxt]
                 if rem_cost > -EPS:
                     continue
+                t = tested[vi] if st is not None else -1
+                full = stamp is None or stamp[a] > t
                 best_val, best_arg = np.inf, None
                 for vj in nb[vi]:
                     b = where_r[vj]
-                    if b == a or load[b] + d[vi] > q:
+                    if b == a or load[b] + d[vi] > q or (not full and stamp[b] <= t):
                         continue
                     rb = route[b]
                     j = where_i[vj]
@@ -384,6 +439,8 @@ class Heuristicas:
                     if add < best_val and add <= room:
                         best_val, best_arg = add, (b, j + 1)
                 if best_arg is None or best_val + rem_cost >= -EPS:
+                    if st is not None:
+                        tested[vi] = st["clock"]
                     continue
                 b, pos = best_arg
                 if self.tabu_list is not None:
@@ -399,6 +456,7 @@ class Heuristicas:
                     rlen[b] += best_val
                 self._reindex(route, a, where_r, where_i)
                 self._reindex(route, b, where_r, where_i)
+                self._touch(st, a, b)
                 cost += best_val + rem_cost
                 chg = imp = True
             if not imp:
@@ -408,59 +466,89 @@ class Heuristicas:
 
     def two_opt_star_granular(self, route, cost=0):
         q, c, d, nb, n = self.cvrp.q, self.cvrp.cl, self.cvrp.dl, self._nb, self.cvrp.n
+        L = self.L
         chg = False
         where_r, where_i = self._positions(route, n)
         pref = [self._prefix_loads(r, d) for r in route]
+        plen = [self._prefix_lengths(r, c) for r in route] if L is not None else None
+        st, tested = self._ls_state(route, "two_opt_star")
+        stamp = st["stamp"] if st is not None else None
         while True:
             imp = False
             for vi in range(1, n):
                 a, i = where_r[vi], where_i[vi]
+                t = tested[vi] if st is not None else -1
+                full = stamp is None or stamp[a] > t
+                blocked = False
                 ra = route[a]
                 vni = ra[(i + 1) % len(ra)]
                 head_a = pref[a][i]
                 tail_a = pref[a][-1] - head_a
                 c_vi_vni = c[vi][vni]
+                if L is not None:
+                    pla = plen[a]
+                    len_a, hl_a, tl_a = pla[-1], pla[i], pla[-1] - pla[i + 1]
                 for u in nb[vi]:
                     b = where_r[u]
-                    if b == a:
+                    if b == a or (not full and stamp[b] <= t):
                         continue
                     rb = route[b]
                     lb = len(rb)
                     p = where_i[u]
                     pb = pref[b]
-                    candidates = []
+                    if L is not None:
+                        plb = plen[b]
+                        len_b = plb[-1]
+                    choice = None
                     # Variant 2: new edges (vi, u) and (vni, next(u)); tails reversed
                     j = p
                     vnj = rb[(j + 1) % lb]
                     delta = c[vnj][vni] + c[vi][u] - c_vi_vni - c[u][vnj]
                     if delta < -EPS and head_a + pb[j] <= q and tail_a + (pb[-1] - pb[j]) <= q:
-                        candidates.append((delta, ra[:i + 1] + rb[j:0:-1], [0] + ra[:i:-1] + rb[j + 1:]))
+                        ok = True
+                        if L is not None:
+                            # na = head_a + (vi,u) + reversed head_b; nb = reversed tail_a + (vni,vnj) + tail_b
+                            ok = (hl_a + c[vi][u] + plb[j] <= L and
+                                  tl_a + c[vni][vnj] + len_b - plb[j + 1] <= L)
+                        if ok:
+                            cand_a, cand_b = ra[:i + 1] + rb[j:0:-1], [0] + ra[:i:-1] + rb[j + 1:]
+                            if self.tabu_list is not None and (self._is_tabu(cand_a, cost + delta) or
+                                                               self._is_tabu(cand_b, cost + delta)):
+                                blocked = True
+                            else:
+                                choice = delta, cand_a, cand_b
                     # Variant 1: new edges (vi, u) and (prev(u), vni); tails exchanged
                     j = p - 1
-                    if j >= 1:
+                    if choice is None and j >= 1:
                         vj = rb[j]
                         delta = c[vj][vni] + c[vi][u] - c_vi_vni - c[vj][u]
                         if delta < -EPS and head_a + (pb[-1] - pb[j]) <= q and pb[j] + tail_a <= q:
-                            candidates.append((delta, ra[0:i + 1] + rb[j + 1:], rb[0:j + 1] + ra[i + 1:]))
-                    na = None
-                    for delta, cand_a, cand_b in candidates:
-                        if self.L is not None and (self._rlen(cand_a) > self.L or self._rlen(cand_b) > self.L):
-                            continue
-                        if self.tabu_list is not None:
-                            if self._is_tabu(cand_a, cost + delta) or self._is_tabu(cand_b, cost + delta):
-                                continue
-                        na, nb2 = cand_a, cand_b
-                        break
-                    if na is None:
+                            ok = True
+                            if L is not None:
+                                ok = (hl_a + c[vi][u] + len_b - plb[j + 1] <= L and
+                                      plb[j] + c[vj][vni] + tl_a <= L)
+                            if ok:
+                                cand_a, cand_b = ra[0:i + 1] + rb[j + 1:], rb[0:j + 1] + ra[i + 1:]
+                                if self.tabu_list is not None and (self._is_tabu(cand_a, cost + delta) or
+                                                                   self._is_tabu(cand_b, cost + delta)):
+                                    blocked = True
+                                else:
+                                    choice = delta, cand_a, cand_b
+                    if choice is None:
                         continue
-                    ra[:] = na
-                    rb[:] = nb2
+                    delta, ra[:], rb[:] = choice
                     for r_id in (a, b):
                         self._reindex(route, r_id, where_r, where_i)
                         pref[r_id] = self._prefix_loads(route[r_id], d)
+                        if L is not None:
+                            plen[r_id] = self._prefix_lengths(route[r_id], c)
+                    self._touch(st, a, b)
                     cost += delta
                     chg = imp = True
                     break
+                else:
+                    if st is not None and not blocked:
+                        tested[vi] = st["clock"]
             if not imp:
                 break
         assert self.cvrp.is_feasible(route)
@@ -482,17 +570,22 @@ class Heuristicas:
         else:
             neighborhoods = [self.swap, self.replace, self.two_opt_star, self.intra_route]
 
-        while True:
-            np.random.shuffle(neighborhoods)
-            imp = False
+        saved = getattr(self, "_ls", None)
+        self._ls = {"sol": sol, "clock": 0, "stamp": [0] * len(sol), "tested": {}} if self.granular else None
+        try:
+            while True:
+                np.random.shuffle(neighborhoods)
+                imp = False
 
-            for neighborhood in neighborhoods:
-                imp, cost = neighborhood(sol, cost)
-                if imp:
+                for neighborhood in neighborhoods:
+                    imp, cost = neighborhood(sol, cost)
+                    if imp:
+                        break
+
+                if not imp:
                     break
-
-            if not imp:
-                break
+        finally:
+            self._ls = saved
 
         # drop empty routes
         sol = [route for route in sol if len(route) > 1]
@@ -697,7 +790,8 @@ class Heuristicas:
     def ant_colony(self, sol, ite: int, ants: int, evapor=0.1, k=1, worst=False, elitist=False,
                    alpha=1.0, beta=2.0, patience=None, ls_iters=None, tenure=10, max_vehicles=None,
                    granular=None, time_limit=None, restart=None, eliminate=True,
-                   ga=False, ga_pop=20, ga_every=5, ga_children=10, ga_init_children=None):
+                   ga=False, ga_pop=20, ga_every=1, ga_children=30, ga_init_children=None,
+                   penalty=True, split_rate=0.5):
         """MAX-MIN style ant colony with rank-based pheromone update.
 
         Every ant's solution is improved by VND; the best ant of each iteration is further
@@ -719,6 +813,9 @@ class Heuristicas:
             colony, and `ga_children` children every `ga_every` iterations from an elite pool fed by the ants
         :param ga_pop: GA population size
         :param ga_init_children: children produced before the colony starts (default 2 * ga_pop)
+        :param penalty: route elimination and GA education use the penalized local search
+            (penalized_search.PenalizedSearch: capacity/length violations allowed with adaptive penalties)
+        :param split_rate: probability of the GA using OX + Split instead of the sector crossover
         :return: (best_cost, best_routes, index of the last iteration executed)
         """
         print("Processando...")
@@ -753,11 +850,16 @@ class Heuristicas:
             if rank(init_cost, initial) < rank(best_cost, best_route):
                 best_cost, best_route = init_cost, initial
 
+        ps = None
+        if penalty:
+            from penalized_search import PenalizedSearch
+            ps = PenalizedSearch(self)
+
         population = None
         if ga:
             # Initial population: randomized constructions (heuristic only) + VND, then evolution
             from memetic_ga import MemeticGA
-            population = MemeticGA(self, rank, pop_size=ga_pop)
+            population = MemeticGA(self, rank, pop_size=ga_pop, penalized=ps, split_rate=split_rate)
             population.add(best_cost, best_route)
             while len(population.population) < ga_pop and (deadline is None or elapsed() < deadline):
                 population.add(*self.VND(self._ant_run(eta_beta)))
@@ -796,7 +898,10 @@ class Heuristicas:
             if rank(*improved) < rank(*lista[0]):
                 lista[0] = improved
             if eliminate:
-                lista[0] = self.eliminate_route(lista[0][1], lista[0][0], rank, attempts=2)
+                if ps is not None:
+                    lista[0] = ps.eliminate_route(lista[0][1], lista[0][0], rank, attempts=2)
+                else:
+                    lista[0] = self.eliminate_route(lista[0][1], lista[0][0], rank, attempts=2)
 
             if population is not None:
                 population.add(*lista[0])

@@ -34,6 +34,7 @@ cvrp.py                 CVRP: instância (0-based), matriz de custos arredondada
 heuristicas.py          Heuristicas: ACO, Busca Tabu, VND e vizinhanças (swap, replace, 2-opt*, intra-rota)
 tsp.py                  2-opt e 3-opt intra-rota
 memetic_ga.py           MemeticGA: AG memético integrado ao ACO (--AG), mesmo modelo/restrições do ACO
+penalized_search.py     PenalizedSearch: busca local com penalidade adaptativa (HGS), reparo, eliminação
 cvrp_ag_info.py         Route, Solution, CVRPInfo: modelo do AG antigo (--ag_legacy; 1-based, rotas [1..1])
 cvrp_ag_advancedga.py   AGAPopulation, CVRPAdvancedGA
 cvrp_ag_algorithm.py    classe base mínima do AG
@@ -62,7 +63,8 @@ python main.py --dataset Vrp-Set-Li --granular 30 --beta 4 --ants 10 --ite 5000 
 
 - `--dataset` aceita várias pastas (padrão `dataset`); `--file` filtra por **substring** do caminho.
 - `--ite` (padrão 100) é o máximo de iterações; `--patience` para por estagnação.
-- `--AG` ativa o AG memético integrado (melhores rotas; ADR 0003). O AG antigo é `--ag_legacy`.
+- `--AG` ativa o AG memético integrado (melhores rotas; ADRs 0003 e 0004), com busca penalizada e
+  OX + Split (`--no_penalty` desliga). O AG antigo é `--ag_legacy`.
 - `--seed` torna a execução reprodutível; `--workers` paraleliza **entre instâncias**.
 - CSV traz `Valor Otimo` (lido do `.sol`), `Gap (%)` e `Semente`.
 - A e B (31–80 nós) levam ~1–30 s por instância. Li usa `--time_limit` (10 min por instância).

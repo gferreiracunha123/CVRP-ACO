@@ -30,6 +30,7 @@ Efeito em resultados, compatibilidade com CSVs anteriores, trabalho futuro.
 | [0001](0001-aco-otimizacao-desempenho-precisao.md) | Otimização de desempenho e precisão do ACO | aceita |
 | [0002](0002-instancias-grandes-li.md) | Suporte às instâncias grandes (Li): ponto fixo, limite de comprimento, listas de candidatos | aceita |
 | [0003](0003-ag-memetico-eliminacao-reinicio.md) | AG memético integrado, eliminação de rota e reinício do feromônio | aceita |
+| [0004](0004-busca-penalizada-split-desempenho.md) | Busca penalizada, OX + Split e aceleração exata da busca local | aceita |
 
 ## Decisões implícitas identificadas no código (não registradas, [não confirmado] pelo autor)
 

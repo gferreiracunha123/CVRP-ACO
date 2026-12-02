@@ -12,8 +12,9 @@ raiz). Há um `__init__.py` vazio na raiz, mas o código não é usado como paco
 | `main.py` | CLI, descoberta de instâncias, orquestração AG→ACO, tempo, escrita do CSV | todos abaixo |
 | `cvrp.py` — `CVRP` | Carrega `.vrp` (tsplib95), matriz `c` arredondada (lazy), `route_cost`, `is_feasible`, `plot` | tsplib95, numpy, scipy, networkx, matplotlib |
 | `heuristicas.py` — `Heuristicas` | ACO (`ant_colony`, `_ant_run`, `_reinforcement`), Busca Tabu (`tabu_search`, `_shake`, `_is_tabu`), `VND` e vizinhanças | `cvrp`, `tsp`, tqdm (importado, não usado) |
-| `tsp.py` | `two_opt`, `three_opt` intra-rota (in-place) | numpy |
-| `memetic_ga.py` | AG memético (`--AG`): população de soluções do ACO, cruzamento por setor, mutação, VND, eliminação de rota | `heuristicas` (via instância) |
+| `tsp.py` | `two_opt`, `three_opt` e `three_opt_np` (vetorizado, mesmo resultado) intra-rota (in-place) | numpy |
+| `memetic_ga.py` | AG memético (`--AG`): população de soluções do ACO, cruzamento por setor e OX + Split, mutação, educação, eliminação de rota | `heuristicas`, `penalized_search` (via instância) |
+| `penalized_search.py` | `PenalizedSearch`: busca local com penalidade adaptativa para capacidade/comprimento, reparo, eliminação de rota penalizada | `heuristicas` (via instância), `tsp` |
 | `cvrp_ag_info.py` | Modelo do AG antigo (`--ag_legacy`): `Route`, `Solution`, `CVRPInfo` (leitura própria, distâncias float, 1-based) | tsplib95 |
 | `cvrp_ag_advancedga.py` | `AGAPopulation` (operadores) e `CVRPAdvancedGA` (multi-população) | `cvrp_ag_algorithm` |
 | `cvrp_ag_algorithm.py` | Classe base trivial `CVRPAlgorithm` | — |

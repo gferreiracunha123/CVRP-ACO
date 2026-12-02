@@ -38,11 +38,18 @@ Usa o mesmo modelo, custos e restrições do ACO (capacidade, comprimento máxim
   duplicado (mesmo custo e mesmas rotas) e for melhor que o pior membro.
 - **Cruzamento por setor**: uma rota aleatória do pai B e suas vizinhas em ângulo em torno do depósito
   (1 a ⌊rotas/3⌋ rotas) são copiadas inteiras para o pai A, depois de retirar seus clientes das rotas
-  de A. O filho é descartado se ficar inviável.
-- **Mutação** (30%): move um cliente aleatório para uma posição aleatória viável de outra rota.
-- **Educação**: VND; com 30% de chance, eliminação de rota.
-- **Integração**: a melhor formiga de cada iteração entra na população; a cada `--ga_every` (5)
-  iterações são gerados `--ga_children` (10) filhos; se um filho for melhor que a melhor formiga da
+  de A.
+- **Cruzamento OX + Split** (probabilidade `--split_rate`, 0,5): cada pai vira um "tour gigante"
+  (rotas ordenadas pelo ângulo em torno do depósito, clientes concatenados); o cruzamento de ordem
+  (OX) copia um trecho do pai A e completa na ordem do pai B; o Split divide o tour em rotas de custo
+  mínimo (programação dinâmica), aceitando até 1,5·Q de carga e 1,5·L de comprimento com penalidade.
+- **Mutação** (30%, só no cruzamento por setor): move um cliente para uma posição viável de outra rota.
+- **Educação** (padrão): busca local penalizada (seção "Busca penalizada"); se o filho continuar
+  inviável, reparo com 50% de chance (senão é descartado); com 30% de chance, eliminação de rota.
+  Com `--no_penalty`: o filho do cruzamento por setor é descartado se inviável, a educação é o VND e
+  não há OX + Split.
+- **Integração**: a melhor formiga de cada iteração entra na população; a cada `--ga_every` (1)
+  iterações são gerados `--ga_children` (30) filhos; se um filho for melhor que a melhor formiga da
   iteração, ele a substitui (e portanto reforça o feromônio e pode virar a melhor global).
 
 ## 3b. AG antigo (`cvrp_ag_*`, `--ag_legacy`)
@@ -101,7 +108,10 @@ Com n ≤ 200 o padrão é a varredura completa, e os resultados de A e B não m
 - Toda formiga: `VND` (ordem aleatória de `swap`, `replace`, `two_opt_star`, `intra_route` com 2-opt
   e 3-opt; primeira melhoria; remove rotas vazias).
 - `intra_route` guarda as rotas que já são ótimo local de 2-opt/3-opt e não as reprocessa (exato:
-  os dois movimentos são determinísticos).
+  os dois movimentos são determinísticos). Rotas com 30+ nós usam o 3-opt vetorizado
+  (`tsp.three_opt_np`), que faz exatamente a mesma sequência de movimentos.
+- Vizinhanças granulares: um par (cliente, vizinho) só é reavaliado se uma das duas rotas mudou desde
+  a última avaliação sem melhora daquele cliente (exato: o delta só depende das duas rotas).
 - Melhor formiga da iteração: `tabu_search(ls_iters, k, tenure, reset_factor=1.01)`:
   - `_shake` destrói `min(k, nº de rotas)` rotas aleatórias (viram tabu com o custo atual) e recria
     cada cliente como rota trivial `[0, i]`; em seguida, `VND`;
@@ -110,10 +120,24 @@ Com n ≤ 200 o padrão é a varredura completa, e os resultados de A e B não m
 
 ### Eliminação de rota (padrão ligado; `--no_eliminate` desliga)
 
-Na melhor formiga de cada iteração: para as 2 menores rotas, retira a rota, reinsere seus clientes
-(maior demanda primeiro) na posição mais barata que respeite capacidade e comprimento, e aplica VND.
-Aceita o primeiro resultado melhor que a solução original. Em A e B não tem efeito (a frota já é a
-mínima pela capacidade).
+Na melhor formiga de cada iteração: para as 2 menores rotas, retira a rota e reinsere seus clientes
+(maior demanda primeiro). Padrão: na posição de menor custo + penalidade, mesmo que estoure capacidade
+ou comprimento, seguida da busca penalizada e de reparo; com `--no_penalty`: só em posições viáveis,
+seguida de VND. Aceita o primeiro resultado viável melhor que a solução original.
+
+### Busca penalizada (`penalized_search.py`; `--no_penalty` desliga)
+
+Estratégia do HGS (Vidal et al.): durante a busca, rotas podem exceder a capacidade e o comprimento;
+o objetivo é `distância + Pq·Σ excesso de carga + PL·Σ excesso de comprimento`.
+
+- Movimentos sobre as listas de vizinhos (K = `--granular` ou 30): realocar o cliente antes/depois de
+  um vizinho, realocar para uma rota vazia, troca e 2-opt* (duas variantes); depois 2-opt/3-opt
+  intra-rota; repete até não haver melhora.
+- Pesos iniciais: `Pq = maior distância / maior demanda`, `PL = 1`. A cada 50 educações do AG, cada
+  peso é multiplicado por 1,2 se menos de 25% das soluções foram viáveis naquela restrição, ou por
+  0,85 se mais de 35%.
+- Reparo: a mesma busca com pesos ×10 e, se necessário, ×100.
+- Soluções inviáveis nunca entram na população nem viram a melhor solução.
 
 ### Atualização de feromônio (por iteração)
 
