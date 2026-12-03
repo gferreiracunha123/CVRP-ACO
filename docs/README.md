@@ -10,6 +10,7 @@
 | [api-reference.md](api-reference.md) | Não há API HTTP: CLI e interfaces Python públicas |
 | [testing.md](testing.md) | Situação dos testes e estratégia proposta |
 | [roadmap.md](roadmap.md) | Bugs, débitos técnicos e melhorias priorizadas |
+| [experimentos.md](experimentos.md) | Processo experimental: campanhas, comandos, validação e problemas |
 | [decisions/README.md](decisions/README.md) | Registro de decisões (ADRs) |
 
 Convenções desta documentação:

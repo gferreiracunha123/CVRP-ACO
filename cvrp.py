@@ -30,7 +30,10 @@ class CVRP:
         cost_scale = 1 is the TSPLIB EUC_2D convention (A, B sets); a larger scale keeps real-valued
         distances as fixed point (e.g. 1000 -> 0.001 precision), so all search arithmetic stays exact."""
         if self._c is None:
-            self._c = np.rint(squareform(pdist(self.coord)) * self.cost_scale).astype(np.int64)
+            if self._explicit is not None:
+                self._c = self._explicit
+            else:
+                self._c = np.rint(squareform(pdist(self.coord)) * self.cost_scale).astype(np.int64)
         return self._c
 
     _neighbors = {}
@@ -66,6 +69,11 @@ class CVRP:
         self.coord = np.array(list(problem.node_coords.values()))
         self.d = np.array(list(problem.demands.values()))
         self.dl = self.d.tolist()
+        # EXPLICIT instances (e.g. Loggi, ORTEC: road distances) carry the cost matrix in the file;
+        # coordinates are only used for plotting and the weights are already integers (scale 1)
+        self._explicit = self.read_explicit_matrix(problem)
+        if self._explicit is not None:
+            cost_scale = 1
         # Integer coordinates -> TSPLIB rounding (scale 1); real coordinates -> fixed point with 3 decimals
         if cost_scale is None:
             cost_scale = 1 if np.all(self.coord == np.round(self.coord)) else 1000
@@ -86,6 +94,26 @@ class CVRP:
         # Fleet size of CVRPLIB benchmarks ("-k<N>" in the name); the known optimum assumes at most N routes
         match = re.search(r'-k(\d+)', os.path.basename(path))
         self.max_vehicles = int(match.group(1)) if match else None
+
+    @staticmethod
+    def read_explicit_matrix(problem) -> "np.ndarray | None":
+        """Integer cost matrix from EDGE_WEIGHT_SECTION, or None if the instance is not EXPLICIT."""
+        if str(getattr(problem, 'edge_weight_type', '')).upper() != 'EXPLICIT':
+            return None
+        n = problem.dimension
+        fmt = str(problem.edge_weight_format).upper()
+        nodes = list(problem.get_nodes())
+        m = np.zeros((n, n), dtype=np.int64)
+        if fmt == 'LOWER_ROW':
+            # Row k holds the weights from node k+1 to nodes 0..k (no diagonal)
+            for i, row in enumerate(problem.edge_weights, start=1):
+                m[i, :i] = row
+            m = m + m.T
+        else:
+            for a, i in enumerate(nodes):
+                for b, j in enumerate(nodes):
+                    m[a, b] = problem.get_weight(i, j)
+        return m
 
     @staticmethod
     def read_route_length_limit(path: str, name: str):

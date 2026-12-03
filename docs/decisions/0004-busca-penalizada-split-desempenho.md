@@ -106,22 +106,89 @@ Com a melhor rota de cada instância, 7 dos 12 ótimos do Li foram atingidos (Li
 conhecida; Li_25 segue com uma rota a mais (20 × 19). A variação entre sementes (ex.: Li_32 de
 0,07% a 0,40%) indica que várias sementes curtas rendem mais que uma única execução longa.
 
-## Comparação com a literatura (Uchoa et al., 2017)
+## Comparação com a literatura
 
-Fonte: E. Uchoa et al., "New Benchmark Instances for the Capacitated Vehicle Routing Problem",
-EJOR 2017 (preprint: optimization-online.org/wp-content/uploads/2014/10/4597.pdf), Tabela 10 (BKS
-do Li) e Tabela 14 (HGS de Vidal et al., melhor de 10 execuções). O site do CVRPLIB não respondeu
-nesta consulta (2026-12-02); valores posteriores a 2017 não foram conferidos.
+Fonte dos valores: Uchoa et al. (2017) [5], Tabelas 4 e 5 (ótimos de A e B), 10 (BKS do Li em 2017)
+e 14 (HGS de Vidal et al. [4], 10 execuções feitas por Uchoa et al.). Preprint consultado:
+optimization-online.org/wp-content/uploads/2014/10/4597.pdf. O site do CVRPLIB não respondeu nesta
+consulta (2026-12-02); melhorias posteriores a 2017 não tiveram autor e ano conferidos.
 
-- A coluna MD (duração máxima da rota) da Tabela 10 coincide com os 12 limites de
-  `Vrp-Set-Li/route_length_limits.csv` (confirmação independente da tese de F. Li).
-- Li_25 e Li_27: os `.sol` do repositório (16665,70 e 17320,00) são **menores** que o BKS de 2017
-  (16668,51 e 17343,38); são melhorias posteriores.
-- Li_21/23/24/26/28/31: a Tabela 10 traz BKS levemente menores que os `.sol` (ex.: Li_26 23971,74 ×
-  23977,73), mas o HGS em 2017 chegou exatamente aos valores dos `.sol`. A origem dessas diferenças
-  [não confirmada] (possivelmente outra convenção de distância nos trabalhos originais).
-- Nossas soluções empatam com o HGS de 2017 em Li_21, 23, 26 e 29 e ficam a até 3,7 unidades dele
-  em Li_24, 28, 30 e 31.
+### Conjuntos A e B — 46/46 ótimos
+
+Instâncias de Augerat et al. (1995) [1]; todas com até 100 clientes, otimalidade provada por
+Fukasawa et al. (2006) [3]. Os 46 ótimos das Tabelas 4 e 5 coincidem com os `.sol` do repositório e
+as rotas salvas em `arq_sol/` atingem todos (41 com a semente 1; 5 com sementes extras).
+
+### Li — 7/12 iguais ao melhor da literatura
+
+Instâncias de Li, Golden e Wasil (2005) [2]. A coluna MD da Tabela 10 coincide com os 12 limites de
+`Vrp-Set-Li/route_length_limits.csv`.
+
+| Instância | BKS 2017 | HGS [4] melhor de 10 | HGS média | Nosso melhor | Gap vs HGS melhor |
+|---|---|---|---|---|---|
+| Li_21 | 16212,74 | 16212,83 | 16212,83 | 16212,83 | empate |
+| Li_22 | 14499,04 | 14528,19 | 14545,76 | 14597,99 | +0,48% |
+| Li_23 | 18801,12 | 18801,13 | 18826,22 | 18801,13 | empate |
+| Li_24 | 21389,33 | 21389,43 | 21389,43 | 21389,43 | empate |
+| Li_25 | 16668,51 | 16705,11 | 16753,56 | 16996,74 | +1,75% |
+| Li_26 | 23971,74 | 23977,73 | 23977,73 | 23977,73 | empate |
+| Li_27 | 17343,38 | 17383,18 | 17411,96 | 17554,07 | +0,98% |
+| Li_28 | 26565,92 | 26566,04 | 26566,04 | 26566,04 | empate |
+| Li_29 | 29154,33 | 29154,34 | 29154,34 | 29154,34 | empate |
+| Li_30 | 31742,51 | 31742,64 | 31742,64 | 31743,84 | +0,004% |
+| Li_31 | 34330,84 | 34330,94 | 34330,94 | 34330,94 | empate |
+| Li_32 | 37159,41 | 37159,41 | 37159,41 | 37183,79 | +0,07% |
+
+- Em Li_21/24/26/28/31 o BKS de 2017 fica 0,1–6 unidades abaixo do próprio HGS; a causa (outra
+  convenção de distância nos trabalhos originais) é [não confirmada]. O HGS mede como o nosso código
+  e é a referência justa.
+- Li_25 e Li_27: os `.sol` do repositório (16665,70 e 17320,00) são menores que o BKS de 2017;
+  melhorias posteriores, autoria [não confirmada].
+- Ficamos atrás nas três instâncias de limite de comprimento apertado (Li_22/25/27, MD 900–1000),
+  onde a média do HGS também fica 0,3–0,5% acima do seu melhor.
+- Tempo: HGS 8–60 min por execução (máquina de Uchoa et al.); nós 6 h + sementes de 2 h
+  (hardware diferente, comparação indicativa).
+
+### Loggi (Vrp-Set-D)
+
+LoggiBUD (Loggi), usado no 12º DIMACS Implementation Challenge: Vehicle Routing (2021). Os melhores
+valores conhecidos são os `.sol` do repositório; autor e ano de cada um [não confirmados]. Matriz de
+distâncias por rua lida do `.vrp` (`EDGE_WEIGHT_TYPE: EXPLICIT`, suporte adicionado em `cvrp.py`;
+os 6 `.sol` recalculados batem exatamente com o custo declarado).
+
+Execução: `--granular 30 --beta 4 --ants 10 --time_limit 7200 --elitist --AG --save_routes`, 6
+instâncias em paralelo, sementes 1–7 de 2 h (`analise/analise_Ant_AG_ACO_20261202233119_Loggi.csv` e
+`analise/analise_Ant_AG_ACO_20261203032248_Loggi_sementes.csv`). Na semente 2 o Mac entrou em
+repouso por bateria fraca (04:28–09:12) e trabalhou só ~1 h. Melhor rota salva (viável, frota igual
+à da solução conhecida):
+
+| Instância | Melhor conhecido | Semente 1 | Melhor de 1–7 | Gap | Semente |
+|---|---|---|---|---|---|
+| Loggi-n401-k23 | 336903 | 338295 | 337685 | 0,23% | 3 |
+| Loggi-n501-k24 | 177176 | 178978 | 177671 | 0,28% | 3 |
+| Loggi-n601-k19 | 113155 | 113501 | 113501 | 0,31% | 1 |
+| Loggi-n601-k42 | 347059 | 348645 | 348079 | 0,29% | 5 |
+| Loggi-n901-k42 | 246301 | 250792 | 249098 | 1,14% | 4 |
+| Loggi-n1001-k31 | 284356 | 290517 | 288644 | 1,51% | 7 |
+
+Gap médio 1,03% (semente 1) → 0,63% (melhor de 7). Nenhuma atingiu o melhor conhecido; o ganho por
+semente extra cai rápido (as sementes 5–7 melhoraram só 2 das 6 instâncias).
+
+### Referências
+
+1. Augerat, P.; Belenguer, J. M.; Benavent, E.; Corberán, A.; Naddef, D.; Rinaldi, G. (1995).
+   *Computational results with a branch and cut code for the capacitated vehicle routing problem*.
+   Tech. Rep. 949-M, Université Joseph Fourier, Grenoble.
+2. Li, F.; Golden, B.; Wasil, E. (2005). Very large-scale vehicle routing: new test problems,
+   algorithms, and results. *Computers & Operations Research*, 32(5), 1165–1179.
+3. Fukasawa, R.; Longo, H.; Lysgaard, J.; Poggi de Aragão, M.; Reis, M.; Uchoa, E.; Werneck, R.
+   (2006). Robust branch-and-cut-and-price for the capacitated vehicle routing problem.
+   *Mathematical Programming*, 106(3), 491–511.
+4. Vidal, T.; Crainic, T. G.; Gendreau, M.; Lahrichi, N.; Rei, W. (2012). A hybrid genetic algorithm
+   for multidepot and periodic vehicle routing problems. *Operations Research*, 60(3), 611–624.
+5. Uchoa, E.; Pecin, D.; Pessoa, A.; Poggi, M.; Subramanian, A.; Vidal, T. (2017). New benchmark
+   instances for the capacitated vehicle routing problem. *European Journal of Operational
+   Research*, 257(3), 845–858 (páginas [não confirmadas] no preprint).
 
 ## Consequências
 
