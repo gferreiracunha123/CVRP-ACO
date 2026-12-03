@@ -60,6 +60,8 @@ Para cada `arq_sol/*.result` (filtrado por substring), encontra a instância nas
   (limite de comprimento por rota, None se não houver); `read_route_length_limit(path, name)`; `neighbors(k) -> ndarray[n, k]` (k clientes mais próximos);
   `real_cost(routes) -> float` (custo na unidade original).
 - `read_optimal_value(path) -> float | None` (estático).
+- `read_explicit_matrix(problem) -> ndarray | None` (estático): matriz de `EDGE_WEIGHT_SECTION` quando
+  `EDGE_WEIGHT_TYPE: EXPLICIT` (força `cost_scale = 1`); `None` nos demais tipos.
 - `route_cost(routes: list[list[int]]) -> int`, `route_one_cost(route) -> int`
 - `is_feasible(routes) -> bool` (imprime o motivo)
 - `plot(routes=None, edges=None, clear_edges=True, stop=True, sleep_time=0.01, nome=None, language="pt")`

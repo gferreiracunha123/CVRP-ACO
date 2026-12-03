@@ -15,12 +15,13 @@ Lidas por `tsplib95.load` em `cvrp.py:36` e `cvrp_ag_info.py:98`. Campos usados:
 | `CAPACITY` | capacidade de cada veículo → `CVRP.q` / `CVRPInfo.capacity` |
 | `NODE_COORD_SECTION` | coordenadas → `CVRP.coord` / `CVRPInfo.coords` |
 | `DEMAND_SECTION` | demandas → `CVRP.d` / `CVRPInfo.demand` |
-| `EDGE_WEIGHT_TYPE` | não lido; o código assume `EUC_2D` |
+| `EDGE_WEIGHT_TYPE` | `EXPLICIT` → matriz lida de `EDGE_WEIGHT_SECTION` (`CVRP.read_explicit_matrix`, escala 1; coordenadas só para gráficos); demais tipos → euclidiana pelas coordenadas |
 | `DEPOT_SECTION` | não lido; assume-se que o depósito é o **primeiro nó** |
 | `COMMENT` | não lido (em algumas instâncias contém o ótimo ou nº de veículos) |
 
-Instâncias com `EDGE_WEIGHT_TYPE` diferente de `EUC_2D` ou com matriz explícita (alguns arquivos do
-conjunto E/M podem ter) [não confirmado] não são tratadas corretamente.
+Matriz explícita: `LOWER_ROW` tem caminho rápido; outros formatos usam `tsplib95.get_weight`. Validado
+nas 6 instâncias Loggi (`Vrp-Set-D`): custo dos `.sol` recalculado = `Cost` declarado. Outros tipos
+não euclidianos (`GEO`, `ATT` etc.) continuam tratados como euclidianos [não validado].
 
 ### Soluções conhecidas `.sol`
 

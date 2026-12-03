@@ -46,6 +46,7 @@ analise/                CSVs de resultados (versionados)
 arq_sol/                rotas salvas por instância (gerados por versão anterior do código)
 images/{pt,in}/         SVGs das soluções (legenda em português / inglês)
 openspec/               fluxo de especificação OpenSpec (changes/specs)
+web/                    visualizador estático (animação das rotas); export_data.py gera data.js
 ```
 
 ## Como executar
@@ -116,4 +117,5 @@ AG, `--AG` ignorado, ótimo = 0) foram corrigidos. Pendências: `docs/roadmap.md
 | CLI e interfaces Python (não há API HTTP) | `docs/api-reference.md` |
 | Escrever testes | `docs/testing.md`, `.claude/rules/testing.md` |
 | Priorizar correções | `docs/roadmap.md` |
+| Processo experimental / reproduzir resultados | `docs/experimentos.md` |
 | Registrar decisão | `docs/decisions/README.md` |
