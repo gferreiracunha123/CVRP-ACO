@@ -49,7 +49,8 @@ analise/                CSVs de resultados (versionados)
 arq_sol/                rotas salvas por instância (gerados por versão anterior do código)
 images/{pt,in}/         SVGs das soluções (legenda em português / inglês)
 openspec/               fluxo de especificação OpenSpec (changes/specs)
-web/                    visualizador estático (animação das rotas); export_data.py gera data.js
+index.html, data.js     visualizador estático das rotas (raiz, para o GitHub Pages)
+web/export_data.py      gera data.js a partir de dataset/, Vrp-Set-*/ e arq_sol/
 ```
 
 ## Como executar
