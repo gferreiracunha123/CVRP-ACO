@@ -21,6 +21,7 @@ Instâncias: benchmarks CVRPLIB (formato TSPLIB `.vrp` + solução conhecida `.s
 | numpy / scipy | 1.26.4 / 1.12.0 |
 | matplotlib / networkx | 3.8.2 / 3.2.1 |
 | tsplib95 | 0.7.1 (leitura das instâncias) |
+| numba / pyvrp | 0.68.1 / 0.14.1 (kernels da busca local; referência HGS) |
 | tqdm, future | sem versão fixada (`future` é usado só por `past.builtins` em `cvrp_ag_runner.py`) |
 
 `requirements.txt` está desatualizado e com erro de digitação (`matplotltib`); use o `environment.yml`.
@@ -35,6 +36,8 @@ heuristicas.py          Heuristicas: ACO, Busca Tabu, VND e vizinhanças (swap, 
 tsp.py                  2-opt e 3-opt intra-rota
 memetic_ga.py           MemeticGA: AG memético integrado ao ACO (--AG), mesmo modelo/restrições do ACO
 penalized_search.py     PenalizedSearch: busca local com penalidade adaptativa (HGS), reparo, eliminação
+ls_kernels.py           kernels numba exatos (intra-rota, passada da busca penalizada, Split); ADR 0005
+pyvrp_baseline.py       referência: HGS do PyVRP no mesmo modelo, com tempo fixo ou igual ao nosso
 cvrp_ag_info.py         Route, Solution, CVRPInfo: modelo do AG antigo (--ag_legacy; 1-based, rotas [1..1])
 cvrp_ag_advancedga.py   AGAPopulation, CVRPAdvancedGA
 cvrp_ag_algorithm.py    classe base mínima do AG

@@ -20,6 +20,10 @@ import math
 import random as rd
 from copy import deepcopy
 
+import numpy as np
+
+import ls_kernels
+
 
 class MemeticGA:
 
@@ -136,38 +140,12 @@ class MemeticGA:
     def split(self, tour):
         """Optimal division of a giant tour into routes (Bellman on the tour order). Loads up to 1.5 Q
         and lengths up to 1.5 L are allowed and charged with the current penalty weights."""
-        c, d, q, L = self.cvrp.cl, self.cvrp.dl, self.cvrp.q, self.h.L
-        pq, pl = self.ps.pq, self.ps.pl
+        L = self.h.L
+        has_l = L is not None
         m = len(tour)
-        inf = float("inf")
-        cap = 1.5 * q
-        lcap = 1.5 * L if L is not None else inf
-        pot = [inf] * (m + 1)
-        pot[0] = 0.0
-        pred = [0] * (m + 1)
-        for i in range(m):
-            base = pot[i]
-            if base == inf:
-                continue
-            ld = 0
-            dist = 0
-            prev = 0
-            for j in range(i, m):
-                v = tour[j]
-                ld += d[v]
-                dist += c[prev][v]
-                prev = v
-                if j > i and (ld > cap or dist > lcap):
-                    break
-                ln = dist + c[v][0]
-                val = base + ln
-                if ld > q:
-                    val += pq * (ld - q)
-                if L is not None and ln > L:
-                    val += pl * (ln - L)
-                if val < pot[j + 1]:
-                    pot[j + 1] = val
-                    pred[j + 1] = i
+        # numba port of the Bellman loop (exact, see ls_kernels and ADR 0005)
+        pred = ls_kernels.split_dp(np.asarray(tour, dtype=np.int64), self.ps._c_np, self.ps._d_np,
+                                   self.cvrp.q, L if has_l else 0, has_l, self.ps.pq, self.ps.pl).tolist()
         routes = []
         j = m
         while j > 0:

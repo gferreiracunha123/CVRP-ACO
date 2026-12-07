@@ -1,0 +1,1175 @@
+%% 
+%% Copyright 2007-2020 Elsevier Ltd
+%% 
+%% This file is part of the 'Elsarticle Bundle'.
+%% ---------------------------------------------
+%% 
+%% It may be distributed under the conditions of the LaTeX Project Public
+%% License, either version 1.2 of this license or (at your option) any
+%% later version.  The latest version of this license is in
+%%    http://www.latex-project.org/lppl.txt
+%% and version 1.2 or later is part of all distributions of LaTeX
+%% version 1999/12/01 or later.
+%% 
+%% The list of all files belonging to the 'Elsarticle Bundle' is
+%% given in the file `manifest.txt'.
+%% 
+%% Template article for Elsevier's document class `elsarticle'
+%% with harvard style bibliographic references
+
+\documentclass[preprint,12pt,authoryear]{elsarticle}
+
+%% Use the option review to obtain double line spacing
+%% \documentclass[authoryear,preprint,review,12pt]{elsarticle}
+
+%% Use the options 1p,twocolumn; 3p; 3p,twocolumn; 5p; or 5p,twocolumn
+%% for a journal layout:
+%% \documentclass[final,1p,times,authoryear]{elsarticle}
+%% \documentclass[final,1p,times,twocolumn,authoryear]{elsarticle}
+%% \documentclass[final,3p,times,authoryear]{elsarticle}
+%% \documentclass[final,3p,times,twocolumn,authoryear]{elsarticle}
+%% \documentclass[final,5p,times,authoryear]{elsarticle}
+%% \documentclass[final,5p,times,twocolumn,authoryear]{elsarticle}
+
+%% For including figures, graphicx.sty has been loaded in
+%% elsarticle.cls. If you prefer to use the old commands
+%% please give \usepackage{epsfig}
+\usepackage{tikz}
+%% The amssymb package provides various useful mathematical symbols
+\usepackage{amssymb}
+\usepackage{svg}
+\usepackage{float}
+\usepackage[ruled,vlined,algo2e]{algorithm2e}
+\RequirePackage{algorithm,algorithmicx}
+\usepackage{amsmath}
+\usepackage{scalefnt}
+\usepackage[ruled,vlined,algo2e]{algorithm2e}
+\usepackage{array}
+\usepackage{geometry}
+\usepackage{pdflscape} 
+\usepackage{longtable}
+%\usepackage[brazilian]{babel}
+\usepackage{hyperref}% Para hifenização e nomes em português
+\usepackage[T1]{fontenc} % Para usar a codificação de fonte T1 para palavras com acentos
+\usepackage[utf8]{inputenc} % Para permitir o uso de caracteres acentuados diretamente no código
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{pgfplots}
+\usetikzlibrary{shapes.geometric, arrows, positioning}
+
+\tikzstyle{startstop} = [rectangle, rounded corners, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=red!30]
+\tikzstyle{process} = [rectangle, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=orange!30]
+\tikzstyle{decision} = [diamond, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=green!30]
+\tikzstyle{arrow} = [thick,->,>=stealth]
+\tikzstyle{input} = [trapezium, trapezium left angle=70, trapezium right angle=110, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=blue!30]
+
+
+
+% Pacote para criar páginas em paisagem
+%% The amsthm package provides extended theorem environments
+%% \usepackage{amsthm}
+
+%% The lineno packages adds line numbers. Start line numbering with
+%% \begin{linenumbers}, end it with \end{linenumbers}. Or switch it on
+%% for the whole article with \linenumbers.
+%% \usepackage{lineno}
+
+\journal{Expert Systems With Applications}
+
+\begin{document}
+
+\begin{frontmatter}
+
+%% Title, authors and addresses
+
+%% use the tnoteref command within \title for footnotes;
+%% use the tnotetext command for theassociated footnote;
+%% use the fnref command within \author or \affiliation for footnotes;
+%% use the fntext command for theassociated footnote;
+%% use the corref command within \author for corresponding author footnotes;
+%% use the cortext command for theassociated footnote;
+%% use the ead command for the email address,
+%% and the form \ead[url] for the home page:
+%% \title{Title\tnoteref{label1}}
+%% \tnotetext[label1]{}
+%% \author{Name\corref{cor1}\fnref{label2}}
+%% \ead{email address}
+%% \ead[url]{home page}
+%% \fntext[label2]{}
+%% \cortext[cor1]{}
+%% \affiliation{organization={},
+%%            addressline={}, 
+%%            city={},
+%%            postcode={}, 
+%%            state={},
+%%            country={}}
+%% \fntext[label3]{}
+
+\title{A Hybrid Metaheuristic Approach for Solving the Capacitated Vehicle Routing Problem: Integrating GA, ACO, and Tabu Search}
+
+%% use optional labels to link authors explicitly to addresses:
+%% \author[label1,label2]{}
+%% \affiliation[label1]{organization={},
+%%             addressline={},
+%%             city={},
+%%             postcode={},
+%%             state={},
+%%             country={}}
+%%
+%% \affiliation[label2]{organization={},
+%%             addressline={},
+%%             city={},
+%%             postcode={},
+%%             state={},
+%%             country={}}
+
+\author[DC]{Gabriel Ferreira Cunha} \ead{gfcunha@estudante.ufscar.br }
+\author[DC]{Roberto Santos Inoue} \ead{rsinoue@ufscar.br}
+\author[DC]{Edilson Reis Rodrigues Kato} \ead{kato@ufscar.br }
+\affiliation[DC]{organization={Computer Science Department, Federal University of São Carlos (UFSCar)},%Department and Organization
+           % addressline={}, 
+            city={São Carlos},
+           % postcode={}, 
+            state={São Paulo},
+            country={Brazil}}
+
+
+% \author{Roberto Santos Inoue}
+
+% \affiliation{organization={Computer Science Department, Federal University of São Carlos (UFSCar)},%Department and Organization
+%             addressline={}, 
+%             city={São Carlos},
+%             postcode={}, 
+%             state={São Paulo},
+%             country={Brazil}}
+
+% \author{Edilson Reis Rodrigues Kato}
+
+% \affiliation{organization={Computer Science Department, Federal University of São Carlos (UFSCar)},%Department and Organization
+%             addressline={}, 
+%             city={São Carlos},
+%             postcode={}, 
+%             state={São Paulo},
+%             country={Brazil}}
+
+\begin{abstract}
+\label{sec:abstract}
+
+The Capacitated Vehicle Routing Problem (CVRP) is a well-established challenge in combinatorial optimization, focusing on optimizing vehicle routes with limited capacity to fulfill customer demands efficiently. The goal is to minimize the total route cost within a weighted graph, a problem that is crucial in logistics and distribution sectors. This research introduces a hybrid metaheuristic that integrates a memetic Genetic Algorithm (GA), a rank-based MAX--MIN Ant Colony Optimization (ACO), Variable Neighborhood Descent (VND) and Tabu Search (TS). Each ant solution is improved by VND, the best ant of every iteration is intensified by Tabu Search and route elimination, and the GA evolves a population that exchanges solutions with the colony every iteration, using sector and order-based (OX + Split) crossovers and an education phase based on a penalized local search that temporarily accepts capacity and route-length violations. Granular neighborhoods and exact incremental evaluations allow the method to scale to instances with more than one thousand customers. Computational experiments on 84 benchmark instances show that the method reaches the proven optimum in all 46 instances of sets A and B of \citet{Augerat1995}, matches the best-known solution in 7 of the 12 very large-scale instances of \citet{Li2005} (average gap of 0.34\%), and obtains an average gap of 0.63\% on six real-world LoggiBUD instances with street-network distances. An ablation study shows that the memetic GA with penalized search reduces the average gap on sets A and B from 0.39\% (ACO + TS) to 0.02\%; over ten seeds, the average gap is 0.06\% against 0.42\% for ACO + TS (Wilcoxon signed-rank test, $p < 10^{-6}$). The method was also compared with the Hybrid Genetic Search of PyVRP on the same machine, the same model and the same time budget. HGS was statistically better on sets A and B (average gap 0.01\% versus 0.06\%), on a sample of 20 instances of set X with 100 to 1000 customers (0.34\% versus 1.22\%), and on Li and LoggiBUD with 2 hours per run; these results position the proposed method as a competitive ACO-based hybrid, but not as a new state of the art.
+
+\end{abstract}
+
+%%Graphical abstract
+\begin{graphicalabstract}
+\begin{figure}[H]
+    \includegraphics[width=0.90\linewidth]{figuras/Li_31.png}
+\end{figure}
+
+\end{graphicalabstract}
+
+%%Research highlights
+\begin{highlights}
+\item A hybrid metaheuristic combining a memetic Genetic Algorithm, MAX--MIN Ant Colony Optimization, VND and Tabu Search is proposed for the CVRP.
+\item A penalized local search with adaptive penalties and OX + Split crossover lets the GA cross infeasible regions and remove surplus routes.
+\item All 46 proven optima of sets A and B are reached; 7 of the 12 best-known solutions of the very large-scale Li instances (560--1200 customers) are matched.
+\item On real last-mile instances (LoggiBUD, 400--1000 customers, street distances) the average gap to the best-known solutions is 0.63\%.
+\item An ablation study quantifies the contribution of each component of the hybrid method.
+\item Ten-seed experiments, a sample of set X and a same-machine, equal-time comparison with PyVRP (HGS) with Wilcoxon tests give an honest picture of the method's position.
+\end{highlights}
+
+\begin{keyword}
+Capacitated Vehicle Routing Problem (CVRP), Genetic Algorithms (GA), Ant Colony Optimization (ACO), Tabu Search (TS), Artificial Intelligence, Hybrid Algorithms
+% Search problems, local search, Reinforcement learning, Vehicle routing, CVRP, Optimization.
+%% keywords here, in the form: keyword \sep keyword
+
+%% PACS codes here, in the form: \PACS code \sep code
+
+%% MSC codes here, in the form: \MSC code \sep code
+%% or \MSC[2008] code \sep code (2000 is the default)
+
+\end{keyword}
+
+\end{frontmatter}
+
+%% \linenumbers
+
+%% main text
+\setcounter{section}{0}
+\section{Introduction}
+\label{sec:intro}
+
+
+The Capacitated Vehicle Routing Problem (CVRP) is a well-known problem in combinatorial optimization that aims to optimize vehicle routes with limited storage capacity to meet specific customer demands \citep{Guedes_FigueiredoLeite_Aloise_2009}. The primary objective of CVRP is to find viable routes that minimize costs while ensuring that vehicles deliver goods according to customer load requirements \citep{7886072}. According to \citet{LAPORTE1992345}, this involves finding the lowest cost in a weighted graph within a Hamiltonian cycle \citep{MichaelKarp70}.
+
+In e-commerce logistics, the delivery process is divided into three phases: the first mile, middle mile, and last mile \citep{DBLP:journals/corr/abs-2009-12691}. During the first mile, packages are stored in large distribution centers (DC) and then grouped and sent to various expedition centers (EC). The middle mile involves distributing packages from DCs to ECs, typically using trucks or planes, where they are grouped for specific regions. Finally, the last mile is the final stage where packages are grouped into routes and delivered to the end consumer using various vehicles such as cars, motorcycles, or vans, depending on the quantity of packages.
+
+Last-mile delivery is notably challenging and accounts for about 50\% of the total delivery cost due to the complexity of route optimization and package grouping \citep{souza_dagosto_bandeira_almeida_2020}. The global logistics cost of last mile delivery is estimated at 70 billion euros annually in the major cities where urban freight transport (UFT) is prevalent \citep{lincoln_behrends_2012}. As a result, logistics companies are seeking innovative strategies to minimize costs while maintaining service quality and reducing the social, environmental, and economic impact of their operations \citep{souza_dagosto_bandeira_almeida_2020}.
+
+Given the high delivery volume in the last mile, it is often challenging to consolidate large quantities of packages for a single route. A route is defined as the path a vehicle takes from the depot to each customer to deliver packages \citep{souza2020soluccoes}. CVRP addresses these challenges by optimizing the distribution along a route, considering vehicle capacity constraints based on the volume of the package \citep{DBLP:journals/corr/abs-2009-12691}.
+
+Although exact CVRP solutions are computationally feasible only for small instances due to high complexity \citep{Guedes_FigueiredoLeite_Aloise_2009}, it remains critical to find efficient solutions for larger problems. CVRP aims to determine the shortest route between the depot and various destinations while considering each vehicle's storage capacity constraints. This involves optimizing routes based on vehicle count and capacity to reduce travel distance and route time, especially in the last mile.
+
+Due to the NP-hard complexity of CVRP in large instances \citep{DBLP:journals/corr/abs-2009-12691,Li2005}, various algorithms have been developed to find optimal solutions. The literature highlights artificial intelligence techniques for route optimization, including Genetic Algorithms (GA) \citep{Deng2012}, Fuzzy Clustering of C-means \citep{Elneima2021}, Ant Colony Optimization (ACO) \citep{Jia2021,hendrawan2024generating}, Tabu Search (TS) \citep{Li2021, ibrahimObaidOmar2018SCVR,MachadoAndréManhães2021Anhm}, Deep Reinforcement Learning \citep{Li2021}, Google OR-Tools, and Lin-Kernighan-Helsgaun (LKH) \citep{helsgaun2018using}. These algorithms, which employ metaheuristics and heuristics \citep{helsgaun2018using}, enable efficient solutions that meet classification and delivery time requirements. Recent surveys show that the field remains very active: \citet{Golden2023Evolution} analyze 135 survey articles on vehicle routing published between 2005 and 2022, and \citet{Liu2023HeuristicsSurvey} review constructive heuristics, improvement heuristics and metaheuristics, pointing to memetic algorithms as the most competitive class of heuristics for vehicle routing.
+
+For vehicle routing benchmark instances, \citet{MachadoAndréManhães2021Anhm} provided solutions for small and medium-sized problems, while \citet{Li2005} offered instances for very large problems with up to 1,200 customers, complete with estimated solutions.
+
+In this context, hybrid approaches offer significant advantages in computational performance and solution quality \citep{toth2015vehicle}. \citet{MachadoAndréManhães2021Anhm}, for example, proposed a hybrid matheuristic utilizing a hierarchical two-stage approach to solve CVRP. This method integrates the Greedy Randomized Adaptive Search Procedure (GRASP), exact models, and Variable Neighborhood Search (VNS) and has shown competitiveness in solution quality for small and medium-sized instances. \citet{haddadene2016grasp} also introduced a VRP approach using the hybrid Ant Colony System-Bees Swarm Optimization (ACS-BSO) algorithm to generate a multiday travel itinerary, addressing the limitations of the Travel Salesman Problem (TSP).
+
+Furthermore, \citet{Jia2021} tackled the Capacitated EV Routing Problem (CEVRP) with the Bilevel Ant Colony Optimization (BACO) algorithm. This algorithm treats CEVRP as a bilevel optimization problem, decomposing it into the Capacitated Vehicle Routing Problem (CVRP) and the Fixed Route Vehicle Charging Problem (FRVCP). BACO demonstrated superior performance compared to existing algorithms and improved best-known solutions for seven instances.
+
+Therefore, this work aims to develop hybrid solutions that optimize the Capacitated Vehicle Routing Problem (CVRP) by minimizing operational costs within an acceptable processing time. The proposed method combines a rank-based MAX--MIN Ant Colony Optimization (ACO) \citep{Stutzle2000MMAS,Bullnheimer1999Rank}, in which every ant solution is improved by Variable Neighborhood Descent (VND) \citep{Mladenovic1997VNS} and the best ant of each iteration is intensified by Tabu Search (TS), with a memetic Genetic Algorithm (GA). Instead of being used only once to build an initial solution, the GA evolves a population that exchanges solutions with the colony at every iteration; its offspring are educated by a penalized local search, inspired by the Hybrid Genetic Search (HGS) of \citet{Vidal2012HGS}, which temporarily accepts capacity and route-length violations.
+
+The main contributions of this paper are:
+\begin{itemize}
+    \item a hybrid GA+ACO+TS algorithm in which the colony and a memetic GA cooperate at every iteration, with pheromone reinforcement driven by both ants and GA offspring;
+    \item the use of sector and OX + Split crossovers \citep{Prins2004Split}, route elimination and a penalized search with adaptive penalties to reduce the fleet size, which is the main difficulty in instances with tight route-length limits;
+    \item granular neighborhoods \citep{Toth2003Granular} and exact incremental evaluations that make the method applicable to instances with up to 1200 customers;
+    \item an experimental evaluation on 84 instances (sets A and B, a sample of set X, set Li and the real-world LoggiBUD instances), including an ablation study, ten-seed experiments with statistical tests, and a same-machine, equal-time comparison with the HGS of PyVRP.
+\end{itemize}
+
+
+\subsection{Organization of the Paper}
+This paper is organized as follows: Section \ref{sec:relatedWork} provides a review of relevant research, highlighting key contributions and methodologies that justify the present study's relevance and necessity. Section \ref{sec:problemFormulation} formulates the CVRP, detailing the problem and its constraints. Section \ref{sec:proposal} introduces the research proposal, detailing the hybrid approach that combines the ACO and TS algorithms with GA, including their integration and implementation. Section \ref{sec:results} presents and discusses experimental results, evaluating the proposed hybrid method's performance compared to existing solutions. Finally, Section \ref{sec:conclusion} summarizes the conclusions drawn from this research, discussing the implications of the findings and potential areas for future work.
+
+\section{Related work} \label{sec:relatedWork}
+
+Several studies have explored advanced algorithms and hybrid approaches for solving the Capacitated Vehicle Routing Problem (CVRP). \citet{MachadoAndréManhães2021Anhm} presents an extensive evaluation of benchmark results for CVRP, utilizing various algorithms to address different problem instances. In their analysis of type A benchmarks, the MGV-CP algorithm consistently found the Best Known Solutions (BKS) in 21 out of 27 instances, demonstrating a strong performance. The hybrid algorithms HGA-VNS and MGV-CP were notably effective, with MGV-CP excelling in smaller instances and HGA-VNS showing superior results for larger instances. For type B benchmarks, the MGV-CP algorithm achieved BKS in 18 out of 23 instances, again outperforming other methods in smaller and medium-sized instances, while HGA-VNS proved optimal for larger problem sizes (see Tables \ref{tab:VNS} and \ref{tab:VNSB}).
+
+\begin{table}[H]
+\setlength{\tabcolsep}{4pt}
+\centering
+\begin{tabular}{cccccccccc}
+\hline
+Instance & DELS & LNS-ACO & OHGA & \multicolumn{2}{c}{CVRP-FA} &  \multicolumn{2}{c}{HGA-VNS} & \multicolumn{2}{c}{MGV-CP}  \\
+& &  &  Best & Avg & Best & Avg & Best & Avg  \\
+\hline
+A-n32-k5 & 784 & 784 & 784 & 796 & 798.1 & 784 & 802 & 784 \\
+A-n33-k5 & 661 & 661 & 661 & 661 & 661 & 679 & 661 & 661 \\
+A-n33-k6 & 742 & 742 & 742 & 742 & 742.7 & 742 & 760 & 742 \\
+A-n34-k5 & 778 & 778 & 778 & 778 & 778 & 779 & 796 & 778 \\
+A-n36-k5 & 799 & 799 & 799 & 799 & 804.2 & 799 & 799 & 799 \\
+A-n37-k5 & 669 & 669 & 669 & 669 & 669 & 669 & 669 & 669 \\
+A-n37-k6 & 949 & 949 & 949 & 949 & 955.5 & 949 & 949 & 949 \\
+A-n38-k5 & 730 & 730 & 730 & 730 & 730.7 & 730 & 730 & 730 \\
+A-n39-k5 & 822 & 822 & 822 & 822 & 822 & 822 & 822 & 822 \\
+A-n39-k6 & 831 & 831 & 833 & 831 & 834.6 & 831 & 831 & 831 \\
+A-n44-k6 & 937 & 937 & 937 & 937 & 937 & 937 & 937 & 937 \\
+A-n45-k6 & 944 & 944 & 958 & 953 & 953.4 & 944 & 944 & 945.2 \\
+A-n45-k7 & 1146 & 1146 & 1146 & 1147 & 1153.3 & 1146 & 1146 & 1146 \\
+A-n46-k7 & 914 & 914 & 914 & 914 & 914 & 919 & 931 & 914 \\
+A-n48-k7 & 1073 & 1084 & 1073 & 1073 & 1073 & 1090 & 1073 & 1073 \\
+\end{tabular}
+\caption{Comparative results for set A, adapted from \cite{MachadoAndréManhães2021Anhm}.}
+\label{tab:VNS}
+\end{table}
+
+\begin{table}[!ht]
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{cccccccccc}
+\hline
+Instance & DELS & LNS-ACO & OHGA & \multicolumn{2}{c}{CVRP-FA} &  \multicolumn{2}{c}{HGA-VNS} & \multicolumn{2}{c}{MGV-CP}  \\
+& &  &  Best & Avg & Best & Avg & Best & Avg  \\
+\hline
+B-n31-k5 & 672 & 672 & 672 & 672 & 672 & 672 & 672 & 672 \\
+B-n34-k5 & 788 & 788 & 788 & 788 & 789.7 & 788 & 788 & 788 \\
+B-n35-k5 & 955 & 955 & 955 & 955 & 955.1 & 955 & 955 & 955 \\
+B-n38-k6 & 805 & 805 & 805 & 806 & 806.2 & 807 & 822 & 805 \\
+B-n39-k5 & 549 & 549 & 549 & 550 & 553.9 & 552 & 566 & 549 \\
+B-n41-k6 & 829 & 829 & 829 & 829 & 829.8 & 829 & 829 & 829 \\
+B-n43-k6 & 742 & 742 & 742 & 742 & 742 & 742 & 742 & 742 \\
+B-n44-k7 & 909 & 909 & 909 & 909 & 913.3 & 909 & 921 & 909 \\
+B-n45-k5 & 751 & 751 & 751 & 751 & 754.2 & 751 & 763 & 751 \\
+B-n45-k6 & 678 & 678 & 680 & 686 & 692.8 & 678 & 690 & 678 \\
+B-n50-k7 1 & 741 & 741 & 741 & 741 & 744.8 & 741 & 753 & 741 \\
+B-n50-k8 & 1313 & 1319 & 1315 & 1318 & 1329.6 & 1315 & 1324 & 1313 \\
+B-n51-k7 & 1033 & 1032 & – & 1032 & - & 1037 & 1053 & 1032 \\
+B-n52-k7 & 747 & 747 & 747 & 747 & 747.6 & 751 & 768 & 747 \\
+B-n56-k7 & 707 & 707 & 711 & 709 & 713.9 & 710 & 728 & 707 \\
+B-n57-k7 & 1153 & – & 1153 & 1162.5 & 1153 & 1153 & 1155 \\
+B-n57-k9 & 1599 & 1598 & 1603 & 1610 & 1615.2 & 1598 & 1598 & 1598 \\
+\end{tabular}
+\caption{Comparative results for set B, adapted from \cite{MachadoAndréManhães2021Anhm}.}
+\label{tab:VNSB}
+\end{table}
+
+Another significant contribution is made by \citet{hendrawan2024generating}, who introduced a hybrid Ant Colony System (ACS) and Brainstorm Optimization Algorithm (BSOA) for creating multi-day travel itineraries. This approach addresses limitations in the traditional Traveling Salesman Problem (TSP) and shows superior performance in key metrics such as fitness value, total cost, and travel duration compared to other methods like Genetic Algorithm (GA), Tabu Search, and Simulated Annealing. Specifically, the hybrid ACS-BSOA achieved an average fitness value of 0.6704 across five sets of 30 random Points of Interest, outperforming GA (0.6337), Tabu Search (0.6469), and Simulated Annealing (0.6626). It also optimized travel duration more effectively, generating itineraries that required less time compared to other algorithms \citep{hendrawan2024generating}.
+
+Among population-based methods, the Hybrid Genetic Search (HGS) of \citet{Vidal2012HGS}, later released as an open-source CVRP solver \citep{Vidal2022HGSCVRP}, is one of the most successful approaches. Its key ingredients are the representation of individuals as giant tours split into routes by dynamic programming \citep{Prins2004Split}, the education of every offspring by local search, and the exploration of infeasible solutions through adaptive penalties. \citet{Uchoa2017} report HGS results for the Li instances, which are used as a reference in Section \ref{sec:results}. In the ant colony literature, the MAX--MIN Ant System \citep{Stutzle2000MMAS} bounds the pheromone values to avoid premature stagnation, and the rank-based Ant System \citep{Bullnheimer1999Rank} lets only the best ants of each iteration deposit pheromone, in proportion to their rank. Both ideas are adopted in the present work.
+
+For large-scale instances, recent state-of-the-art heuristics rely on local search acceleration and localized optimization. FILO \citep{Accorsi2021FILO} combines iterated local search with granular neighborhoods, static move descriptors and simulated-annealing acceptance, and AILS-II \citep{Maximo2024AILSII} uses an adaptive iterated local search with an elite set, outperforming previous methods on instances with up to 30,000 vertices. The HGS framework is also available in the PyVRP package \citep{Wouda2024PyVRP}, which makes high-quality baselines easier to reproduce. New benchmark sets keep pushing the scale of the problem, such as the XL instances with 1,000 to 10,000 customers \citep{Queiroga2026XL}.
+
+Ant colony methods for the CVRP have also continued to evolve. \citet{Ahmed2023ESACS} proposed an enhanced Ant Colony System based on subpaths, which preserves promising segments of good solutions during the construction, and \citet{Ye2023DeepACO} introduced DeepACO, in which a neural network learns the heuristic information that guides the ants, improving the classical ACO on several routing problems, including the CVRP. More recently, large language models have been used to generate the heuristics and the pheromone guidance of ACO and other metaheuristics automatically \citep{Ye2024ReEvo}. In parallel, learning-based solvers have been surveyed by \citet{Wu2024NCOSurvey}, and initiatives such as the EURO Meets NeurIPS 2022 Vehicle Routing Competition \citep{Kool2023EURONeurIPS} and the benchmark of 10,000 instances with optimal solutions of \citet{Queiroga2021Optimal10000} were created to compare machine learning and operations research methods on the same basis. In these comparisons, hybrid genetic algorithms with local search, such as HGS, remain the reference in solution quality, which motivates the combination of a memetic GA with ACO proposed in this work.
+In summary, the reviewed literature demonstrates the effectiveness of various metaheuristic techniques in solving complex routing problems. Studies such as those by \citet{MachadoAndréManhães2021Anhm} highlight the efficacy of hybrid algorithms like HGA-VNS and MGV-CP in different benchmark scenarios, while \citet{hendrawan2024generating} showcases the advantages of hybrid approaches in itinerary planning. These advancements underscore the importance of continued exploration and refinement of optimization techniques to address increasingly complex and varied challenges in the field of combinatorial optimization.
+
+\section{Problem Formulation} 
+\label{sec:problemFormulation}
+
+The Capacitated Vehicle Routing Problem (CVRP) is a variant of the Vehicle Routing Problem (VRP) that incorporates storage constraints. Each vehicle has a limit on the number of packages it can carry on a route, which is directly dependent on its storage capacity. This constraint directly influences the primary objective of the CVRP: to find the shortest route between the depot and various destinations. Routes are calculated based on the quantity and capacity of available vehicles, so that the distance traveled by each vehicle and, consequently, the overall operational efficiency, is optimized, such as fuel consumption and freight expenses, which are necessary for efficient logistics operations. In CVRP, several constraints are defined: each vehicle has a limit on the number of packages it can carry for a given route. The capacity is determined by the type of vehicle used. Consequently, CVRP aims to find the shortest route between the depot and various delivery destinations and must return to the depot\citep{Jia2021}, \citep{LAPORTE1992345}.
+
+To compute routes using available vehicles so that the distance traveled by each is minimized, vehicles used for last-mile deliveries must have a maximum load capacity. Additional constraints such as weight, volume, number of packages, and time windows can be added as variations of the Vehicle Routing Problem (VRP).
+
+The constraints for CVRP are defined as follows. For this research, we focus on the cost minimization model, where constraints are set to minimize the route while adhering to the following rules: ensuring that each route is served by only one vehicle, that no vehicle exceeds its capacity, and that each vehicle's route starts and ends at the depot.
+
+According to \cite{Zulfiqar8350799}, the CVRP can be represented by a mathematical model that defines its constraints and parameters \citep{FAIZ2014105}.
+
+The parameters that define the problem are:
+\begin{itemize}
+    \item $n$ Set of vehicles and depots,
+    \item $m$ Number of vehicles,
+    \item $C$ Capacity of each vehicle,
+    \item $D_i$ Demand of customer $i$,
+    \item $d_{ij}^{k}$ Distance between customer $i$ and customer $j$ for vehicle $k$, and
+     \item $x_{ij}^{k} = \begin{cases} 
+      1 & \text{if vehicle } k \text{ travels from customer } i \text{ to } j \\
+      0 & \text{else where}
+      \end{cases}$
+    \item $K$ Total number of vehicles used.
+\end{itemize}
+
+The constraints are defined as:
+\begin{enumerate}
+    \item Minimize  the total distance traveled while adhering to the system's constraints 
+    \begin{align}\label{eq:minTotalDistance}
+        &\text{Minimize } \left( f(x) \right) = \sum_{i=1}^{n} \sum_{j=i}^{n} \sum_{k=1}^{m} d_{ij} x_{ij}^{k}.
+    \end{align}
+    
+    \item Ensure that each point in the route is visited by exactly one vehicle.
+    \begin{align} \label{eq:routeVisited}
+        &\sum_{k=1}^{m} \sum_{j=0}^{n} x_{ij}^{k} = 1 & \text{for } j=0, \ldots, i-1, i+1, \ldots, n.
+    \end{align}
+    
+    \item Define the vehicle capacity constraints.
+    \begin{align}\label{eq:vehicleCapacityConstraints}
+        &\sum_{j=0}^{n} D_j \left( \sum_{i=0}^{n} x_{ij}^{k} \right) \le C & \text{for } k = 1, \ldots, m, \, i \ne j.
+    \end{align}
+    
+    \item Ensure that vehicles start and end at the depot.
+    \begin{align}
+        &\sum_{j=0}^{n} x_{j0}^{k} \le 1 & \text{for } k = 1, \ldots, m, \label{eq:startToEnd} \\
+        &\sum_{i=0}^{n} x_{0i}^{k} \le 1 & \text{for } k = 1, \ldots, m.\label{eq:EndToStart}
+    \end{align}
+\end{enumerate}
+
+To address the Capacitated Vehicle Routing Problem (CVRP), several key equations are utilized to model the constraints and objectives. Equation \eqref{eq:minTotalDistance} aims to minimize the total distance traveled by all vehicles, which is essential for optimizing routes. Equation \eqref{eq:routeVisited} ensures that each customer is visited exactly once by summing the decision variables for all vehicles and destinations. This constraint guarantees that no customer is omitted or visited more than once. Equation \eqref{eq:vehicleCapacityConstraints} imposes capacity constraints on vehicles, ensuring that the total demand served by each vehicle does not exceed its capacity. This is crucial to maintaining operational feasibility and ensuring the constraints of the problem. Finally, Equations \eqref{eq:startToEnd} and \eqref{eq:EndToStart} ensure that each vehicle starts and ends its route at the depot. These equations collectively ensure that the vehicles operate within the defined constraints and optimize the route process effectively.
+
+Some benchmark sets, such as the very large-scale instances of \citet{Li2005}, also impose a maximum length $L$ on each route (distance-constrained CVRP). In this case, the following constraint is added:
+\begin{align}\label{eq:routeLength}
+    &\sum_{i=0}^{n} \sum_{j=0}^{n} d_{ij}\, x_{ij}^{k} \le L & \text{for } k = 1, \ldots, m.
+\end{align}
+The TSPLIB files of the Li instances do not declare this limit (they have no \texttt{DISTANCE} field), although their best-known solutions respect it: the longest routes of these solutions stop just below round values such as 900 or 1000. The limits used in this work were taken from the thesis of \citet{LiThesis2005} and coincide with the column MD reported by \citet{Uchoa2017}. Ignoring constraint \eqref{eq:routeLength} produces solutions that seem to be better than the best-known values but are infeasible for the original problem; for this reason, all results reported in Section \ref{sec:results} were checked against both constraints \eqref{eq:vehicleCapacityConstraints} and \eqref{eq:routeLength}.
+
+Regarding distances, sets A and B follow the TSPLIB convention (Euclidean distances rounded to the nearest integer), whereas the reference values of the Li set use real-valued Euclidean distances. The implementation therefore stores distances in fixed point, $\mathrm{rint}(1000 \cdot d_{ij})$, whenever the coordinates are not integers, which keeps integer arithmetic exact and reproduces the published costs to within $0.05$. The LoggiBUD instances provide an explicit matrix of street-network distances, which is used as is.
+
+Given these constraints, there are various approaches to solving the problem. Several authors use metaheuristic techniques to explore the search space and find efficient solutions, considering factors such as defined constraints. These approaches aim to improve the efficiency and optimization of CVRP.
+
+Among the various existing models, the use of independent drivers is the most common for last-mile delivery procedures. This model, frequently employed by major delivery companies like Loggi, Uber, and Rappi, is known as the sharing economy, where drivers register on an online platform and receive a list of packages for delivery without needing to return to the depot. In contrast, traditional models involve companies managing the entire delivery process up to the final route, as exemplified by postal services. In both models, vehicles collect packages from an Expedition Center (EC) or distribution center (DC) and follow the final delivery route defined by the list of packages to be distributed \citep{DBLP:journals/corr/abs-2009-12691}.
+
+Figure \ref{fig:loggi} illustrates the distribution model used by the logistics company Loggi, depicting the allocation of each vehicle and defining the shortest delivery route based on the order of the packages.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=10cm]{figuras/loggiv2.png}
+\caption{Delivery Model of Loggi \cite{DBLP:journals/corr/abs-2009-12691}. }
+\label{fig:loggi}
+\end{figure}
+
+To make the model sustainable, logistics companies face numerous challenges, including reducing processing time and managing the complexity of routing packages, consolidating them into loads, and generating routes for final delivery. In the last stage, independent drivers collect packages from ECs for final delivery to consumers \citep{DBLP:journals/corr/abs-2009-12691}.
+
+
+\section{Proposal} \label{sec:proposal}
+
+The objective of this research is to develop an algorithm that addresses the Capacitated Vehicle Routing Problem (CVRP). To achieve this, various strategies will be implemented and analyzed within a computational algorithm. The goal is to develop hybrid solutions that can optimize CVRP results, minimizing operational costs and ensuring viable processing times.
+
+The justification for adopting the Ant Colony Optimization (ACO) method is based on the results obtained by \cite{Jia2021}, which demonstrated its effectiveness in finding high-quality solutions compared to other algorithms, especially for large instances. This choice aligns with the main objective of this research: to solve the CVRP efficiently within an acceptable computational time.
+
+A strategy involves employing various techniques of metaheuristics, including Genetic Algorithms (GA), to generate an initial set of global solutions, which can then be refined using Ant Colony Optimization (ACO). For the local search phase, Tabu Search is utilized because of its effectiveness in thoroughly exploring the solution space. This method helps to avoid local optima and discover more promising solutions \citep{ibrahimObaidOmar2018SCVR}.
+This hybrid approach provides benefits in terms of both computational performance and solution quality \citep{toth2015vehicle}. According to the experimental results presented by \cite{ibrahimObaidOmar2018SCVR}, using only Tabu Search yielded good execution times for instances with up to 75 routes, where each vehicle completed one route. The longest time was observed for the instance with 101 routes for clients, where 14 vehicles traveled the routes in 4 minutes and 26 seconds, while the shortest time was 11 seconds for a route with 22 clients using 4 vehicles, as detailed in Table \ref{tab:tabu}.
+
+\begin{table}[!ht]
+\centering
+ \resizebox{1.1\textwidth}{!}{%
+\begin{tabular}{cccccc}
+\hline
+Instances & Optimal Result & No. of Vehicles & Overload & Execution Time \\
+\hline
+H.M.S \\
+E-n101-k14 & 1122 & 14 & 1 & 00:04:26 \\
+E-n101-k8 & 835 & 8 & 3 & 00:02:54 \\
+E-n13-k4 & 247 & 4 & 0 & 00:00:06 \\
+E-n22-k4 & 375 & 4 & 0 & 00:00:11 \\
+E-n23-k3 & 569 & 3 & 0 & 00:00:09 \\
+E-n30-k3 & 506 & 4 & 0 & 00:00:14 \\
+E-n31-k7 & 427 & 7 & 0 & 00:00:28 \\
+E-n33-k4 & 835 & 4 & 0 & 00:00:17 \\
+E-n51-k5 & 521 & 5 & 0 & 00:00:35 \\
+E-n76-k10 & 830 & 10 & 0 & 00:01:59 \\
+E-n76-k14 & 1021 & 15 & 0 & 00:03:00 \\
+E-n76-k7 & 662 & 7 & 0 & 00:01:25 \\
+E-n76-k8 & 756 & 8 & 0 & 00:01:35 \\
+\hline
+\end{tabular}%
+}
+\caption{Experimental Results \cite{ibrahimObaidOmar2018SCVR}.}
+\label{tab:tabu}
+\end{table}
+\vspace{10pt} 
+
+Thus, as presented in this section, the choice of the hybrid method combining Ant Colony Optimization with Tabu Search is expected to allow a comprehensive exploration of the search space, avoiding local minima and seeking more promising solutions. This hybrid approach aims to provide efficient and high quality CVRP solutions by combining GA with ACO and Tabu Search, which can improve performance and effectiveness in solving CVRP problems \citep{toth2015vehicle}.
+
+\subsection{Overview of the hybrid method}
+
+In the proposed method, solutions are found through an iterative process that combines four components: (i) a rank-based MAX--MIN ant colony that builds solutions guided by pheromone and distance; (ii) a VND applied to every ant; (iii) a Tabu Search and a route-elimination procedure applied to the best ant of each iteration; and (iv) a memetic GA whose population exchanges solutions with the colony at every iteration. Figure \ref{fig:flowchart} summarizes the flow.
+
+\begin{figure}[H]
+\centering
+\scalebox{0.78}{%
+\begin{tikzpicture}[node distance=0.55cm]
+\node (start) [startstop] {Start};
+\node (read) [input, below=of start, text width=6cm] {Read instance ($n$, $Q$, $d_{ij}$, optional $L$ and fleet $K$)};
+\node (init) [process, below=of read, text width=9cm] {Initial solution: nearest neighbor + VND;\\ GA: initial population (20 individuals) + $2\times20$ offspring};
+\node (tau) [process, below=of init, text width=7cm] {Pheromone matrix $\tau_{ij} \leftarrow \tau_{\max}$};
+\node (ants) [process, below=of tau, text width=9cm] {Each ant builds a solution (roulette on $\tau^{\alpha}\eta^{\beta}$, granular candidate lists) and applies VND};
+\node (tabu) [process, below=of ants, text width=9cm] {Best ant of the iteration: Tabu Search + route elimination (penalized search and repair)};
+\node (ga) [process, below=of tabu, text width=9cm] {Memetic GA: best ant enters the population; 30 offspring (sector or OX + Split crossover), educated by penalized search; the best offspring replaces the best ant if better};
+\node (upd) [process, below=of ga, text width=9cm] {Update global best; evaporation; rank-based and elitist deposit; bound $\tau$ to $[\tau_{\min}, \tau_{\max}]$};
+\node (stop) [decision, below=of upd, aspect=2.2, text width=3.6cm] {Iterations, patience or time limit reached?};
+\node (end) [startstop, below=of stop] {Return best solution};
+\draw [arrow] (start) -- (read);
+\draw [arrow] (read) -- (init);
+\draw [arrow] (init) -- (tau);
+\draw [arrow] (tau) -- (ants);
+\draw [arrow] (ants) -- (tabu);
+\draw [arrow] (tabu) -- (ga);
+\draw [arrow] (ga) -- (upd);
+\draw [arrow] (upd) -- (stop);
+\draw [arrow] (stop) -- node[right] {yes} (end);
+\draw [arrow] (stop.west) -- node[above] {no} ++(-2.6,0) |- (ants.west);
+\end{tikzpicture}%
+}
+\caption{Flowchart of the hybrid GA+ACO+TS algorithm.}
+\label{fig:flowchart}
+\end{figure}
+
+Algorithm \ref{alg:aco} presents the main loop. Solutions are compared lexicographically by the pair (number of routes above the fleet size $K$, cost) whenever the instance name defines $K$ (for example, \texttt{-k5}); this reproduces the convention of the reference optima of sets A and B, which assume at most $K$ vehicles. A solution within the fleet always wins over one that exceeds it.
+
+\begin{algorithm}[!htb]
+\scriptsize
+\caption{Hybrid GA+ACO+TS algorithm}
+\label{alg:aco}
+\SetAlgoLined
+\KwIn{instance; iterations; ants; $\rho$; $k$; $\alpha$; $\beta$; patience; time\_limit}
+\KwOut{best\_cost; best\_route}
+best\_route = VND(nearest\_neighbor());\\
+population = GA\_initial\_population(); best\_route = best(best\_route, best(population));\\
+compute $\tau_{\max}$, $\tau_{\min}$ from best\_route; trail = matrix filled with $\tau_{\max}$;\\
+\For{i from 1 to iterations}{
+    list = empty list;\\
+    \For{a from 1 to ants}{
+        solution = run\_ant(trail);\\
+        solution = VND(solution);\\
+        add solution to list;\\
+    }
+    it\_best = best solution in list;\\
+    it\_best = tabu\_search(it\_best, ls\_iters, $k$, tenure);\\
+    it\_best = route\_elimination(it\_best);\\
+    insert it\_best into population;\\
+    child = GA\_generation(population, 30 offspring);\\
+    \If{child is better than it\_best}{ it\_best = child; }
+    \If{it\_best is better than best\_route}{ best\_route = it\_best; update $\tau_{\max}$, $\tau_{\min}$; }
+    trail = $(1 - \rho) \times$ trail;\\
+    sort list by (excess routes, cost);\\
+    \For{r from 0 to $k-1$}{
+        reinforce(list[r], $(k-r)/\mathrm{cost}(\mathrm{list}[r])$, trail);\\
+    }
+    \If{elitist}{ reinforce(best\_route, $k/\mathrm{cost}(\mathrm{best\_route})$, trail); }
+    clip trail to $[\tau_{\min}, \tau_{\max}]$;\\
+    \If{no improvement in the last \emph{patience} iterations \textbf{or} time\_limit exceeded}{ stop the loop; }
+}
+\textbf{return} cost(best\_route), best\_route;
+\end{algorithm}
+
+\subsection{Solution construction and pheromone update}
+
+Each ant starts a route at the depot and extends it while there is an unvisited customer that fits in the remaining capacity (and, when there is a length limit, such that the route can still return to the depot within $L$); only then does it return to the depot and open a new route. The next customer $j$ is chosen from the set $N_i$ of feasible candidates by a roulette wheel with probability
+\begin{align}\label{eq:probability}
+    p_{ij} = \frac{\tau_{ij}^{\alpha}\,\eta_{ij}^{\beta}}{\sum_{l \in N_i} \tau_{il}^{\alpha}\,\eta_{il}^{\beta}}, \qquad \eta_{ij} = \frac{1}{d_{ij}}.
+\end{align}
+For large instances ($n > 200$), $N_i$ is restricted to the $K_g = 30$ nearest neighbors of $i$ that are still feasible (granular candidate lists \citep{Toth2003Granular}); if none of them fits, all feasible customers are considered. The construction is summarized in Function run\_ant.
+
+\begin{function}[!htb]
+\scriptsize
+\caption{run\_ant(trail)}
+\SetAlgoLined
+\KwIn{trail}
+\KwOut{solution}
+$solution =$ empty list; $visited =$ boolean list with $n$ elements, initialized to False;\\
+\While{there is an unvisited customer}{
+    $path = [0]$; $v = 0$; $load = 0$; $length = 0$;\\
+    \While{True}{
+        $can =$ unvisited customers $i$ (restricted to the $K_g$ nearest neighbors of $v$ when granular) with $load + D_i \leq Q$ and $length + d_{vi} + d_{i0} \leq L$;\\
+        \If{size of $can$ is 0}{
+            stop the loop;
+        }
+        $weight_i = \tau_{vi}^{\alpha} \cdot (1/d_{vi})^{\beta}$ for each $i$ in $can$;\\
+        \# roulette wheel\\
+        $v' =$ randomly choose an element of $can$ with weights $weight$;\\
+        $length \mathrel{+}= d_{vv'}$; $v = v'$;\\
+        add $v$ to $path$; $load \mathrel{+}= D_v$; $visited[v] =$ True;\\
+    }
+    add $path$ to $solution$;\\
+}
+\textbf{return} $solution$;
+\end{function}
+
+At the end of each iteration, the pheromone matrix is updated in four steps, following the MAX--MIN Ant System \citep{Stutzle2000MMAS} with rank-based reinforcement \citep{Bullnheimer1999Rank}:
+
+\begin{itemize}
+    \item \textbf{Evaporation}: $\tau_{ij} \leftarrow (1-\rho)\,\tau_{ij}$ for all edges.
+    \item \textbf{Rank-based deposit}: the $k$ best ants of the iteration, $s_0, \ldots, s_{k-1}$, deposit $\Delta\tau = (k-r)/C(s_r)$ on each edge of their routes, including the return to the depot.
+    \item \textbf{Elitist deposit}: the best solution found so far, $s^{*}$, deposits $k/C(s^{*})$.
+    \item \textbf{Bounds}: $\tau_{ij}$ is clipped to $[\tau_{\min}, \tau_{\max}]$, where
+    \begin{align}\label{eq:bounds}
+        \tau_{\max} = \frac{W}{\rho\, C(s^{*})}, \qquad \tau_{\min} = \frac{\tau_{\max}}{2n}, \qquad W = \frac{k(k+1)}{2} + k.
+    \end{align}
+    The bounds are recomputed whenever $s^{*}$ improves, and the matrix is initialized with $\tau_{\max}$.
+\end{itemize}
+
+\subsection{Local search: VND, Tabu Search and route elimination}
+
+Every ant solution is improved by a VND \citep{Mladenovic1997VNS} that explores, in random order and with first improvement, four neighborhoods: \emph{swap} (exchange of two customers of different routes), \emph{replace} (relocation of a customer to another route), \emph{2-opt*} (exchange of the tails of two routes) and an \emph{intra-route} optimization with 2-opt and 3-opt. Moves that violate the capacity or the route length are rejected. In large instances, swap, replace and 2-opt* evaluate only pairs (customer, one of its $K_g$ nearest neighbors). Three exact accelerations, which do not change the sequence of moves, keep the search fast: a route that is already a local optimum for 2-opt/3-opt is not processed again; a pair of customers is reevaluated only if one of its two routes changed since its last unsuccessful evaluation; and the route length in 2-opt* is checked in $O(1)$ with prefix sums. A vectorized 3-opt is used for routes with 30 or more nodes.
+
+The best ant of each iteration is then refined by a Tabu Search with $\max(2, n/10)$ rounds. In each round, a shake procedure destroys $k$ randomly chosen routes, which become tabu together with their current cost, rebuilds each of their customers as a single-customer route, and applies VND. Moves that recreate a tabu route with a cost not lower than the recorded one are forbidden (tenure of 10 rounds). Improvements of the best solution are always accepted, and the search returns to the best solution when the current cost exceeds it by more than 1\%.
+
+Finally, a \emph{route elimination} step tries to empty each of the two smallest routes of the best ant: their customers are reinserted, in decreasing order of demand, at the position of minimum penalized cost, even if this violates capacity or route length; the resulting solution is optimized by the penalized search described below and, if still infeasible, repaired. The first feasible result that is better than the original solution is accepted. This step is essential in instances where the length limit is close to the vehicle capacity, in which the feasible-only search cannot remove a route when all the others are already full.
+
+\subsection{Memetic Genetic Algorithm}
+
+The GA works on the same solution model as the colony (routes, integer costs, capacity, route length and fleet). Its initial population has 20 individuals: the greedy solution and randomized constructions guided only by the heuristic $\eta$, all improved by VND, followed by 40 offspring before the colony starts. Parents are chosen by binary tournament, and the replacement is steady-state: an offspring enters the population if it is not a duplicate and is better than the worst member.
+
+Two crossovers are used, each with probability 0.5:
+\begin{itemize}
+    \item \textbf{Sector crossover}: a random route of parent $B$ and its angular neighbors around the depot (from 1 to $\lfloor \text{routes}/3 \rfloor$ routes) are copied into parent $A$, after removing their customers from the routes of $A$; a mutation (probability 0.3) then moves one customer to a feasible position in another route.
+    \item \textbf{OX + Split}: each parent is converted into a giant tour (routes sorted by angle around the depot); the order crossover (OX) copies a segment of $A$ and completes it in the order of $B$; the Split procedure \citep{Prins2004Split} divides the tour into routes of minimum cost by dynamic programming, accepting loads up to $1.5Q$ and lengths up to $1.5L$ with penalty.
+\end{itemize}
+
+Each offspring is \emph{educated} by a penalized local search inspired by HGS \citep{Vidal2012HGS}. During this search, capacity and route length may be violated, and the objective becomes
+\begin{align}\label{eq:penalized}
+    f_P(s) = C(s) + P_Q \sum_{r \in s} \max\left(0, \mathrm{load}_r - Q\right) + P_L \sum_{r \in s} \max\left(0, \mathrm{len}_r - L\right).
+\end{align}
+The moves (relocation before or after a neighbor, relocation to an empty route, swap and two variants of 2-opt*) are restricted to the granular neighbor lists and are followed by 2-opt/3-opt within routes. The weights start with $P_Q = \max d_{ij} / \max D_i$ and $P_L = 1$, and every 50 educations each weight is multiplied by 1.2 if fewer than 25\% of the educated offspring were feasible for that constraint, or by 0.85 if more than 35\% were. An offspring that remains infeasible is repaired, with probability 0.5, by the same search with weights multiplied by 10 and then by 100; otherwise it is discarded. With probability 0.3, a route elimination step is also applied. Infeasible solutions never enter the population nor become the best solution.
+
+At every iteration, the best ant enters the population and 30 offspring are generated. If the best offspring is better than the best ant of the iteration, it replaces it and therefore reinforces the pheromone trail and may become the global best solution. This exchange makes the GA a continuous source of diversity and intensification for the colony, rather than a mere generator of the initial solution.
+
+\subsection{Stopping criteria and parameters}
+
+The algorithm stops after a maximum number of iterations, after a number of consecutive iterations without improvement of the best solution (\emph{patience}), or when a time limit is exceeded. The execution is sequential and reproducible: with the same random seed and parameters, the result is identical. Table \ref{tab:params} lists the parameters used in the experiments; the values for the large instances were selected in short preliminary runs (3 to 5 minutes per configuration) on Li\_21 and Li\_25.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{llcc}
+\hline
+Component & Parameter & Sets A and B & Li and LoggiBUD \\
+\hline
+ACO & ants & 20 & 10 \\
+ & $\alpha$ / $\beta$ & 1 / 2 & 1 / 4 \\
+ & evaporation $\rho$ & 0.1 & 0.1 \\
+ & ranked ants $k$ & 3 & 3 \\
+ & elitist deposit & yes & yes \\
+ & granular lists $K_g$ & full neighborhood & 30 \\
+Tabu Search & rounds / tenure & $\max(2, n/10)$ / 10 & $\max(2, n/10)$ / 10 \\
+GA & population / offspring per iteration & 20 / 30 & 20 / 30 \\
+ & OX + Split probability & 0.5 & 0.5 \\
+Penalized search & target feasible ratio & 25\%--35\% & 25\%--35\% \\
+Stopping & max. iterations / patience & 100 / 33 & time limit only \\
+ & time limit per run & -- & 6 h (Li, seed 1); 2 h (other seeds) \\
+\hline
+\end{tabular}
+\caption{Parameters of the hybrid algorithm.}
+\label{tab:params}
+\end{table}
+
+To validate the proposed algorithm, tests were performed on benchmark instances from the CVRPLIB repository and on real-world instances from the LoggiBUD dataset, and the results were compared with the optimal or best-known solutions and with the literature. To achieve this goal, the following steps were established:
+
+\begin{itemize}
+    \item Develop the GA+ACO+TS algorithm for the CVRP.
+    \item Conduct computational experiments using the benchmark instances.
+    \item Compare the results obtained with known optimal solutions and with other optimization methods.
+    \item Analyze the contribution of each component, the advantages, limitations and potential improvements of the proposed algorithm.
+\end{itemize}
+\section{Results}
+\label{sec:results}
+
+\subsection{Experimental setup}
+
+The algorithm was implemented in Python 3.11 (NumPy 1.26). In the final version, the three most expensive routines (the intra-route 2-opt/3-opt loop, one pass of the inter-route phase of the penalized search, and the Split procedure) were compiled with Numba 0.68 as line-by-line ports that keep the same order of moves and of arithmetic operations; with the same seed and an iteration-based stopping rule, they produce exactly the same routes as the pure Python code (verified on 900 random routes and 21 complete runs), while running about four times faster (Li\_32: 228 s $\rightarrow$ 60 s for the same three iterations). All experiments were conducted on a MacBook with a 10-core processor (4 performance and 6 efficiency cores). Each run uses a single core, since the ants are processed sequentially; several instances were run in parallel, never with more processes than cores except in the first Li campaign (12 processes on 10 cores). Execution times are wall-clock times and should be regarded as indicative.
+
+Five sets of instances were used, totaling 84 instances:
+\begin{itemize}
+    \item \textbf{Sets A and B} \citep{Augerat1995}: 46 instances with 30 to 79 customers, whose optima were proven by \citet{Fukasawa2006}. The benchmark problems were sourced from the CVRPLIB repository\footnote{Available at \url{http://vrp.galgos.inf.puc-rio.br/index.php/en/.}}.
+    \item \textbf{Set X} \citep{Uchoa2017}: a sample of 20 instances with 100 to 1000 customers, spread over the whole set (X-n101-k25 to X-n1001-k43, Table \ref{tab:resultX}), chosen by size before any run. As usual for this set, the fleet size is not limited.
+    \item \textbf{Set Li} \citep{Li2005}: 12 very large-scale instances with 560 to 1200 customers, with capacity and route-length constraints (Section \ref{sec:problemFormulation}).
+    \item \textbf{LoggiBUD}: six real last-mile instances from Loggi with 400 to 1000 customers and street-network distances, used in the 12th DIMACS Implementation Challenge on vehicle routing \citep{DIMACS2021,DBLP:journals/corr/abs-2009-12691}.
+\end{itemize}
+
+The quality of a solution with cost $C$ is measured by the gap to the optimal or best-known solution (BKS) $C_{\mathrm{BKS}}$:
+\begin{align}\label{eq:gap}
+    \mathrm{Gap}\,(\%) = 100 \cdot \frac{C - C_{\mathrm{BKS}}}{C_{\mathrm{BKS}}}.
+\end{align}
+Every reported solution was verified independently of the solver, by recomputing it from the instance file: each customer is visited exactly once, the load of every route does not exceed the capacity, the length of every route does not exceed the limit (Li), the recomputed total cost equals the reported cost, and the number of routes is compared with that of the known solution.
+
+The protocol was the following. For sets A and B, all instances were solved with seed 1 (maximum of 100 iterations, patience of 33 iterations). The five instances in which seed 1 did not reach the optimum were run again with seeds 2 to 9 (maximum of 500 iterations, patience of 200). For the Li set, each instance was solved with seed 1 and a time limit of 6 hours, and the eight instances still open were run with seeds 2, 3 and 4 and a time limit of 2 hours each. For the LoggiBUD set, seeds 1 to 7 were used with a time limit of 2 hours each. In all cases, the best solution over the seeds is reported together with the result of seed 1.
+
+For the statistical analysis, sets A and B were solved again with seeds 1 to 10, both with the complete method and with ACO+TS (100 iterations, patience of 33). The X sample was solved with seeds 1 to 5 and the time rule of the 12th DIMACS Challenge, $T = 2.4\,n$ seconds per run, where $n$ is the number of customers \citep{DIMACS2021}.
+
+\textbf{Reference method.} To compare with the state of the art on equal terms, the Hybrid Genetic Search (HGS) of PyVRP 0.14.1 \citep{Wouda2024PyVRP,Vidal2022HGSCVRP}, an open-source C++ implementation with a Python interface, was run on the same machine and on exactly the same model: the same integer (fixed-point, for Li) distance matrix, capacity, maximum route length and fleet size. Each PyVRP run received the same wall-clock time as the corresponding run of the proposed method: on sets A and B, the time of our run with the same instance and seed; on set X, $T = 2.4\,n$ seconds; and on Li and LoggiBUD, 2 hours (one seed, because of the computational cost). Every PyVRP solution was verified with the same independent checker, and its cost was recomputed. Both methods were always run with at most nine simultaneous processes on the ten cores.
+
+Methods are compared with the two-sided Wilcoxon signed-rank test applied to the average gap per instance (paired by instance); instances in which both methods have the same average gap are discarded by the test.
+
+\subsection{Sets A and B}
+
+Tables \ref{tab:resultA} and \ref{tab:resultB} compare two versions of the method on sets A and B. The column \emph{ACO+TS} corresponds to the ant colony with VND and Tabu Search, without the memetic GA and without route elimination (and, therefore, without the penalized search and the OX + Split crossover); the column \emph{GA+ACO+TS} corresponds to the complete hybrid method. Both use seed 1 and the same ACO parameters. The fields of the tables are:
+
+\begin{itemize}
+    \item \textbf{Opt.}: proven optimal value of the instance.
+    \item \textbf{Veh.}: number of routes (vehicles) of the solution found.
+    \item \textbf{Cost}: cost of the solution found; values in bold are optimal.
+    \item \textbf{Gap}: gap to the optimum, Eq. \eqref{eq:gap}.
+    \item \textbf{Time}: execution time in seconds.
+    \item \textbf{It.}: index of the last iteration executed.
+    \item \textbf{Best}: best cost over all seeds of the complete method; $\dagger$ marks the instances in which the optimum was reached with seeds 2--9.
+\end{itemize}
+
+The instance names give the set, the number of nodes and the fleet size; for example, A-n36-k5 belongs to set A, has 36 nodes (35 customers and the depot) and 5 vehicles.
+
+\newgeometry{left=1cm, right=1cm, top=1.5cm, bottom=1.5cm}
+\begin{landscape}
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|l|r|rrrr|rrrrr|r|}
+    \hline
+     & & \multicolumn{4}{c|}{\textbf{ACO+TS}} & \multicolumn{5}{c|}{\textbf{GA+ACO+TS} (seed 1)} & \\
+    Instance & Opt. & Veh. & Cost & Gap (\%) & Time (s) & Veh. & Cost & Gap (\%) & Time (s) & It. & Best \\ \hline
+A-n36-k5 & 799 & 5 & \textbf{799} & 0.00 & 2 & 5 & \textbf{799} & 0.00 & 14 & 32 & \textbf{799} \\
+A-n37-k5 & 669 & 5 & \textbf{669} & 0.00 & 2 & 5 & \textbf{669} & 0.00 & 13 & 32 & \textbf{669} \\
+A-n37-k6 & 949 & 6 & \textbf{949} & 0.00 & 6 & 6 & \textbf{949} & 0.00 & 20 & 32 & \textbf{949} \\
+A-n38-k5 & 730 & 5 & \textbf{730} & 0.00 & 3 & 5 & \textbf{730} & 0.00 & 17 & 34 & \textbf{730} \\
+A-n39-k5 & 822 & 5 & \textbf{822} & 0.00 & 4 & 5 & \textbf{822} & 0.00 & 19 & 33 & \textbf{822} \\
+A-n39-k6 & 831 & 6 & 833 & 0.24 & 3 & 6 & \textbf{831} & 0.00 & 17 & 32 & \textbf{831} \\
+A-n44-k6 & 937 & 6 & \textbf{937} & 0.00 & 8 & 6 & \textbf{937} & 0.00 & 22 & 32 & \textbf{937} \\
+A-n45-k6 & 944 & 6 & 963 & 2.01 & 6 & 6 & \textbf{944} & 0.00 & 21 & 32 & \textbf{944} \\
+A-n45-k7 & 1146 & 7 & 1147 & 0.09 & 7 & 7 & \textbf{1146} & 0.00 & 26 & 33 & \textbf{1146} \\
+A-n46-k7 & 914 & 7 & \textbf{914} & 0.00 & 7 & 7 & \textbf{914} & 0.00 & 21 & 33 & \textbf{914} \\
+A-n48-k7 & 1073 & 7 & 1076 & 0.28 & 7 & 7 & \textbf{1073} & 0.00 & 21 & 32 & \textbf{1073} \\
+A-n53-k7 & 1010 & 7 & 1017 & 0.69 & 9 & 7 & \textbf{1010} & 0.00 & 36 & 44 & \textbf{1010} \\
+A-n54-k7 & 1167 & 7 & \textbf{1167} & 0.00 & 19 & 7 & \textbf{1167} & 0.00 & 34 & 32 & \textbf{1167} \\
+A-n55-k9 & 1073 & 9 & 1074 & 0.09 & 8 & 9 & \textbf{1073} & 0.00 & 25 & 33 & \textbf{1073} \\
+A-n60-k9 & 1354 & 9 & 1358 & 0.30 & 14 & 9 & \textbf{1354} & 0.00 & 62 & 51 & \textbf{1354} \\
+A-n61-k9 & 1034 & 9 & 1040 & 0.58 & 25 & 9 & 1035 & 0.10 & 54 & 57 & 1034$^{\dagger}$ \\
+A-n62-k8 & 1288 & 8 & 1297 & 0.70 & 26 & 8 & \textbf{1288} & 0.00 & 55 & 46 & \textbf{1288} \\
+A-n63-k9 & 1616 & 9 & 1634 & 1.11 & 16 & 9 & \textbf{1616} & 0.00 & 133 & 99 & \textbf{1616} \\
+A-n63-k10 & 1314 & 10 & 1319 & 0.38 & 23 & 10 & \textbf{1314} & 0.00 & 73 & 67 & \textbf{1314} \\
+A-n64-k9 & 1401 & 9 & 1414 & 0.93 & 25 & 9 & \textbf{1401} & 0.00 & 70 & 56 & \textbf{1401} \\
+A-n65-k9 & 1174 & 9 & 1178 & 0.34 & 20 & 9 & 1178 & 0.34 & 37 & 33 & 1174$^{\dagger}$ \\
+A-n69-k9 & 1159 & 9 & 1165 & 0.52 & 20 & 9 & \textbf{1159} & 0.00 & 43 & 35 & \textbf{1159} \\
+A-n80-k10 & 1763 & 10 & 1792 & 1.64 & 24 & 10 & 1766 & 0.17 & 160 & 81 & 1763$^{\dagger}$ \\ \hline
+\multicolumn{2}{|l|}{Average / optima} & & 8/23 & 0.43 & 12.3 & & 20/23 & 0.03 & 43.2 & & 23/23 \\ \hline
+    \end{tabular}
+    \caption{Results for set A: ACO+TS compared with the complete GA+ACO+TS method.}
+    \label{tab:resultA}
+\end{table}
+
+\clearpage
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|l|r|rrrr|rrrrr|r|}
+    \hline
+     & & \multicolumn{4}{c|}{\textbf{ACO+TS}} & \multicolumn{5}{c|}{\textbf{GA+ACO+TS} (seed 1)} & \\
+    Instance & Opt. & Veh. & Cost & Gap (\%) & Time (s) & Veh. & Cost & Gap (\%) & Time (s) & It. & Best \\ \hline
+B-n31-k5 & 672 & 5 & \textbf{672} & 0.00 & 1 & 5 & \textbf{672} & 0.00 & 14 & 32 & \textbf{672} \\
+B-n34-k5 & 788 & 5 & \textbf{788} & 0.00 & 1 & 5 & \textbf{788} & 0.00 & 17 & 32 & \textbf{788} \\
+B-n35-k5 & 955 & 5 & \textbf{955} & 0.00 & 2 & 5 & \textbf{955} & 0.00 & 19 & 32 & \textbf{955} \\
+B-n38-k6 & 805 & 6 & \textbf{805} & 0.00 & 5 & 6 & \textbf{805} & 0.00 & 22 & 35 & \textbf{805} \\
+B-n39-k5 & 549 & 5 & \textbf{549} & 0.00 & 2 & 5 & \textbf{549} & 0.00 & 14 & 32 & \textbf{549} \\
+B-n41-k6 & 829 & 6 & \textbf{829} & 0.00 & 3 & 6 & \textbf{829} & 0.00 & 22 & 34 & \textbf{829} \\
+B-n43-k6 & 742 & 6 & \textbf{742} & 0.00 & 5 & 6 & \textbf{742} & 0.00 & 23 & 32 & \textbf{742} \\
+B-n44-k7 & 909 & 7 & \textbf{909} & 0.00 & 3 & 7 & \textbf{909} & 0.00 & 21 & 32 & \textbf{909} \\
+B-n45-k5 & 751 & 5 & \textbf{751} & 0.00 & 6 & 5 & \textbf{751} & 0.00 & 22 & 32 & \textbf{751} \\
+B-n45-k6 & 678 & 6 & 682 & 0.59 & 6 & 6 & \textbf{678} & 0.00 & 22 & 39 & \textbf{678} \\
+B-n50-k7 & 741 & 7 & \textbf{741} & 0.00 & 5 & 7 & \textbf{741} & 0.00 & 23 & 32 & \textbf{741} \\
+B-n50-k8 & 1312 & 8 & 1323 & 0.84 & 5 & 8 & 1313 & 0.08 & 35 & 39 & 1312$^{\dagger}$ \\
+B-n51-k7 & 1032 & 7 & \textbf{1032} & 0.00 & 10 & 7 & \textbf{1032} & 0.00 & 25 & 32 & \textbf{1032} \\
+B-n52-k7 & 747 & 7 & 748 & 0.13 & 6 & 7 & \textbf{747} & 0.00 & 29 & 37 & \textbf{747} \\
+B-n56-k7 & 707 & 7 & \textbf{707} & 0.00 & 8 & 7 & \textbf{707} & 0.00 & 37 & 45 & \textbf{707} \\
+B-n57-k7 & 1153 & 7 & 1174 & 1.82 & 12 & 7 & \textbf{1153} & 0.00 & 64 & 68 & \textbf{1153} \\
+B-n57-k9 & 1598 & 9 & 1600 & 0.13 & 22 & 9 & \textbf{1598} & 0.00 & 69 & 65 & \textbf{1598} \\
+B-n63-k10 & 1496 & 10 & 1510 & 0.94 & 22 & 10 & \textbf{1496} & 0.00 & 49 & 41 & \textbf{1496} \\
+B-n64-k9 & 861 & 9 & 864 & 0.35 & 18 & 9 & \textbf{861} & 0.00 & 49 & 58 & \textbf{861} \\
+B-n66-k9 & 1316 & 9 & 1324 & 0.61 & 26 & 9 & \textbf{1316} & 0.00 & 65 & 52 & \textbf{1316} \\
+B-n67-k10 & 1032 & 10 & 1040 & 0.78 & 25 & 10 & \textbf{1032} & 0.00 & 37 & 34 & \textbf{1032} \\
+B-n68-k9 & 1272 & 9 & 1283 & 0.86 & 26 & 9 & 1275 & 0.24 & 71 & 52 & 1272$^{\dagger}$ \\
+B-n78-k10 & 1221 & 10 & 1229 & 0.66 & 23 & 10 & \textbf{1221} & 0.00 & 129 & 75 & \textbf{1221} \\ \hline
+\multicolumn{2}{|l|}{Average / optima} & & 12/23 & 0.34 & 10.5 & & 21/23 & 0.01 & 38.2 & & 23/23 \\ \hline
+    \end{tabular}
+    \caption{Results for set B: ACO+TS compared with the complete GA+ACO+TS method.}
+    \label{tab:resultB}
+\end{table}
+\clearpage
+\end{landscape}
+\restoregeometry
+
+With a single seed, ACO+TS reaches the optimum in 20 of the 46 instances, with an average gap of 0.38\% and an average time of 11 seconds per instance. The complete GA+ACO+TS method reaches the optimum in 41 instances, with an average gap of 0.02\% and an average time of 41 seconds, and the solutions of the remaining five instances (A-n61-k9, A-n65-k9, A-n80-k10, B-n50-k8 and B-n68-k9) are between 0.08\% and 0.34\% above the optimum. With seeds 2 to 9, these five instances also reached the optimum, each one in 2 to 7 of the 8 additional seeds, with run times of 3 to 15 minutes. Therefore, the method reaches all 46 proven optima of sets A and B, a result comparable to the best methods in Tables \ref{tab:VNS} and \ref{tab:VNSB}. All solutions use exactly the fleet size $K$ given in the instance name.
+
+The higher execution time of GA+ACO+TS is due to the 30 offspring educated at each iteration; the iterations themselves are similar in number (32 to 99), because both versions stop when the best solution does not improve for 33 iterations. The five instances that required additional seeds also show that a single run is not enough to guarantee the optimum in the larger instances of these sets: the variability between seeds is low in cost (at most 0.34\%) but decisive to close the last units of the gap.
+
+\subsection{Robustness over ten seeds and comparison with HGS on sets A and B}
+
+Tables \ref{tab:seedsA} and \ref{tab:seedsB} report the results of ten seeds per instance for ACO+TS, the complete method and PyVRP. The complete method reached the optimum in at least one seed in all 46 instances, and in 369 of the 460 runs (80\%), with an average gap of 0.061\% and a standard deviation of the cost of at most 8.1 units (A-n80-k10). ACO+TS reached the optimum in some seed in only 29 instances and in 210 runs (46\%), with an average gap of 0.422\%. The complete method was better in 32 instances and worse in none (the other 14 are ties, all runs at the optimum for both), and the difference is significant (Wilcoxon signed-rank test, $W = 0$, $p = 7.9 \times 10^{-7}$). This confirms, with ten seeds and a statistical test, the conclusion of the single-seed comparison of Tables \ref{tab:resultA} and \ref{tab:resultB}. The average time of ACO+TS (17.6 s) is not directly comparable with that of the complete method (35.5 s), since the ACO+TS runs already used the compiled kernels, whereas the GA+ACO+TS runs of these tables used the pure Python version (the solutions are identical; only the time changes).
+
+With exactly the same time per run, PyVRP reached the optimum in some seed in all 46 instances and in 435 of the 460 runs (95\%), with an average gap of 0.011\%. The proposed method was better in two instances (B-n45-k6 and A-n53-k7), worse in 19, and tied in 25, and the difference is significant ($W = 24$, $p = 0.0015$). The instances in which the difference is larger are the largest of each set (A-n63-k9, A-n63-k10, A-n64-k9, A-n80-k10, B-n68-k9), in which the proposed method needs several seeds to close the last units of the gap, whereas HGS reaches the optimum in almost every run. Therefore, on sets A and B, the method is clearly better than its ACO+TS core and comparable to the methods of Tables \ref{tab:VNS} and \ref{tab:VNSB} in the best solution, but HGS is more reliable for the same time.
+
+\newgeometry{left=1cm, right=1cm, top=1.5cm, bottom=1.5cm}
+\begin{landscape}
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \begin{tabular}{|l|r|rrrr|rrrrr|rrr|}
+    \hline
+     & & \multicolumn{4}{c|}{\textbf{ACO+TS}} & \multicolumn{5}{c|}{\textbf{GA+ACO+TS}} & \multicolumn{3}{c|}{\textbf{PyVRP (HGS)}, equal time} \\
+    Instance & Opt. & Best & Avg. gap & Hits & Time & Best & Avg. gap & SD & Hits & Time & Avg. gap & SD & Hits \\ \hline
+A-n36-k5 & 799 & \textbf{799} & 0.00 & 10 & 5 & \textbf{799} & 0.00 & 0.0 & 10 & 13 & 0.00 & 0.0 & 10 \\
+A-n37-k5 & 669 & \textbf{669} & 0.00 & 10 & 4 & \textbf{669} & 0.00 & 0.0 & 10 & 12 & 0.00 & 0.0 & 10 \\
+A-n37-k6 & 949 & \textbf{949} & 0.06 & 8 & 7 & \textbf{949} & 0.00 & 0.0 & 10 & 19 & 0.00 & 0.0 & 10 \\
+A-n38-k5 & 730 & \textbf{730} & 0.00 & 10 & 6 & \textbf{730} & 0.00 & 0.0 & 10 & 15 & 0.00 & 0.0 & 10 \\
+A-n39-k5 & 822 & \textbf{822} & 0.00 & 10 & 6 & \textbf{822} & 0.00 & 0.0 & 10 & 18 & 0.00 & 0.0 & 10 \\
+A-n39-k6 & 831 & \textbf{831} & 0.19 & 2 & 5 & \textbf{831} & 0.05 & 0.8 & 8 & 25 & 0.05 & 0.8 & 8 \\
+A-n44-k6 & 937 & \textbf{937} & 0.12 & 9 & 11 & \textbf{937} & 0.00 & 0.0 & 10 & 24 & 0.00 & 0.0 & 10 \\
+A-n45-k6 & 944 & 948 & 1.36 & 0 & 10 & \textbf{944} & 0.00 & 0.0 & 10 & 24 & 0.00 & 0.0 & 10 \\
+A-n45-k7 & 1146 & \textbf{1146} & 0.10 & 3 & 12 & \textbf{1146} & 0.00 & 0.0 & 10 & 26 & 0.00 & 0.0 & 10 \\
+A-n46-k7 & 914 & \textbf{914} & 0.00 & 10 & 10 & \textbf{914} & 0.00 & 0.0 & 10 & 21 & 0.00 & 0.0 & 10 \\
+A-n48-k7 & 1073 & \textbf{1073} & 0.06 & 7 & 13 & \textbf{1073} & 0.00 & 0.0 & 10 & 20 & 0.00 & 0.0 & 10 \\
+A-n53-k7 & 1010 & 1017 & 0.69 & 0 & 13 & \textbf{1010} & 0.01 & 0.3 & 9 & 33 & 0.07 & 2.2 & 9 \\
+A-n54-k7 & 1167 & \textbf{1167} & 0.02 & 9 & 24 & \textbf{1167} & 0.00 & 0.0 & 10 & 36 & 0.00 & 0.0 & 10 \\
+A-n55-k9 & 1073 & \textbf{1073} & 0.08 & 1 & 14 & \textbf{1073} & 0.00 & 0.0 & 10 & 26 & 0.00 & 0.0 & 10 \\
+A-n60-k9 & 1354 & \textbf{1354} & 0.17 & 2 & 31 & \textbf{1354} & 0.03 & 1.3 & 9 & 44 & 0.00 & 0.0 & 10 \\
+A-n61-k9 & 1034 & 1040 & 2.62 & 0 & 29 & \textbf{1034} & 0.16 & 1.4 & 1 & 40 & 0.07 & 0.5 & 3 \\
+A-n62-k8 & 1288 & 1293 & 0.96 & 0 & 32 & \textbf{1288} & 0.05 & 1.6 & 8 & 51 & 0.00 & 0.0 & 10 \\
+A-n63-k9 & 1616 & \textbf{1616} & 0.96 & 1 & 28 & \textbf{1616} & 0.36 & 6.1 & 5 & 59 & 0.00 & 0.0 & 10 \\
+A-n63-k10 & 1314 & \textbf{1314} & 0.40 & 1 & 34 & \textbf{1314} & 0.25 & 2.3 & 3 & 62 & 0.00 & 0.0 & 10 \\
+A-n64-k9 & 1401 & 1413 & 1.16 & 0 & 28 & \textbf{1401} & 0.29 & 5.9 & 4 & 61 & 0.00 & 0.0 & 10 \\
+A-n65-k9 & 1174 & 1177 & 0.40 & 0 & 36 & \textbf{1174} & 0.21 & 1.4 & 2 & 42 & 0.18 & 1.4 & 3 \\
+A-n69-k9 & 1159 & 1163 & 0.72 & 0 & 36 & \textbf{1159} & 0.12 & 2.3 & 7 & 57 & 0.03 & 1.3 & 9 \\
+A-n80-k10 & 1763 & 1784 & 1.55 & 0 & 62 & \textbf{1763} & 0.51 & 8.1 & 1 & 118 & 0.00 & 0.0 & 10 \\
+\hline
+\multicolumn{2}{|l|}{Average / total} & 15/23 & 0.50 & 93/230 & 19.9 & 23/23 & 0.09 & & 177/230 & 36.8 & 0.02 & & 212/230 \\ \hline
+    \end{tabular}
+    \caption{Set A over ten seeds. Best: best cost over the seeds (bold: optimal); Avg. gap: average gap (\%) over the seeds; SD: standard deviation of the cost; Hits: number of the ten runs that reached the optimum; Time: average time per run (s). PyVRP received, in each run, the time of the GA+ACO+TS run with the same instance and seed, and reached the optimum in some seed in every instance.}
+    \label{tab:seedsA}
+\end{table}
+
+\clearpage
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \begin{tabular}{|l|r|rrrr|rrrrr|rrr|}
+    \hline
+     & & \multicolumn{4}{c|}{\textbf{ACO+TS}} & \multicolumn{5}{c|}{\textbf{GA+ACO+TS}} & \multicolumn{3}{c|}{\textbf{PyVRP (HGS)}, equal time} \\
+    Instance & Opt. & Best & Avg. gap & Hits & Time & Best & Avg. gap & SD & Hits & Time & Avg. gap & SD & Hits \\ \hline
+B-n31-k5 & 672 & \textbf{672} & 0.00 & 10 & 2 & \textbf{672} & 0.00 & 0.0 & 10 & 14 & 0.00 & 0.0 & 10 \\
+B-n34-k5 & 788 & \textbf{788} & 0.00 & 10 & 2 & \textbf{788} & 0.00 & 0.0 & 10 & 17 & 0.00 & 0.0 & 10 \\
+B-n35-k5 & 955 & \textbf{955} & 0.00 & 10 & 3 & \textbf{955} & 0.00 & 0.0 & 10 & 19 & 0.00 & 0.0 & 10 \\
+B-n38-k6 & 805 & \textbf{805} & 0.05 & 6 & 6 & \textbf{805} & 0.00 & 0.0 & 10 & 24 & 0.00 & 0.0 & 10 \\
+B-n39-k5 & 549 & \textbf{549} & 0.00 & 10 & 4 & \textbf{549} & 0.00 & 0.0 & 10 & 14 & 0.00 & 0.0 & 10 \\
+B-n41-k6 & 829 & \textbf{829} & 0.00 & 10 & 8 & \textbf{829} & 0.00 & 0.0 & 10 & 21 & 0.00 & 0.0 & 10 \\
+B-n43-k6 & 742 & \textbf{742} & 0.00 & 10 & 8 & \textbf{742} & 0.00 & 0.0 & 10 & 24 & 0.00 & 0.0 & 10 \\
+B-n44-k7 & 909 & \textbf{909} & 0.00 & 10 & 6 & \textbf{909} & 0.00 & 0.0 & 10 & 21 & 0.00 & 0.0 & 10 \\
+B-n45-k5 & 751 & \textbf{751} & 0.00 & 10 & 7 & \textbf{751} & 0.00 & 0.0 & 10 & 23 & 0.00 & 0.0 & 10 \\
+B-n45-k6 & 678 & \textbf{678} & 0.44 & 1 & 11 & \textbf{678} & 0.00 & 0.0 & 10 & 19 & 0.10 & 0.9 & 6 \\
+B-n50-k7 & 741 & \textbf{741} & 0.00 & 10 & 8 & \textbf{741} & 0.00 & 0.0 & 10 & 24 & 0.00 & 0.0 & 10 \\
+B-n50-k8 & 1312 & 1314 & 0.47 & 0 & 14 & \textbf{1312} & 0.20 & 2.9 & 2 & 43 & 0.01 & 0.3 & 9 \\
+B-n51-k7 & 1032 & \textbf{1032} & 0.08 & 5 & 12 & \textbf{1032} & 0.00 & 0.0 & 10 & 28 & 0.00 & 0.0 & 10 \\
+B-n52-k7 & 747 & \textbf{747} & 0.03 & 8 & 13 & \textbf{747} & 0.00 & 0.0 & 10 & 29 & 0.00 & 0.0 & 10 \\
+B-n56-k7 & 707 & \textbf{707} & 0.08 & 7 & 16 & \textbf{707} & 0.03 & 0.6 & 9 & 40 & 0.00 & 0.0 & 10 \\
+B-n57-k7 & 1153 & 1159 & 1.55 & 0 & 23 & \textbf{1153} & 0.06 & 1.3 & 6 & 47 & 0.00 & 0.0 & 10 \\
+B-n57-k9 & 1598 & 1600 & 0.26 & 0 & 23 & \textbf{1598} & 0.01 & 0.4 & 8 & 54 & 0.00 & 0.0 & 10 \\
+B-n63-k10 & 1496 & 1498 & 0.74 & 0 & 32 & \textbf{1496} & 0.02 & 0.5 & 7 & 50 & 0.00 & 0.0 & 10 \\
+B-n64-k9 & 861 & 864 & 1.06 & 0 & 22 & \textbf{861} & 0.02 & 0.6 & 9 & 49 & 0.00 & 0.0 & 10 \\
+B-n66-k9 & 1316 & 1320 & 0.42 & 0 & 33 & \textbf{1316} & 0.09 & 1.5 & 6 & 57 & 0.00 & 0.0 & 10 \\
+B-n67-k10 & 1032 & 1035 & 0.73 & 0 & 32 & \textbf{1032} & 0.09 & 1.0 & 4 & 48 & 0.00 & 0.0 & 10 \\
+B-n68-k9 & 1272 & 1282 & 1.12 & 0 & 30 & \textbf{1272} & 0.21 & 1.8 & 2 & 57 & 0.02 & 0.4 & 8 \\
+B-n78-k10 & 1221 & 1225 & 0.79 & 0 & 37 & \textbf{1221} & 0.01 & 0.3 & 9 & 66 & 0.00 & 0.0 & 10 \\
+\hline
+\multicolumn{2}{|l|}{Average / total} & 14/23 & 0.34 & 117/230 & 15.4 & 23/23 & 0.03 & & 192/230 & 34.2 & 0.01 & & 223/230 \\ \hline
+    \end{tabular}
+    \caption{Set B over ten seeds. Best: best cost over the seeds (bold: optimal); Avg. gap: average gap (\%) over the seeds; SD: standard deviation of the cost; Hits: number of the ten runs that reached the optimum; Time: average time per run (s). PyVRP received, in each run, the time of the GA+ACO+TS run with the same instance and seed, and reached the optimum in some seed in every instance.}
+    \label{tab:seedsB}
+\end{table}
+\clearpage
+\end{landscape}
+\restoregeometry
+
+Figures \ref{fig:A-n36-k5} and \ref{fig:A-n80-k10} show the optimal routes found for A-n36-k5 and A-n80-k10, the smallest and the largest instances of set A, and Tables \ref{tab:rotas1} and \ref{tab:rotas2} list the corresponding routes (nodes numbered from 0, the depot). Figures \ref{fig:B-n57-k9} and \ref{fig:B-n78-k10} show two optimal solutions of set B.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{figuras/A-n36-k5.png}
+    \caption{Optimal solution found for A-n36-k5 (cost 799, 5 routes).}
+    \label{fig:A-n36-k5}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|>{\centering\arraybackslash}m{12cm}|}
+        \hline
+        \textbf{Route} & \textbf{Customers} \\
+        \hline
+        1 & 0, 12, 31, 19, 4, 3, 6, 9 \\
+        \hline
+        2 & 0, 21, 18, 33, 29, 30, 17, 13, 32, 22, 1 \\
+        \hline
+        3 & 0, 10, 7, 26 \\
+        \hline
+        4 & 0, 20, 5, 25, 27, 24, 11, 16 \\
+        \hline
+        5 & 0, 15, 8, 35, 2, 23, 34, 14, 28 \\
+        \hline
+    \end{tabular}
+    \caption{Vehicle routes for A-n36-k5.}
+    \label{tab:rotas1}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{figuras/A-n80-k10.png}
+    \caption{Optimal solution found for A-n80-k10 (cost 1763, 10 routes).}
+    \label{fig:A-n80-k10}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|>{\centering\arraybackslash}m{12cm}|}
+        \hline
+        \textbf{Route} & \textbf{Customers} \\
+        \hline
+        1 & 0, 40, 21, 7, 1 \\
+        \hline
+        2 & 0, 71, 14, 48, 18, 79, 28, 52 \\
+        \hline
+        3 & 0, 23, 6, 24, 11, 63, 10 \\
+        \hline
+        4 & 0, 30, 78, 61, 16, 43, 68, 8, 37, 2, 34 \\
+        \hline
+        5 & 0, 46, 25, 41, 55, 9, 54, 72, 38 \\
+        \hline
+        6 & 0, 51, 77, 3, 39, 60, 74, 13 \\
+        \hline
+        7 & 0, 17, 31, 27, 59, 5, 44, 12, 62 \\
+        \hline
+        8 & 0, 64, 33, 15, 47, 56, 69, 65, 35, 26, 19, 57, 75, 20, 29 \\
+        \hline
+        9 & 0, 49, 73, 36, 66, 67, 53, 42 \\
+        \hline
+        10 & 0, 58, 32, 4, 22, 45, 50, 76, 70 \\
+        \hline
+    \end{tabular}
+    \caption{Vehicle routes for A-n80-k10.}
+    \label{tab:rotas2}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{figuras/B-n57-k9.png}
+    \caption{Optimal solution found for B-n57-k9 (cost 1598, 9 routes).}
+    \label{fig:B-n57-k9}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{figuras/B-n78-k10.png}
+    \caption{Optimal solution found for B-n78-k10 (cost 1221, 10 routes).}
+    \label{fig:B-n78-k10}
+\end{figure}
+
+\subsection{Contribution of each component}
+
+Table \ref{tab:ablationAB} summarizes how each component changed the results on sets A and B during the development of the method. The memetic GA with feasible-only search and sector crossover reduced the average gap from 0.39\% to 0.27\%; the penalized search, the OX + Split crossover and a more intense GA (30 offspring per iteration instead of 10 every 5 iterations) reduced it to 0.02\%. A pheromone restart strategy (resetting $\tau$ to $\tau_{\max}$ after a number of iterations without improvement) was also tested and discarded, since it worsened the results on sets A and B (0.45\% without the GA) and had no effect on the Li set when combined with the GA. Route elimination alone had no effect on sets A and B, where the fleet found by the ACO is already minimal, but it is essential in the Li set.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lccc}
+\hline
+Configuration & Avg. gap (\%) & Optima (of 46) & Seeds \\
+\hline
+ACO + VND + TS & 0.393 & 22.3 & 3 \\
++ route elimination & 0.393 & 22.3 & 3 \\
++ pheromone restart + route elimination & 0.445 & 18.3 & 3 \\
++ route elimination + memetic GA (feasible-only, sector crossover) & 0.265 & 23.7 & 3 \\
++ penalized search, OX + Split, 30 offspring per iteration (final) & 0.020 & 41 & 1 \\
+\hline
+\end{tabular}
+\caption{Effect of the components on sets A and B (average over the seeds; the final configuration corresponds to seed 1 of Tables \ref{tab:resultA} and \ref{tab:resultB}).}
+\label{tab:ablationAB}
+\end{table}
+
+The effect is more pronounced in the Li set. Table \ref{tab:ablationLi} compares, with a time limit of only 5 minutes per instance, the configurations on four representative instances: Li\_22, Li\_25 and Li\_27, whose route-length limit is close to the capacity, and Li\_31, with 1120 customers. Without the penalized search, the solutions of the tight instances used one route more than necessary, because the feasible-only search cannot empty a route when all the others are full. With the final configuration, the 5-minute results are already better than those of the feasible-only GA with 30 minutes (2.93\%, 3.26\%, 3.62\% and 1.07\%, respectively). Increasing the GA population to 50 individuals with 50 offspring per iteration did not bring further gains.
+
+\begin{table}[H]
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccc}
+\hline
+Instance & GA feasible-only & Penalized (10 offspring / 5 it.) & \textbf{Penalized (30 offspring / it.)} & Population 50, 50 offspring / it. \\
+\hline
+Li\_22 & 3.42\% (16) & 1.59\% (15) & \textbf{1.04\% (15)} & 1.16\% (15) \\
+Li\_25 & 3.67\% (20) & 3.99\% (20) & \textbf{2.73\% (20)} & 2.92\% (20) \\
+Li\_27 & 4.60\% (21) & 4.52\% (21) & \textbf{2.80\% (21)} & 3.25\% (21) \\
+Li\_31 & 1.57\% (11) & 2.25\% (11) & \textbf{0.07\% (10)} & 0.18\% (10) \\
+\hline
+\end{tabular}%
+}
+\caption{Gap and number of routes (in parentheses) on four Li instances with a time limit of 5 minutes and seed 1.}
+\label{tab:ablationLi}
+\end{table}
+
+The exact accelerations of the local search (vectorized 3-opt, modification stamps per route and prefix sums) did not change any result (the same routes are obtained with the same seed), but reduced the time of a typical workload on Li\_32 from 41.8 to 6.1 seconds, which allowed the GA to be run at every iteration. The Numba kernels described in Section \ref{sec:results} added a further factor of about four, also without changing any result.
+
+\subsection{Sample of set X}
+
+Table \ref{tab:resultX} presents the results for the 20 instances of set X with five seeds and $T = 2.4\,n$ seconds per run (from 4 to 40 minutes), for the proposed method and for PyVRP under the same conditions. The ACO parameters were those of Table \ref{tab:params}, with granular neighborhoods of 30 neighbors, $\beta = 4$ and 10 ants for instances with more than 200 customers. All solutions are feasible.
+
+\begin{landscape}
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|l|r|r|r|rrrr|rrrr|}
+    \hline
+     & & & & \multicolumn{4}{c|}{\textbf{GA+ACO+TS}} & \multicolumn{4}{c|}{\textbf{PyVRP (HGS)}} \\
+    Instance & $n$ & BKS & $T$ (s) & Best & Best gap & Avg. gap & SD & Best & Best gap & Avg. gap & SD \\ \hline
+X-n101-k25 & 100 & 27591 & 240 & \textbf{27591} & 0.00 & 0.22 & 48.7 & \textbf{27591} & 0.00 & 0.00 & 0.0 \\
+X-n125-k30 & 124 & 55539 & 298 & 55605 & 0.12 & 0.25 & 68.0 & 55546 & 0.01 & 0.01 & 1.3 \\
+X-n148-k46 & 147 & 43448 & 353 & 43487 & 0.09 & 0.28 & 62.7 & \textbf{43448} & 0.00 & 0.00 & 0.0 \\
+X-n176-k26 & 175 & 47812 & 420 & 48290 & 1.00 & 1.56 & 181.4 & \textbf{47812} & 0.00 & 0.05 & 30.9 \\
+X-n200-k36 & 199 & 58578 & 478 & 58878 & 0.51 & 0.72 & 97.5 & 58624 & 0.08 & 0.10 & 19.2 \\
+X-n223-k34 & 222 & 40437 & 533 & 40692 & 0.63 & 0.84 & 92.2 & 40445 & 0.02 & 0.22 & 81.1 \\
+X-n247-k50 & 246 & 37274 & 590 & 37485 & 0.57 & 0.66 & 26.3 & 37280 & 0.02 & 0.05 & 7.6 \\
+X-n270-k35 & 269 & 35291 & 646 & 35357 & 0.19 & 0.43 & 59.7 & 35324 & 0.09 & 0.20 & 23.8 \\
+X-n298-k31 & 297 & 34231 & 713 & 34479 & 0.72 & 1.07 & 133.3 & \textbf{34231} & 0.00 & 0.06 & 38.6 \\
+X-n322-k28 & 321 & 29834 & 770 & 29948 & 0.38 & 1.11 & 143.5 & 29916 & 0.27 & 0.39 & 29.0 \\
+X-n351-k40 & 350 & 25896 & 840 & 26160 & 1.02 & 1.36 & 68.1 & 25995 & 0.38 & 0.50 & 32.1 \\
+X-n393-k38 & 392 & 38260 & 941 & 38561 & 0.79 & 1.14 & 86.9 & 38311 & 0.13 & 0.35 & 50.0 \\
+X-n449-k29 & 448 & 55233 & 1075 & 56235 & 1.81 & 2.14 & 214.4 & 55450 & 0.39 & 0.46 & 25.5 \\
+X-n502-k39 & 501 & 69226 & 1202 & 69423 & 0.28 & 0.38 & 45.0 & 69351 & 0.18 & 0.22 & 21.5 \\
+X-n561-k42 & 560 & 42717 & 1344 & 43071 & 0.83 & 1.16 & 153.7 & 42831 & 0.27 & 0.35 & 20.8 \\
+X-n627-k43 & 626 & 62164 & 1502 & 63018 & 1.37 & 1.69 & 126.8 & 62543 & 0.61 & 0.76 & 87.9 \\
+X-n701-k44 & 700 & 81923 & 1680 & 83178 & 1.53 & 1.73 & 178.4 & 82353 & 0.52 & 0.59 & 43.2 \\
+X-n801-k40 & 800 & 73311 & 1920 & 74713 & 1.91 & 2.12 & 112.3 & 73801 & 0.67 & 0.96 & 129.6 \\
+X-n895-k37 & 894 & 53860 & 2146 & 55128 & 2.35 & 2.70 & 131.9 & 54222 & 0.67 & 0.76 & 29.9 \\
+X-n1001-k43 & 1000 & 72355 & 2400 & 74336 & 2.74 & 2.84 & 78.0 & 72863 & 0.70 & 0.77 & 35.9 \\
+\hline
+Average & & & 1005 & & 0.94 & 1.22 & & & 0.25 & 0.34 & \\ \hline
+    \end{tabular}
+    \caption{Sample of set X: five seeds per instance, $T = 2.4\,n$ seconds per run, same machine for both methods. Gaps in \%; SD: standard deviation of the cost; values in bold match the BKS.}
+    \label{tab:resultX}
+\end{table}
+\end{landscape}
+
+The proposed method obtained an average gap of 1.22\% (0.94\% for the best of the five seeds), against 0.34\% (0.25\%) for PyVRP, and was behind in all 20 instances (Wilcoxon, $W = 0$, $p = 1.9 \times 10^{-6}$). The difference grows with the size: for the 12 instances with fewer than 400 customers, the average gaps are 0.80\% and 0.16\%; for the eight instances with 400 to 1000 customers, 1.84\% and 0.61\%. The proposed method reached the BKS only in X-n101-k25 (one seed), and its standard deviation between seeds is two to five times larger than that of HGS. The X set, with its variety of depot positions, customer distributions and route sizes, therefore exposes the main weakness of the method more clearly than the classical sets: for a fixed time, it performs far fewer iterations than HGS, because each ACO iteration builds and improves several complete solutions, and the GA educates 30 offspring per iteration in an interpreted language.
+
+\subsection{Very large-scale instances (Li)}
+
+Table \ref{tab:resultLi} presents the results for the Li set. Column BKS gives the best-known value of the CVRPLIB solution file; \emph{Seed 1} is the result of the 6-hour run; \emph{Best} is the best solution over seeds 1 to 4; and the last two columns give the best and average results of 10 runs of HGS reported by \citet{Uchoa2017}. Differences of about 0.02 in the matched values come from the fixed-point representation of the distances.
+
+\begin{landscape}
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|l|rrr|r|r|r|r|c|rr|}
+    \hline
+    Instance & $n$ & $Q$ & $L$ & BKS & Seed 1 (6 h) & Best (seeds 1--4) & Gap (\%) & Routes (BKS) & HGS best & HGS avg. \\
+    \hline
+    Li\_21 & 560 & 1200 & 1800 & 16212.83 & 16212.85 & \textbf{16212.83} & 0.00 & 10 (10) & 16212.83 & 16212.83 \\
+    Li\_22 & 600 & 900 & 1000 & 14499.04 & 14597.97 & 14597.99 & 0.68 & 15 (15) & 14528.19 & 14545.76 \\
+    Li\_23 & 640 & 1400 & 2200 & 18801.13 & 18801.15 & \textbf{18801.13} & 0.00 & 10 (10) & 18801.13 & 18826.22 \\
+    Li\_24 & 720 & 1500 & 2400 & 21389.43 & 21393.04 & \textbf{21389.43} & 0.00 & 10 (10) & 21389.43 & 21389.43 \\
+    Li\_25 & 760 & 900 & 900 & 16665.70 & 17033.38 & 16996.74 & 1.99 & 20 (19) & 16705.11 & 16753.56 \\
+    Li\_26 & 800 & 1700 & 2500 & 23977.73 & 23977.75 & \textbf{23977.73} & 0.00 & 10 (10) & 23977.73 & 23977.73 \\
+    Li\_27 & 840 & 900 & 900 & 17320.00 & 17682.93 & 17554.07 & 1.35 & 20 (20) & 17383.18 & 17411.96 \\
+    Li\_28 & 880 & 1800 & 2800 & 26566.03 & 26567.25 & \textbf{26566.04} & 0.00 & 10 (10) & 26566.04 & 26566.04 \\
+    Li\_29 & 960 & 2000 & 3000 & 29154.34 & 29154.35 & \textbf{29154.34} & 0.00 & 10 (10) & 29154.34 & 29154.34 \\
+    Li\_30 & 1040 & 2100 & 3200 & 31742.51 & 31745.05 & 31743.84 & 0.004 & 10 (--) & 31742.64 & 31742.64 \\
+    Li\_31 & 1120 & 2300 & 3500 & 34330.94 & 34332.15 & \textbf{34330.94} & 0.00 & 10 (10) & 34330.94 & 34330.94 \\
+    Li\_32 & 1200 & 2500 & 3600 & 37159.41 & 37193.09 & 37183.79 & 0.066 & 11 (11) & 37159.41 & 37159.41 \\
+    \hline
+    Average & & & & & & & 0.34 & & & \\
+    \hline
+ \end{tabular}
+  \caption{Results for the Li instances ($n$: customers; $Q$: capacity; $L$: maximum route length). Values in bold match the best-known solution.}
+\label{tab:resultLi}
+\end{table}
+\end{landscape}
+
+All 12 solutions are feasible with respect to both capacity and route length. With seed 1 and 6 hours, the method matched the best-known solution in 4 instances (Li\_21, Li\_23, Li\_26 and Li\_29), with an average gap of 0.43\%. The additional seeds of 2 hours matched three more (Li\_24, Li\_28 and Li\_31) and reduced the average gap to 0.34\%; in total, 7 of the 12 best-known solutions were matched, and Li\_30 and Li\_32 are within 0.07\%. The variation between seeds was significant (for example, from 0.07\% to 0.40\% in Li\_32), and three seeds of 2 hours yielded more improvements than a single run of 6 hours.
+
+Compared with HGS, the method ties in 7 instances and is behind in the other five. The largest differences occur in the three instances whose route-length limit is close to the capacity (Li\_22, Li\_25 and Li\_27, with $L$ between 900 and 1000), which are also the most difficult for HGS, whose average is 0.3\%--0.5\% above its best result. In Li\_27, the additional seeds produced a solution with 20 routes, as in the best-known solution; in Li\_25, the best solution still uses one route more than the best-known one (20 versus 19), which explains most of its gap. Regarding time, HGS required from 8 to 60 minutes per run on the machine of \citet{Uchoa2017}, whereas the proposed method used 6 hours plus 2-hour runs; since the hardware is different, this comparison is only indicative. A comparison on the same machine and with the same time is given in Section \ref{sec:hgsLarge}. Note that the best-known values of Li\_25 and Li\_27 in the CVRPLIB files (16665.70 and 17320.00) are lower than those reported in 2017 (16668.51 and 17343.38).
+
+Figures \ref{fig:Li-21}, \ref{fig:Li-27} and \ref{fig:Li-31} show the solutions of Li\_21 and Li\_31, which match the best-known values, and of Li\_27, one of the instances with a tight route-length limit. The concentric structure of the Li instances results in routes shaped as radial sectors, each covering customers of several rings.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.80\linewidth]{figuras/1-Li_21.png}
+    \caption{Solution for Li\_21 (cost 16212.83, 10 routes), equal to the best-known solution.}
+    \label{fig:Li-21}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.80\linewidth]{figuras/Li_27.png}
+    \caption{Solution for Li\_27 (cost 17554.07, 20 routes, gap 1.35\%).}
+    \label{fig:Li-27}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.80\linewidth]{figuras/Li_31.png}
+    \caption{Solution for Li\_31 (cost 34330.94, 10 routes), equal to the best-known solution.}
+    \label{fig:Li-31}
+\end{figure}
+
+\subsection{Real-world last-mile instances (LoggiBUD)}
+
+Table \ref{tab:resultLoggi} presents the results for the six LoggiBUD instances, which represent last-mile deliveries in Brazilian cities with distances measured on the street network. The best-known values are those of the CVRPLIB solution files. The column \emph{Seed} indicates the seed that produced the best solution.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lrrrrrrrc}
+\hline
+Instance & $n$ & $Q$ & BKS & Seed 1 & Gap (\%) & Best (seeds 1--7) & Gap (\%) & Seed \\
+\hline
+Loggi-n401-k23 & 400 & 100 & 336903 & 338295 & 0.41 & 337685 & 0.23 & 3 \\
+Loggi-n501-k24 & 500 & 120 & 177176 & 178978 & 1.02 & 177671 & 0.28 & 3 \\
+Loggi-n601-k19 & 600 & 180 & 113155 & 113501 & 0.31 & 113501 & 0.31 & 1 \\
+Loggi-n601-k42 & 600 & 80 & 347059 & 348645 & 0.46 & 348079 & 0.29 & 5 \\
+Loggi-n901-k42 & 900 & 120 & 246301 & 250792 & 1.82 & 249098 & 1.14 & 4 \\
+Loggi-n1001-k31 & 1000 & 180 & 284356 & 290517 & 2.17 & 288644 & 1.51 & 7 \\
+\hline
+Average & & & & & 1.03 & & 0.63 & \\
+\hline
+\end{tabular}
+\caption{Results for the LoggiBUD instances (2 hours per seed).}
+\label{tab:resultLoggi}
+\end{table}
+
+All solutions are feasible and use the same number of routes as the best-known solutions. The average gap was 1.03\% with seed 1 and 0.63\% with the best of seven seeds; the four instances with up to 600 customers are within 0.31\% of the best-known values, while the two largest ones (900 and 1000 customers) remain above 1\%. No instance reached the best-known value, and the gain of additional seeds decreased quickly: seeds 5 to 7 improved only two of the six instances. Figures \ref{fig:Loggi-401} and \ref{fig:Loggi-1001} show the solutions of the smallest and the largest instances.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.80\linewidth]{figuras/Loggi-n401-k23.png}
+    \caption{Solution for Loggi-n401-k23 (cost 337685, 23 routes, gap 0.23\%).}
+    \label{fig:Loggi-401}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.80\linewidth]{figuras/Loggi-n1001-k31.png}
+    \caption{Solution for Loggi-n1001-k31 (cost 288644, 31 routes, gap 1.51\%).}
+    \label{fig:Loggi-1001}
+\end{figure}
+
+\subsection{Comparison with HGS on Li and LoggiBUD with equal time}
+\label{sec:hgsLarge}
+
+Table \ref{tab:hgsLarge} compares the 2-hour runs of the proposed method (seeds 2--4 on the eight Li instances still open after seed 1, and seeds 1 and 3--7 on LoggiBUD) with one 2-hour run of PyVRP per instance on the same machine. The four Li instances closed by the 6-hour run of seed 1 were not run again with 2 hours; PyVRP also matched their best-known values. These runs of the proposed method used the pure Python version, which performs about four times fewer iterations in the same time than the final version with Numba kernels.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|l|r|rrrr|rr|}
+\hline
+ & & \multicolumn{4}{c|}{\textbf{GA+ACO+TS}, 2 h per run} & \multicolumn{2}{c|}{\textbf{PyVRP}, one run of 2 h} \\
+Instance & BKS & Best & Best gap & Avg. gap & Runs & Cost & Gap \\ \hline
+Li\_21 & 16212.83 & \multicolumn{4}{c|}{closed by seed 1 (6 h)} & \textbf{16212.85} & 0.00 \\
+Li\_22 & 14499.04 & 14625.12 & 0.87 & 0.91 & 3 & 14598.66 & 0.69 \\
+Li\_23 & 18801.13 & \multicolumn{4}{c|}{closed by seed 1 (6 h)} & \textbf{18801.15} & 0.00 \\
+Li\_24 & 21389.43 & \textbf{21389.45} & 0.00 & 0.00 & 3 & \textbf{21389.45} & 0.00 \\
+Li\_25 & 16665.70 & 16996.70 & 1.99 & 2.12 & 3 & 16773.06 & 0.64 \\
+Li\_26 & 23977.73 & \multicolumn{4}{c|}{closed by seed 1 (6 h)} & \textbf{23977.75} & 0.00 \\
+Li\_27 & 17320.00 & 17554.04 & 1.35 & 1.74 & 3 & 17358.47 & 0.22 \\
+Li\_28 & 26566.03 & \textbf{26566.05} & 0.00 & 0.00 & 3 & \textbf{26566.05} & 0.00 \\
+Li\_29 & 29154.34 & \multicolumn{4}{c|}{closed by seed 1 (6 h)} & \textbf{29154.35} & 0.00 \\
+Li\_30 & 31742.51 & 31743.85 & 0.004 & 0.01 & 3 & \textbf{31742.65} & 0.00 \\
+Li\_31 & 34330.94 & \textbf{34330.95} & 0.00 & 0.00 & 3 & \textbf{34330.95} & 0.00 \\
+Li\_32 & 37159.41 & 37183.79 & 0.07 & 0.23 & 3 & \textbf{37159.42} & 0.00 \\ \hline
+Loggi-n401-k23 & 336903 & \underline{337685} & 0.23 & 0.42 & 6 & 337964 & 0.31 \\
+Loggi-n501-k24 & 177176 & \underline{177671} & 0.28 & 0.70 & 6 & 177795 & 0.35 \\
+Loggi-n601-k19 & 113155 & \underline{113501} & 0.31 & 0.47 & 6 & 113516 & 0.32 \\
+Loggi-n601-k42 & 347059 & 348079 & 0.29 & 0.56 & 6 & 347505 & 0.13 \\
+Loggi-n901-k42 & 246301 & 249098 & 1.14 & 1.57 & 6 & 247742 & 0.59 \\
+Loggi-n1001-k31 & 284356 & 288644 & 1.51 & 1.94 & 6 & 287186 & 1.00 \\ \hline
+Average (14 instances) & & & 0.57 & 0.76 & & & 0.30 \\ \hline
+\end{tabular}
+\caption{Li and LoggiBUD: proposed method (2-hour runs) versus PyVRP (one 2-hour run), same machine. Gaps in \%; bold: matches the BKS (differences of 0.02 come from the fixed-point distances); underlined: best of our seeds better than the PyVRP run.}
+\label{tab:hgsLarge}
+\end{table}
+
+On the 14 instances run by both methods, the average gap of a single run of the proposed method is 0.76\%, against 0.30\% for PyVRP, which was better in all 14 instances in this comparison (Wilcoxon, $p = 1.2 \times 10^{-4}$). On Li, PyVRP matched 10 of the 12 best-known values in a single run, including Li\_30 and Li\_32, and its largest gaps were in the instances with tight route-length limits (Li\_22, Li\_25 and Li\_27, 0.22\%--0.69\%), where the proposed method is also weakest. On LoggiBUD, the difference is smaller: the best of six seeds of the proposed method is better than the single PyVRP run in the three instances with 400 to 600 customers and $Q \geq 100$ (Loggi-n401-k23, Loggi-n501-k24 and Loggi-n601-k19), but this compares 12 hours of computation with 2 hours and therefore does not indicate superiority; in the two largest instances, PyVRP remains about 0.5 to 1 percentage point better.
+
+\subsection{Discussion}
+
+The results show that the cooperation between the colony and the memetic GA is the main source of quality of the method: the ACO with VND and Tabu Search alone already finds good solutions quickly, but it tends to stagnate, and the GA, with its penalized education, provides the diversification and the ability to cross infeasible regions that are needed to close the gap. The pheromone, in turn, accumulates the edges of the best solutions of both the ants and the GA offspring, guiding the construction towards promising regions.
+
+Unlike DeepACO \citep{Ye2023DeepACO}, which learns the heuristic information of the ants, the proposed method keeps the classical heuristic $\eta_{ij} = 1/d_{ij}$ and obtains its gains from the cooperation with the memetic GA and from the local search; the two ideas are complementary. Compared with specialized large-scale heuristics such as FILO \citep{Accorsi2021FILO} and AILS-II \citep{Maximo2024AILSII}, the proposed method requires considerably more time, which is partly explained by its implementation in Python.
+
+The same-machine, equal-time comparison with the HGS of PyVRP is the most informative result for positioning the method. HGS was statistically better on every benchmark: on sets A and B, where both reach all optima but HGS does so in 95\% of the runs against 80\%; on the X sample, where the gap of the proposed method is about 3.6 times larger and the difference grows with the number of customers; and on Li and LoggiBUD. Two factors contribute to this. The first is efficiency: PyVRP is written in C++ and performs many more local search moves per second, whereas, even with the Numba kernels, the granular VND of the ants and the control flow of the colony and of the GA remain in Python. The second is algorithmic: for the same number of evaluations, HGS concentrates the effort on the education of offspring, with the SWAP* neighborhood and a population managed by biased fitness \citep{Vidal2022HGSCVRP}, whereas the proposed method splits the time between the construction and improvement of the ants and the GA. The ablation of Table \ref{tab:ablationAB} shows that the colony alone does not close the gap, and the comparison with HGS shows that the cooperation with the memetic GA, although very effective with respect to ACO+TS, is not sufficient to surpass a state-of-the-art genetic algorithm. The contribution of the method is therefore that of an ACO-based hybrid that reaches all optima of the classical sets and stays within about 1\% of the best-known solutions in large and real instances, with the pheromone acting as a memory shared by the ants and the GA, rather than that of a new state-of-the-art CVRP heuristic.
+
+The main limitations are the lower efficiency per unit of time with respect to HGS, the computational time in the largest instances and the difficulty of the instances with tight route-length limits, in which reducing the number of routes requires long sequences of moves through infeasible solutions. The experiments also suggest that, for a fixed budget, several shorter runs with different seeds are more effective than a single long run, since each seed currently restarts the search from scratch.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+This article proposed a hybrid metaheuristic that combines a memetic Genetic Algorithm, a rank-based MAX--MIN Ant Colony Optimization, Variable Neighborhood Descent and Tabu Search to solve the Capacitated Vehicle Routing Problem. Unlike approaches in which the GA only provides an initial solution, the GA and the colony cooperate at every iteration: the best ant enters the GA population, and the best offspring, educated by a penalized local search with adaptive penalties, can replace the best ant and reinforce the pheromone trail.
+
+The method reached all 46 proven optima of sets A and B, in 80\% of 460 runs with ten seeds, matched 7 of the 12 best-known solutions of the very large-scale Li instances, with an average gap of 0.34\%, and obtained an average gap of 0.63\% on six real-world LoggiBUD instances with up to 1000 customers and of 1.22\% on a sample of 20 instances of set X. A same-machine, equal-time comparison with the HGS of PyVRP, assessed with Wilcoxon signed-rank tests, showed that HGS is statistically better on all sets, especially on the larger instances; the proposed method is thus a competitive ACO-based hybrid but does not surpass the state of the art. The ablation study showed that the memetic GA with penalized search and OX + Split crossover reduces the average gap on sets A and B from 0.39\% to 0.02\% (0.42\% to 0.06\% over ten seeds, $p < 10^{-6}$) and is decisive to reach the right number of routes in instances with tight route-length limits. Granular neighborhoods and exact incremental evaluations were necessary to make the method applicable to instances with more than one thousand customers.
+
+The experiments also showed the importance of modeling all the constraints of each benchmark: the Li instance files do not declare the maximum route length, and ignoring it leads to solutions that are apparently better than the best-known ones but infeasible. All results reported here were verified independently against capacity, route length and cost.
+
+Future work includes restarting the search from the best solution found in previous runs, instead of starting each seed from scratch; parallelizing the construction and the education of offspring within an instance; and devoting more effort to the instances with more than 900 customers and with tight route-length limits, where the gap to HGS is concentrated. Other promising directions are to learn the heuristic information of the ants, as in DeepACO \citep{Ye2023DeepACO}, or to generate it automatically with large language models \citep{Ye2024ReEvo}; to compile the rest of the local search (in particular the granular VND of the ants), extending the exact Numba kernels used here, so that the method performs a number of moves per second closer to that of FILO, AILS-II and PyVRP \citep{Accorsi2021FILO,Maximo2024AILSII,Wouda2024PyVRP}; to incorporate the SWAP* neighborhood in the education of the GA; and to evaluate the method on the new XL instances \citep{Queiroga2026XL}. Applying the method to real last-mile operations, with time windows and heterogeneous fleets, is another natural extension.
+
+\section*{Acknowledgments}
+
+
+
+The authors are grateful to CAPES (Coordination for the Improvement of Higher Education Personnel) for their support under Financing Code 001.
+
+
+%% The Appendices part is started with the command \appendix;
+%% appendix sections are then done as normal sections
+%% \appendix
+
+%% \section{}
+%% \label{}
+
+%% If you have bibdatabase file and want bibtex to generate the
+%% bibitems, please use
+%%
+ \bibliographystyle{elsarticle-num} 
+ \bibliography{refs/refsrevisado,refs/refs_update}
+
+%% else use the following coding to input the bibitems directly in the
+%% TeX file.
+
+% \begin{thebibliography}{00}
+
+% %% \bibitem[Author(year)]{label}
+% %% Text of bibliographic item
+
+
+
+% \end{thebibliography}
+\end{document}
+
+\endinput
+%%
+%% End of file `elsarticle-template-harv.tex'.

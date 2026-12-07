@@ -1,0 +1,58 @@
+Start :X-n247-k50.vrp
+Processando...
+AG inicial: melhor custo 38115.00
+Limite de tempo atingido na iteração 647
+Finalizado X-n247-k50.vrp
+Rotas:  [0, 138, 49, 64, 72, 147, 242, 148]  Custo:  633
+Rotas:  [0, 101, 168, 241, 124, 40, 209, 99, 205]  Custo:  583
+Rotas:  [0, 23, 55]  Custo:  460
+Rotas:  [0, 231, 96, 133, 235, 192, 204, 222, 176, 180, 22, 108, 218]  Custo:  1372
+Rotas:  [0, 57]  Custo:  344
+Rotas:  [0, 174, 136, 177, 54, 191, 113]  Custo:  558
+Rotas:  [0, 32, 189, 171, 208, 223, 155, 224]  Custo:  851
+Rotas:  [0, 207, 4, 119]  Custo:  481
+Rotas:  [0, 232, 166, 82, 213, 31, 29, 159]  Custo:  937
+Rotas:  [0, 65, 58]  Custo:  450
+Rotas:  [0, 10, 97]  Custo:  352
+Rotas:  [0, 43, 26, 94]  Custo:  620
+Rotas:  [0, 66, 215]  Custo:  500
+Rotas:  [0, 100, 25, 95]  Custo:  598
+Rotas:  [0, 135, 27, 68]  Custo:  684
+Rotas:  [0, 61]  Custo:  336
+Rotas:  [0, 12]  Custo:  398
+Rotas:  [0, 14]  Custo:  512
+Rotas:  [0, 153, 37, 15]  Custo:  745
+Rotas:  [0, 154, 67, 11]  Custo:  642
+Rotas:  [0, 228, 50, 202, 116, 162, 132, 211]  Custo:  823
+Rotas:  [0, 219, 150, 47, 157, 130, 122]  Custo:  750
+Rotas:  [0, 115, 30, 236]  Custo:  376
+Rotas:  [0, 20, 42, 143]  Custo:  785
+Rotas:  [0, 92, 46]  Custo:  444
+Rotas:  [0, 7, 60]  Custo:  836
+Rotas:  [0, 91, 102, 169, 125, 75, 139, 201, 78, 184, 69, 56, 129, 81, 216]  Custo:  1069
+Rotas:  [0, 140, 35, 244, 170, 103, 186]  Custo:  821
+Rotas:  [0, 52]  Custo:  324
+Rotas:  [0, 36, 2]  Custo:  852
+Rotas:  [0, 167, 71, 142, 163, 9, 110, 199, 217, 187]  Custo:  887
+Rotas:  [0, 48, 24]  Custo:  1027
+Rotas:  [0, 3, 243, 111]  Custo:  535
+Rotas:  [0, 44]  Custo:  620
+Rotas:  [0, 59, 6, 160]  Custo:  955
+Rotas:  [0, 79, 89, 28, 127, 240, 234, 77, 196, 221, 198]  Custo:  1412
+Rotas:  [0, 183, 76, 172, 107, 146, 203, 38, 88, 190]  Custo:  954
+Rotas:  [0, 197, 90, 226, 246, 39, 73, 126, 86]  Custo:  822
+Rotas:  [0, 21, 85]  Custo:  546
+Rotas:  [0, 62, 233, 104, 239, 83, 109, 245, 194, 93, 164]  Custo:  1053
+Rotas:  [0, 214, 193, 220, 144, 229, 230, 5, 210, 175, 114, 195, 206]  Custo:  1253
+Rotas:  [0, 225, 145, 238, 120, 74, 33, 128, 165]  Custo:  789
+Rotas:  [0, 151, 13, 41, 87]  Custo:  733
+Rotas:  [0, 84, 121, 106, 63, 185, 80, 149, 178, 112]  Custo:  1172
+Rotas:  [0, 98, 200, 51, 212, 105, 156]  Custo:  873
+Rotas:  [0, 45, 34]  Custo:  550
+Rotas:  [0, 53, 131, 161]  Custo:  501
+Rotas:  [0, 8, 70, 137, 188, 227, 173, 179, 182]  Custo:  999
+Rotas:  [0, 17, 18, 123]  Custo:  715
+Rotas:  [0, 117, 158, 1, 181, 237, 134]  Custo:  654
+Rotas:  [0, 19, 152, 118]  Custo:  679
+Rotas:  [0, 141, 16]  Custo:  680
+Resultados em analise/x_amostra/X_ours_seed_2_X-n247-k50.csv

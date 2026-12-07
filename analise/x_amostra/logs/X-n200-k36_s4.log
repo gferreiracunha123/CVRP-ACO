@@ -1,0 +1,42 @@
+Start :X-n200-k36.vrp
+Processando...
+AG inicial: melhor custo 59542.00
+Limite de tempo atingido na iteração 16
+Finalizado X-n200-k36.vrp
+Rotas:  [0, 36, 192, 107, 126, 110]  Custo:  1943
+Rotas:  [0, 9, 124, 1, 44, 80]  Custo:  1675
+Rotas:  [0, 144, 160, 90, 112, 29]  Custo:  1629
+Rotas:  [0, 64, 47, 141, 21, 164]  Custo:  1783
+Rotas:  [0, 22, 127, 96, 137, 143]  Custo:  1786
+Rotas:  [0, 177, 34, 15, 33, 91, 118]  Custo:  1509
+Rotas:  [0, 174, 175, 122, 114, 166]  Custo:  1919
+Rotas:  [0, 199, 184, 37, 56, 128]  Custo:  1711
+Rotas:  [0, 136, 51, 189, 155, 71]  Custo:  1528
+Rotas:  [0, 95, 104, 93, 116, 3]  Custo:  1616
+Rotas:  [0, 8, 41, 66, 24, 176, 13]  Custo:  1831
+Rotas:  [0, 50, 198, 35, 105, 161]  Custo:  1626
+Rotas:  [0, 25, 43, 146, 30, 149, 183]  Custo:  1934
+Rotas:  [0, 42, 82, 191, 132, 159]  Custo:  1837
+Rotas:  [0, 153, 173, 115, 130, 180]  Custo:  1596
+Rotas:  [0, 19, 89, 38, 7, 134, 123]  Custo:  2073
+Rotas:  [0, 135, 54, 101, 195, 156, 111]  Custo:  1725
+Rotas:  [0, 152, 103, 131, 53, 97]  Custo:  1984
+Rotas:  [0, 158, 120, 73, 94, 98, 83]  Custo:  1552
+Rotas:  [0, 52, 187, 39, 182, 193, 87, 140, 147]  Custo:  2373
+Rotas:  [0, 10, 20, 12, 32, 31]  Custo:  1284
+Rotas:  [0, 79, 162, 11, 84, 178]  Custo:  1503
+Rotas:  [0, 172, 49, 61, 117, 6, 75]  Custo:  1774
+Rotas:  [0, 196, 181, 138, 168, 16]  Custo:  1925
+Rotas:  [0, 59, 119, 169, 171, 23]  Custo:  1496
+Rotas:  [0, 69, 81, 133, 170, 102]  Custo:  1769
+Rotas:  [0, 86, 139, 165, 60, 108]  Custo:  1784
+Rotas:  [0, 197, 148, 2, 100, 157, 99]  Custo:  2046
+Rotas:  [0, 109, 72, 145, 14, 17, 55, 26]  Custo:  979
+Rotas:  [0, 76, 65, 151, 62, 190, 167, 186]  Custo:  1253
+Rotas:  [0, 150, 27, 85, 129, 4, 92]  Custo:  990
+Rotas:  [0, 142, 67, 68, 194, 88, 106, 40]  Custo:  1270
+Rotas:  [0, 57, 46, 163, 188, 70, 74]  Custo:  1527
+Rotas:  [0, 18, 121, 154, 78, 125]  Custo:  970
+Rotas:  [0, 5, 77, 185, 179, 28]  Custo:  1503
+Rotas:  [0, 45, 113, 48, 58, 63]  Custo:  1391
+Resultados em analise/x_amostra/X_ours_seed_4_X-n200-k36.csv

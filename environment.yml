@@ -13,4 +13,6 @@ dependencies:
       - tsplib95==0.7.1
       - future
       - tqdm
+      - numba==0.68.1
+      - pyvrp==0.14.1
 

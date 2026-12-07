@@ -1,0 +1,53 @@
+Start :X-n148-k46.vrp
+Processando...
+AG inicial: melhor custo 44569.00
+Limite de tempo atingido na iteração 31
+Finalizado X-n148-k46.vrp
+Rotas:  [0, 117, 12, 3, 8]  Custo:  1419
+Rotas:  [0, 37, 125, 90, 15]  Custo:  1230
+Rotas:  [0, 126, 53, 73]  Custo:  567
+Rotas:  [0, 100, 115, 116, 31]  Custo:  1356
+Rotas:  [0, 52, 119, 48, 6, 135]  Custo:  1586
+Rotas:  [0, 105, 40]  Custo:  1245
+Rotas:  [0, 20, 80, 103, 101]  Custo:  1402
+Rotas:  [0, 26, 130, 57]  Custo:  1099
+Rotas:  [0, 7, 81, 120]  Custo:  1507
+Rotas:  [0, 98, 67, 61, 14]  Custo:  716
+Rotas:  [0, 129, 10, 54, 68]  Custo:  859
+Rotas:  [0, 88, 44]  Custo:  328
+Rotas:  [0, 136, 106]  Custo:  612
+Rotas:  [0, 18, 75]  Custo:  316
+Rotas:  [0, 32, 113]  Custo:  783
+Rotas:  [0, 35, 70, 104, 82]  Custo:  841
+Rotas:  [0, 137, 110, 85]  Custo:  389
+Rotas:  [0, 109, 142, 77, 127]  Custo:  486
+Rotas:  [0, 62, 134, 122]  Custo:  459
+Rotas:  [0, 2, 112, 17]  Custo:  674
+Rotas:  [0, 107, 118]  Custo:  302
+Rotas:  [0, 92, 79, 91, 123]  Custo:  894
+Rotas:  [0, 139, 34]  Custo:  1045
+Rotas:  [0, 111, 146, 128]  Custo:  827
+Rotas:  [0, 49, 145, 66, 13, 36, 33, 96]  Custo:  1565
+Rotas:  [0, 22, 55, 27]  Custo:  773
+Rotas:  [0, 86, 84, 42]  Custo:  393
+Rotas:  [0, 143, 76, 83]  Custo:  780
+Rotas:  [0, 95, 87]  Custo:  835
+Rotas:  [0, 93, 21]  Custo:  519
+Rotas:  [0, 43, 58, 72]  Custo:  430
+Rotas:  [0, 25, 29, 69, 38]  Custo:  1553
+Rotas:  [0, 28, 5, 71]  Custo:  1497
+Rotas:  [0, 140, 121, 124]  Custo:  685
+Rotas:  [0, 97, 132]  Custo:  899
+Rotas:  [0, 1, 59]  Custo:  1199
+Rotas:  [0, 30, 56]  Custo:  800
+Rotas:  [0, 11, 63, 24, 9, 50, 45]  Custo:  1828
+Rotas:  [0, 65, 144, 131]  Custo:  1506
+Rotas:  [0, 51, 60, 4]  Custo:  1371
+Rotas:  [0, 94, 41, 78]  Custo:  1483
+Rotas:  [0, 64, 138, 102, 114]  Custo:  1198
+Rotas:  [0, 147, 141, 133, 19]  Custo:  1525
+Rotas:  [0, 39, 89]  Custo:  341
+Rotas:  [0, 23, 47, 46]  Custo:  154
+Rotas:  [0, 108, 74, 16]  Custo:  1249
+Rotas:  [0, 99]  Custo:  30
+Resultados em analise/x_amostra/X_ours_seed_5_X-n148-k46.csv
