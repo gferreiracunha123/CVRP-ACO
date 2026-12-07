@@ -789,7 +789,7 @@ class Heuristicas:
                    alpha=1.0, beta=2.0, patience=None, ls_iters=None, tenure=10, max_vehicles=None,
                    granular=None, time_limit=None, restart=None, eliminate=True,
                    ga=False, ga_pop=20, ga_every=1, ga_children=30, ga_init_children=None,
-                   penalty=True, split_rate=0.5):
+                   penalty=True, split_rate=0.5, trace=False):
         """MAX-MIN style ant colony with rank-based pheromone update.
 
         Every ant's solution is improved by VND; the best ant of each iteration is further
@@ -814,6 +814,8 @@ class Heuristicas:
         :param penalty: route elimination and GA education use the penalized local search
             (penalized_search.PenalizedSearch: capacity/length violations allowed with adaptive penalties)
         :param split_rate: probability of the GA using OX + Split instead of the sector crossover
+        :param trace: print a "[trace]" line (elapsed time, iteration, cost) whenever the best improves;
+            output only, the search is unchanged
         :return: (best_cost, best_routes, index of the last iteration executed)
         """
         print("Processando...")
@@ -877,6 +879,13 @@ class Heuristicas:
         tau_max, tau_min = bounds(best_cost)
         trail = np.full((n, n), tau_max)
 
+        def log_best(it):
+            if trace:
+                print(f"[trace] t={elapsed():.0f}s it={it} cost={best_cost / self.cvrp.cost_scale:.2f} "
+                      f"routes={len(best_route)}", flush=True)
+
+        log_best(-1)
+
         num_iteracao = 0
         stall = 0
         for i in range(ite):
@@ -912,6 +921,7 @@ class Heuristicas:
                 best_cost, best_route = lista[0][0], deepcopy(lista[0][1])
                 tau_max, tau_min = bounds(best_cost)
                 stall = 0
+                log_best(i)
             else:
                 stall += 1
 

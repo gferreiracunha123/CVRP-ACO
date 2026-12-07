@@ -1,0 +1,633 @@
+Start :XL-n2028-k617.vrp
+Processando...
+AG inicial: melhor custo 568870.00
+Limite de tempo atingido na iteração 1181
+Finalizado XL-n2028-k617.vrp
+Rotas:  [0, 1109, 1893, 660]  Custo:  739
+Rotas:  [0, 811, 107, 27, 862]  Custo:  1228
+Rotas:  [0, 1260, 1510, 896]  Custo:  1228
+Rotas:  [0, 1778, 982, 324, 883]  Custo:  1174
+Rotas:  [0, 265, 543, 1406, 1586]  Custo:  1290
+Rotas:  [0, 837, 1087, 169]  Custo:  1297
+Rotas:  [0, 1990, 76, 613, 1248]  Custo:  1319
+Rotas:  [0, 713, 1439, 1209]  Custo:  1356
+Rotas:  [0, 28, 362, 1982]  Custo:  1280
+Rotas:  [0, 894, 1091, 297, 762]  Custo:  1237
+Rotas:  [0, 1745, 595, 53]  Custo:  1336
+Rotas:  [0, 1542, 647, 1640]  Custo:  1030
+Rotas:  [0, 1030, 288, 723]  Custo:  1356
+Rotas:  [0, 30, 451, 1841]  Custo:  1240
+Rotas:  [0, 1578, 681, 1705]  Custo:  1164
+Rotas:  [0, 1762, 1552, 191, 695]  Custo:  1395
+Rotas:  [0, 881, 817, 299, 1625]  Custo:  1245
+Rotas:  [0, 464, 1849, 520]  Custo:  1296
+Rotas:  [0, 327, 370, 1036, 1602]  Custo:  1288
+Rotas:  [0, 910, 936, 1311]  Custo:  1410
+Rotas:  [0, 522, 951, 953]  Custo:  1319
+Rotas:  [0, 188, 537, 1264]  Custo:  1363
+Rotas:  [0, 315, 989, 884]  Custo:  1180
+Rotas:  [0, 448, 1932, 1577]  Custo:  1391
+Rotas:  [0, 737, 2009, 311]  Custo:  1372
+Rotas:  [0, 326, 1755, 1057]  Custo:  1260
+Rotas:  [0, 1549, 1276, 1926]  Custo:  1281
+Rotas:  [0, 135, 1671, 453, 1752]  Custo:  1390
+Rotas:  [0, 758, 1340, 675]  Custo:  978
+Rotas:  [0, 386, 1714, 1635]  Custo:  1343
+Rotas:  [0, 88, 1050, 70]  Custo:  1216
+Rotas:  [0, 1677, 1482, 1288]  Custo:  1189
+Rotas:  [0, 510, 683, 1782]  Custo:  1138
+Rotas:  [0, 688, 1301, 99]  Custo:  1307
+Rotas:  [0, 1179, 335, 978]  Custo:  1331
+Rotas:  [0, 1236, 1012, 287]  Custo:  1281
+Rotas:  [0, 1255, 295, 853, 956]  Custo:  1336
+Rotas:  [0, 308, 709, 840]  Custo:  1259
+Rotas:  [0, 1508, 229, 1425]  Custo:  1209
+Rotas:  [0, 1384, 174, 134]  Custo:  1261
+Rotas:  [0, 1129, 290, 1651]  Custo:  1010
+Rotas:  [0, 20, 627, 44]  Custo:  491
+Rotas:  [0, 103, 415, 1222]  Custo:  1054
+Rotas:  [0, 1681, 1975, 633]  Custo:  1162
+Rotas:  [0, 277, 1175, 1998]  Custo:  1084
+Rotas:  [0, 639, 761, 180]  Custo:  627
+Rotas:  [0, 228, 1808, 1978]  Custo:  727
+Rotas:  [0, 438, 659, 1899]  Custo:  969
+Rotas:  [0, 1001, 357, 563]  Custo:  379
+Rotas:  [0, 1067, 1004, 92, 673]  Custo:  945
+Rotas:  [0, 245, 1339, 806]  Custo:  737
+Rotas:  [0, 227, 493, 1454]  Custo:  947
+Rotas:  [0, 109, 195, 343]  Custo:  948
+Rotas:  [0, 425, 864, 1226, 666]  Custo:  813
+Rotas:  [0, 481, 1374, 1838]  Custo:  928
+Rotas:  [0, 1105, 1346, 648]  Custo:  964
+Rotas:  [0, 221, 592, 242]  Custo:  1003
+Rotas:  [0, 1791, 642, 1532, 22]  Custo:  697
+Rotas:  [0, 1334, 47, 300]  Custo:  772
+Rotas:  [0, 1072, 1499, 1400, 1850]  Custo:  1004
+Rotas:  [0, 1026, 1649, 1243]  Custo:  562
+Rotas:  [0, 1283, 965, 1479]  Custo:  952
+Rotas:  [0, 584, 1162, 970]  Custo:  887
+Rotas:  [0, 1610, 751, 676]  Custo:  889
+Rotas:  [0, 1528, 454, 301]  Custo:  983
+Rotas:  [0, 1538, 1890, 1834, 72]  Custo:  913
+Rotas:  [0, 783, 1732, 622]  Custo:  837
+Rotas:  [0, 567, 1378, 1854]  Custo:  723
+Rotas:  [0, 682, 1644, 1843]  Custo:  898
+Rotas:  [0, 1044, 1688, 416, 1013]  Custo:  1008
+Rotas:  [0, 1152, 784, 1074]  Custo:  794
+Rotas:  [0, 1988, 2000, 532]  Custo:  965
+Rotas:  [0, 1885, 205, 1972]  Custo:  1010
+Rotas:  [0, 1491, 568, 4, 1470]  Custo:  984
+Rotas:  [0, 461, 558, 617, 807]  Custo:  769
+Rotas:  [0, 1237, 190, 130]  Custo:  966
+Rotas:  [0, 1353, 317, 172]  Custo:  826
+Rotas:  [0, 1458, 1102, 1410, 350]  Custo:  914
+Rotas:  [0, 999, 752, 1503, 1563]  Custo:  918
+Rotas:  [0, 286, 1412, 1204, 1329]  Custo:  954
+Rotas:  [0, 1876, 156, 466]  Custo:  896
+Rotas:  [0, 875, 1845, 1983]  Custo:  937
+Rotas:  [0, 1163, 68, 513, 960]  Custo:  833
+Rotas:  [0, 353, 1493, 1416]  Custo:  1027
+Rotas:  [0, 150, 515, 450]  Custo:  883
+Rotas:  [0, 1090, 1999, 1517]  Custo:  782
+Rotas:  [0, 1985, 420, 1130]  Custo:  957
+Rotas:  [0, 1902, 1731, 1318]  Custo:  911
+Rotas:  [0, 1747, 1844, 516, 1846]  Custo:  931
+Rotas:  [0, 225, 1646, 40]  Custo:  963
+Rotas:  [0, 332, 397, 604]  Custo:  577
+Rotas:  [0, 913, 1641, 330]  Custo:  893
+Rotas:  [0, 524, 920, 1361]  Custo:  888
+Rotas:  [0, 828, 1596, 786, 1290]  Custo:  967
+Rotas:  [0, 1604, 391, 1935, 583]  Custo:  820
+Rotas:  [0, 1896, 1588, 1717]  Custo:  931
+Rotas:  [0, 1441, 738, 1554]  Custo:  911
+Rotas:  [0, 933, 1457, 1730]  Custo:  861
+Rotas:  [0, 1305, 1445, 1859]  Custo:  1033
+Rotas:  [0, 736, 1974, 1626]  Custo:  998
+Rotas:  [0, 654, 1396, 851, 529]  Custo:  912
+Rotas:  [0, 983, 765, 1355]  Custo:  793
+Rotas:  [0, 900, 1821, 105]  Custo:  867
+Rotas:  [0, 1629, 1722, 1527]  Custo:  846
+Rotas:  [0, 766, 1524, 337]  Custo:  1029
+Rotas:  [0, 1946, 940, 601]  Custo:  1020
+Rotas:  [0, 250, 414, 714]  Custo:  940
+Rotas:  [0, 1320, 809, 60]  Custo:  924
+Rotas:  [0, 919, 1210, 740]  Custo:  709
+Rotas:  [0, 1942, 923, 1882]  Custo:  896
+Rotas:  [0, 1807, 1801, 787]  Custo:  1032
+Rotas:  [0, 483, 482, 1930, 443]  Custo:  843
+Rotas:  [0, 1740, 62, 1360]  Custo:  931
+Rotas:  [0, 1138, 777, 1530]  Custo:  766
+Rotas:  [0, 298, 1285, 475]  Custo:  1103
+Rotas:  [0, 1957, 826, 518]  Custo:  886
+Rotas:  [0, 677, 905, 218]  Custo:  750
+Rotas:  [0, 199, 1537, 442]  Custo:  965
+Rotas:  [0, 1433, 893, 161]  Custo:  842
+Rotas:  [0, 240, 712, 781]  Custo:  1023
+Rotas:  [0, 201, 1480, 1961]  Custo:  986
+Rotas:  [0, 1516, 1587, 1168, 1336]  Custo:  895
+Rotas:  [0, 530, 1484, 747, 1663]  Custo:  964
+Rotas:  [0, 1221, 275, 1868, 1812]  Custo:  827
+Rotas:  [0, 1811, 1428, 380, 1132]  Custo:  1005
+Rotas:  [0, 958, 376, 85]  Custo:  755
+Rotas:  [0, 1818, 63, 780]  Custo:  594
+Rotas:  [0, 922, 54, 1509, 1190]  Custo:  1092
+Rotas:  [0, 1619, 904, 1198]  Custo:  991
+Rotas:  [0, 1042, 1125, 1079]  Custo:  486
+Rotas:  [0, 1326, 2012, 1711]  Custo:  762
+Rotas:  [0, 670, 669, 934]  Custo:  1021
+Rotas:  [0, 1076, 594, 1568, 1951]  Custo:  901
+Rotas:  [0, 1496, 1430, 1842]  Custo:  927
+Rotas:  [0, 1648, 877, 545]  Custo:  890
+Rotas:  [0, 1678, 1293, 819]  Custo:  712
+Rotas:  [0, 1938, 235, 1195]  Custo:  777
+Rotas:  [0, 728, 1014, 95, 407]  Custo:  867
+Rotas:  [0, 503, 1825, 36]  Custo:  804
+Rotas:  [0, 352, 931, 1338]  Custo:  1102
+Rotas:  [0, 1242, 860, 1127, 194]  Custo:  1005
+Rotas:  [0, 942, 1774, 1321]  Custo:  936
+Rotas:  [0, 1054, 1185, 972]  Custo:  1010
+Rotas:  [0, 1463, 1062, 1126]  Custo:  833
+Rotas:  [0, 231, 55, 606]  Custo:  711
+Rotas:  [0, 1699, 623, 1095]  Custo:  1024
+Rotas:  [0, 1981, 1547, 1212]  Custo:  1261
+Rotas:  [0, 239, 1996, 1094]  Custo:  922
+Rotas:  [0, 1753, 325, 704]  Custo:  946
+Rotas:  [0, 114, 1647, 1836, 546]  Custo:  855
+Rotas:  [0, 945, 868, 394]  Custo:  548
+Rotas:  [0, 1082, 1108, 1350]  Custo:  1181
+Rotas:  [0, 879, 285, 1921]  Custo:  384
+Rotas:  [0, 1576, 1784, 445]  Custo:  865
+Rotas:  [0, 1371, 200, 1949, 1196]  Custo:  801
+Rotas:  [0, 730, 975, 1271, 1534]  Custo:  884
+Rotas:  [0, 26, 373, 66]  Custo:  1015
+Rotas:  [0, 178, 113, 1781]  Custo:  435
+Rotas:  [0, 411, 1158, 25]  Custo:  418
+Rotas:  [0, 1048, 565, 121]  Custo:  868
+Rotas:  [0, 1652, 318, 1987]  Custo:  302
+Rotas:  [0, 389, 207, 1398]  Custo:  307
+Rotas:  [0, 1298, 1302, 1636]  Custo:  408
+Rotas:  [0, 323, 1728, 21, 490]  Custo:  616
+Rotas:  [0, 943, 967, 238]  Custo:  361
+Rotas:  [0, 1434, 270, 219, 640]  Custo:  1009
+Rotas:  [0, 1401, 13, 650]  Custo:  843
+Rotas:  [0, 1823, 1763, 1690]  Custo:  944
+Rotas:  [0, 247, 155, 750]  Custo:  457
+Rotas:  [0, 698, 1582, 1099, 152]  Custo:  291
+Rotas:  [0, 2020, 196, 410]  Custo:  546
+Rotas:  [0, 102, 424, 996, 966]  Custo:  848
+Rotas:  [0, 1898, 1744, 1734]  Custo:  790
+Rotas:  [0, 1420, 773, 480]  Custo:  485
+Rotas:  [0, 1816, 1802, 338]  Custo:  826
+Rotas:  [0, 700, 1249, 866, 142]  Custo:  987
+Rotas:  [0, 722, 1874, 874]  Custo:  200
+Rotas:  [0, 1121, 1803, 1977, 1773]  Custo:  746
+Rotas:  [0, 1181, 616, 1737]  Custo:  959
+Rotas:  [0, 1775, 1106, 1141, 1453]  Custo:  871
+Rotas:  [0, 1128, 284, 441]  Custo:  545
+Rotas:  [0, 1992, 1169, 1424]  Custo:  693
+Rotas:  [0, 1219, 721, 1403]  Custo:  657
+Rotas:  [0, 1287, 995, 694]  Custo:  571
+Rotas:  [0, 7, 2023, 1229, 908]  Custo:  801
+Rotas:  [0, 413, 182, 1205]  Custo:  823
+Rotas:  [0, 679, 1712, 1349]  Custo:  1003
+Rotas:  [0, 742, 634, 42]  Custo:  461
+Rotas:  [0, 1010, 43, 901]  Custo:  905
+Rotas:  [0, 1254, 1945, 494]  Custo:  900
+Rotas:  [0, 124, 1929, 157]  Custo:  1000
+Rotas:  [0, 280, 1498, 1897]  Custo:  812
+Rotas:  [0, 1341, 981, 755]  Custo:  896
+Rotas:  [0, 946, 1056, 220]  Custo:  887
+Rotas:  [0, 924, 1220, 232]  Custo:  949
+Rotas:  [0, 961, 841, 1835]  Custo:  973
+Rotas:  [0, 1437, 118, 1008]  Custo:  1033
+Rotas:  [0, 1624, 1937, 848, 1116]  Custo:  1003
+Rotas:  [0, 1667, 911, 1591]  Custo:  957
+Rotas:  [0, 29, 138, 84]  Custo:  1061
+Rotas:  [0, 1277, 1325, 1033, 1883]  Custo:  764
+Rotas:  [0, 2025, 119, 888]  Custo:  345
+Rotas:  [0, 1259, 1268, 1124]  Custo:  879
+Rotas:  [0, 1595, 589, 1607]  Custo:  876
+Rotas:  [0, 1436, 727, 154]  Custo:  265
+Rotas:  [0, 189, 1593, 1571]  Custo:  734
+Rotas:  [0, 3, 215, 260, 1531]  Custo:  462
+Rotas:  [0, 1112, 1331, 1960]  Custo:  251
+Rotas:  [0, 1767, 506, 1628]  Custo:  597
+Rotas:  [0, 552, 1041, 1879, 1247]  Custo:  913
+Rotas:  [0, 1488, 140, 1777, 2010]  Custo:  959
+Rotas:  [0, 1943, 1370, 1395, 1028]  Custo:  1061
+Rotas:  [0, 1569, 1468, 1963]  Custo:  1020
+Rotas:  [0, 555, 1785, 590, 1040]  Custo:  943
+Rotas:  [0, 1189, 419, 1515]  Custo:  1039
+Rotas:  [0, 1971, 1855, 213]  Custo:  927
+Rotas:  [0, 1060, 921, 319, 570]  Custo:  1034
+Rotas:  [0, 1139, 791, 163]  Custo:  452
+Rotas:  [0, 739, 1654, 867]  Custo:  956
+Rotas:  [0, 500, 1702, 1733, 815]  Custo:  669
+Rotas:  [0, 1214, 1721, 368]  Custo:  1009
+Rotas:  [0, 1497, 1171, 1590]  Custo:  1059
+Rotas:  [0, 1520, 707, 507]  Custo:  868
+Rotas:  [0, 309, 2005, 1442]  Custo:  694
+Rotas:  [0, 1735, 1513, 291]  Custo:  633
+Rotas:  [0, 764, 636, 1840]  Custo:  962
+Rotas:  [0, 1037, 795, 1631]  Custo:  1019
+Rotas:  [0, 1270, 1679, 427]  Custo:  864
+Rotas:  [0, 808, 359, 861, 1228]  Custo:  1006
+Rotas:  [0, 1145, 816, 1573]  Custo:  411
+Rotas:  [0, 615, 1478, 741]  Custo:  994
+Rotas:  [0, 31, 1029, 249]  Custo:  904
+Rotas:  [0, 602, 1253, 1110]  Custo:  808
+Rotas:  [0, 729, 1888, 164]  Custo:  920
+Rotas:  [0, 1407, 1979, 1826]  Custo:  729
+Rotas:  [0, 1905, 2014, 1551, 882]  Custo:  1037
+Rotas:  [0, 917, 1049, 1038, 5]  Custo:  1075
+Rotas:  [0, 799, 474, 1598]  Custo:  528
+Rotas:  [0, 1059, 1451, 1250, 517]  Custo:  993
+Rotas:  [0, 429, 79, 1262]  Custo:  1061
+Rotas:  [0, 32, 829, 1351]  Custo:  1033
+Rotas:  [0, 1256, 2003, 59]  Custo:  973
+Rotas:  [0, 320, 405, 2021]  Custo:  1023
+Rotas:  [0, 1630, 111, 1700]  Custo:  964
+Rotas:  [0, 897, 553, 1207]  Custo:  859
+Rotas:  [0, 1993, 504, 671]  Custo:  823
+Rotas:  [0, 39, 1880, 86]  Custo:  948
+Rotas:  [0, 526, 733, 964, 1994]  Custo:  1071
+Rotas:  [0, 725, 1417, 1656]  Custo:  916
+Rotas:  [0, 1306, 381, 1669]  Custo:  885
+Rotas:  [0, 1822, 197, 1239]  Custo:  569
+Rotas:  [0, 1345, 668, 1376]  Custo:  980
+Rotas:  [0, 1504, 502, 1665]  Custo:  1100
+Rotas:  [0, 1723, 1240, 1427]  Custo:  917
+Rotas:  [0, 1682, 1275, 1794, 334]  Custo:  1078
+Rotas:  [0, 1540, 1523, 329]  Custo:  1065
+Rotas:  [0, 607, 574, 1829]  Custo:  1105
+Rotas:  [0, 1969, 89, 835, 1810]  Custo:  468
+Rotas:  [0, 1389, 1947, 1173, 963]  Custo:  946
+Rotas:  [0, 147, 1620, 192]  Custo:  944
+Rotas:  [0, 1707, 1632, 1084]  Custo:  848
+Rotas:  [0, 10, 1391, 1011, 1166]  Custo:  981
+Rotas:  [0, 264, 962, 437]  Custo:  1050
+Rotas:  [0, 74, 1023, 1455]  Custo:  528
+Rotas:  [0, 569, 271, 1909]  Custo:  465
+Rotas:  [0, 1725, 489, 2018, 1399]  Custo:  1084
+Rotas:  [0, 313, 58, 117]  Custo:  747
+Rotas:  [0, 993, 855, 769]  Custo:  1016
+Rotas:  [0, 1085, 1238, 1343]  Custo:  704
+Rotas:  [0, 1304, 1912, 1585]  Custo:  984
+Rotas:  [0, 12, 1156, 1968]  Custo:  765
+Rotas:  [0, 871, 1857, 398]  Custo:  793
+Rotas:  [0, 598, 170, 519]  Custo:  872
+Rotas:  [0, 167, 246, 208, 685]  Custo:  1018
+Rotas:  [0, 631, 954, 1201]  Custo:  1117
+Rotas:  [0, 71, 932, 821, 735]  Custo:  1039
+Rotas:  [0, 2, 93, 1097]  Custo:  722
+Rotas:  [0, 1709, 1789, 873]  Custo:  393
+Rotas:  [0, 1536, 2022, 812]  Custo:  1061
+Rotas:  [0, 379, 898, 991]  Custo:  931
+Rotas:  [0, 1645, 2011, 1308]  Custo:  569
+Rotas:  [0, 665, 538, 1564]  Custo:  892
+Rotas:  [0, 304, 314, 1472]  Custo:  1010
+Rotas:  [0, 916, 1832, 383]  Custo:  984
+Rotas:  [0, 254, 512, 1831, 1608]  Custo:  955
+Rotas:  [0, 1475, 9, 1183]  Custo:  1180
+Rotas:  [0, 1655, 1939, 1997]  Custo:  931
+Rotas:  [0, 1903, 776, 404]  Custo:  806
+Rotas:  [0, 1672, 605, 1680, 477]  Custo:  678
+Rotas:  [0, 179, 544, 1889, 187]  Custo:  1010
+Rotas:  [0, 833, 347, 266]  Custo:  1038
+Rotas:  [0, 1739, 630, 902]  Custo:  1087
+Rotas:  [0, 487, 609, 33]  Custo:  835
+Rotas:  [0, 128, 854, 1526]  Custo:  1140
+Rotas:  [0, 1788, 1123, 2016]  Custo:  927
+Rotas:  [0, 306, 612, 1364]  Custo:  673
+Rotas:  [0, 626, 292, 1529]  Custo:  849
+Rotas:  [0, 1541, 842, 1759, 257]  Custo:  914
+Rotas:  [0, 1266, 1118, 1467]  Custo:  947
+Rotas:  [0, 175, 1369, 1687]  Custo:  616
+Rotas:  [0, 1462, 1910, 1962]  Custo:  976
+Rotas:  [0, 1342, 865, 426]  Custo:  793
+Rotas:  [0, 1047, 1660, 77]  Custo:  1083
+Rotas:  [0, 534, 1670, 492]  Custo:  1156
+Rotas:  [0, 1362, 1025, 1658, 1187]  Custo:  1056
+Rotas:  [0, 452, 1405, 1483]  Custo:  871
+Rotas:  [0, 869, 1408, 354, 689]  Custo:  1123
+Rotas:  [0, 1322, 1653, 497, 1621]  Custo:  1021
+Rotas:  [0, 805, 1093, 459]  Custo:  952
+Rotas:  [0, 1617, 1020, 656]  Custo:  311
+Rotas:  [0, 614, 473, 1948]  Custo:  858
+Rotas:  [0, 1314, 1521, 720]  Custo:  849
+Rotas:  [0, 548, 1848, 687]  Custo:  785
+Rotas:  [0, 1754, 629, 145]  Custo:  1040
+Rotas:  [0, 1027, 400, 1592]  Custo:  372
+Rotas:  [0, 1086, 1609, 129]  Custo:  552
+Rotas:  [0, 1309, 1560, 834]  Custo:  1058
+Rotas:  [0, 1188, 1202, 1743]  Custo:  465
+Rotas:  [0, 822, 554, 793, 1327]  Custo:  989
+Rotas:  [0, 988, 1269, 1908]  Custo:  952
+Rotas:  [0, 1505, 1319, 412]  Custo:  934
+Rotas:  [0, 957, 1312, 1914]  Custo:  1035
+Rotas:  [0, 1477, 101, 580]  Custo:  1086
+Rotas:  [0, 241, 1887, 800, 272]  Custo:  973
+Rotas:  [0, 820, 1009, 1657]  Custo:  1055
+Rotas:  [0, 1494, 1147, 1684]  Custo:  992
+Rotas:  [0, 768, 2004, 1246]  Custo:  1018
+Rotas:  [0, 243, 914, 844]  Custo:  1129
+Rotas:  [0, 1597, 351, 403]  Custo:  401
+Rotas:  [0, 1211, 1922, 1435]  Custo:  484
+Rotas:  [0, 886, 1918, 1793]  Custo:  834
+Rotas:  [0, 1984, 790, 2002]  Custo:  1168
+Rotas:  [0, 356, 652, 734]  Custo:  869
+Rotas:  [0, 1473, 467, 1927]  Custo:  677
+Rotas:  [0, 637, 491, 1584, 1114]  Custo:  1141
+Rotas:  [0, 664, 226, 434]  Custo:  826
+Rotas:  [0, 34, 364, 1895, 100]  Custo:  926
+Rotas:  [0, 1197, 562, 802]  Custo:  516
+Rotas:  [0, 1519, 1786, 2019, 1557]  Custo:  998
+Rotas:  [0, 91, 1313, 378, 1511]  Custo:  1066
+Rotas:  [0, 947, 75, 610]  Custo:  439
+Rotas:  [0, 1227, 1950, 1911, 471]  Custo:  970
+Rotas:  [0, 377, 82, 719]  Custo:  991
+Rotas:  [0, 674, 1077, 122]  Custo:  970
+Rotas:  [0, 895, 281, 1492, 1167]  Custo:  898
+Rotas:  [0, 926, 1615, 341]  Custo:  939
+Rotas:  [0, 1382, 1634, 977]  Custo:  1196
+Rotas:  [0, 1421, 276, 1858]  Custo:  1087
+Rotas:  [0, 798, 158, 772]  Custo:  708
+Rotas:  [0, 971, 1324, 385]  Custo:  838
+Rotas:  [0, 1180, 678, 620]  Custo:  917
+Rotas:  [0, 541, 1397, 1471]  Custo:  1027
+Rotas:  [0, 691, 1352, 35, 1464]  Custo:  1251
+Rotas:  [0, 1796, 852, 214]  Custo:  1020
+Rotas:  [0, 1814, 1704, 843, 469]  Custo:  725
+Rotas:  [0, 1385, 618, 303]  Custo:  283
+Rotas:  [0, 17, 1545, 146]  Custo:  969
+Rotas:  [0, 2024, 173, 1388]  Custo:  797
+Rotas:  [0, 1701, 1870, 1284]  Custo:  573
+Rotas:  [0, 387, 1043, 177, 499]  Custo:  694
+Rotas:  [0, 514, 1174, 646]  Custo:  914
+Rotas:  [0, 690, 457, 1450, 1135]  Custo:  809
+Rotas:  [0, 586, 726, 1151]  Custo:  384
+Rotas:  [0, 880, 1915, 557]  Custo:  298
+Rotas:  [0, 1303, 1769, 1231, 591]  Custo:  1070
+Rotas:  [0, 585, 94, 774]  Custo:  1056
+Rotas:  [0, 37, 1052, 1394, 906]  Custo:  958
+Rotas:  [0, 1742, 1561, 388]  Custo:  566
+Rotas:  [0, 661, 1959, 1548, 889]  Custo:  507
+Rotas:  [0, 542, 139, 57]  Custo:  530
+Rotas:  [0, 680, 1675, 1917]  Custo:  802
+Rotas:  [0, 1716, 1956, 1749]  Custo:  553
+Rotas:  [0, 234, 1373, 455]  Custo:  587
+Rotas:  [0, 1783, 184, 1465]  Custo:  836
+Rotas:  [0, 1954, 890, 1772]  Custo:  1098
+Rotas:  [0, 1966, 1668, 653, 1459]  Custo:  874
+Rotas:  [0, 749, 915, 549]  Custo:  971
+Rotas:  [0, 1200, 810, 573]  Custo:  834
+Rotas:  [0, 1875, 216, 1216]  Custo:  417
+Rotas:  [0, 1944, 1805, 710]  Custo:  1032
+Rotas:  [0, 1045, 1365, 1913]  Custo:  973
+Rotas:  [0, 1562, 1916, 949]  Custo:  610
+Rotas:  [0, 1381, 508, 662]  Custo:  906
+Rotas:  [0, 406, 348, 1892]  Custo:  1106
+Rotas:  [0, 521, 699, 588]  Custo:  360
+Rotas:  [0, 1650, 1083, 935, 1856]  Custo:  997
+Rotas:  [0, 1696, 891, 1386]  Custo:  1312
+Rotas:  [0, 307, 56, 1750]  Custo:  468
+Rotas:  [0, 486, 1941, 770, 509]  Custo:  959
+Rotas:  [0, 495, 1566, 575]  Custo:  1120
+Rotas:  [0, 1558, 1289, 775]  Custo:  491
+Rotas:  [0, 803, 1862, 186]  Custo:  871
+Rotas:  [0, 959, 818, 1258, 1282]  Custo:  692
+Rotas:  [0, 759, 1964, 421]  Custo:  805
+Rotas:  [0, 1787, 1411, 1193, 463]  Custo:  1117
+Rotas:  [0, 1476, 523, 794, 1092]  Custo:  992
+Rotas:  [0, 667, 279, 560]  Custo:  559
+Rotas:  [0, 813, 1418, 1252]  Custo:  1289
+Rotas:  [0, 447, 1771, 305]  Custo:  901
+Rotas:  [0, 1021, 1923, 1614]  Custo:  947
+Rotas:  [0, 564, 1280, 511]  Custo:  549
+Rotas:  [0, 952, 1392, 1919]  Custo:  877
+Rotas:  [0, 269, 1543, 1756]  Custo:  303
+Rotas:  [0, 824, 253, 244, 1685]  Custo:  509
+Rotas:  [0, 696, 395, 168, 340]  Custo:  1201
+Rotas:  [0, 577, 1925, 1035]  Custo:  458
+Rotas:  [0, 202, 1307, 624]  Custo:  767
+Rotas:  [0, 1559, 1967, 1332, 1601]  Custo:  1150
+Rotas:  [0, 456, 1839, 1157]  Custo:  712
+Rotas:  [0, 1594, 1274, 127, 566]  Custo:  641
+Rotas:  [0, 716, 1375, 342]  Custo:  926
+Rotas:  [0, 984, 1178, 1864]  Custo:  1081
+Rotas:  [0, 1806, 479, 1032]  Custo:  940
+Rotas:  [0, 878, 1330, 366]  Custo:  800
+Rotas:  [0, 116, 1572, 1797, 365]  Custo:  455
+Rotas:  [0, 531, 1618, 153, 67]  Custo:  869
+Rotas:  [0, 61, 87, 52]  Custo:  1356
+Rotas:  [0, 472, 1310, 1830, 293]  Custo:  989
+Rotas:  [0, 1383, 985, 1891]  Custo:  395
+Rotas:  [0, 657, 1934, 449, 363]  Custo:  1093
+Rotas:  [0, 1718, 1695, 986]  Custo:  534
+Rotas:  [0, 90, 839, 1208]  Custo:  874
+Rotas:  [0, 1555, 444, 1113]  Custo:  444
+Rotas:  [0, 1100, 1022, 1686]  Custo:  414
+Rotas:  [0, 1800, 203, 2026]  Custo:  1008
+Rotas:  [0, 1148, 1235, 1159]  Custo:  562
+Rotas:  [0, 1137, 23, 1107]  Custo:  461
+Rotas:  [0, 1958, 65, 261]  Custo:  564
+Rotas:  [0, 1603, 1244, 641]  Custo:  959
+Rotas:  [0, 106, 1414, 185]  Custo:  979
+Rotas:  [0, 1570, 1096, 927]  Custo:  1267
+Rotas:  [0, 248, 571, 1550]  Custo:  668
+Rotas:  [0, 1232, 1003, 581]  Custo:  1096
+Rotas:  [0, 143, 1460, 892]  Custo:  1375
+Rotas:  [0, 423, 436, 256]  Custo:  320
+Rotas:  [0, 230, 224, 1713]  Custo:  485
+Rotas:  [0, 259, 603, 863, 1612]  Custo:  1080
+Rotas:  [0, 706, 1257, 431, 1286]  Custo:  1000
+Rotas:  [0, 1170, 258, 212]  Custo:  870
+Rotas:  [0, 1005, 1119, 1901]  Custo:  1172
+Rotas:  [0, 1900, 1765, 440]  Custo:  1061
+Rotas:  [0, 402, 856, 262]  Custo:  688
+Rotas:  [0, 1512, 1869, 1514, 1574]  Custo:  1091
+Rotas:  [0, 1122, 814, 1051]  Custo:  479
+Rotas:  [0, 1606, 137, 2008]  Custo:  935
+Rotas:  [0, 1447, 1206, 233, 1642]  Custo:  532
+Rotas:  [0, 1764, 1281, 1089]  Custo:  427
+Rotas:  [0, 1233, 1098, 217]  Custo:  1009
+Rotas:  [0, 1265, 349, 1065]  Custo:  580
+Rotas:  [0, 847, 1556, 1877]  Custo:  454
+Rotas:  [0, 96, 468, 1689]  Custo:  328
+Rotas:  [0, 1580, 1444, 1461]  Custo:  555
+Rotas:  [0, 1184, 1924, 1920, 1143]  Custo:  621
+Rotas:  [0, 433, 804, 1016]  Custo:  1057
+Rotas:  [0, 1186, 551, 1323]  Custo:  594
+Rotas:  [0, 132, 1600, 1795, 796]  Custo:  401
+Rotas:  [0, 115, 2013, 1120]  Custo:  541
+Rotas:  [0, 1662, 1863, 1485, 1404]  Custo:  370
+Rotas:  [0, 830, 144, 1881]  Custo:  381
+Rotas:  [0, 846, 1757, 312]  Custo:  796
+Rotas:  [0, 1790, 686, 162]  Custo:  462
+Rotas:  [0, 112, 1575, 333, 210]  Custo:  1118
+Rotas:  [0, 632, 1402, 1904, 651]  Custo:  466
+Rotas:  [0, 1263, 1155, 1833]  Custo:  446
+Rotas:  [0, 358, 1300, 51]  Custo:  944
+Rotas:  [0, 990, 458, 980]  Custo:  600
+Rotas:  [0, 1546, 505, 1002]  Custo:  1069
+Rotas:  [0, 1780, 346, 692]  Custo:  533
+Rotas:  [0, 1291, 559, 104]  Custo:  426
+Rotas:  [0, 540, 159, 48]  Custo:  360
+Rotas:  [0, 1225, 1692, 1142]  Custo:  926
+Rotas:  [0, 779, 593, 1357]  Custo:  660
+Rotas:  [0, 1377, 533, 1599]  Custo:  515
+Rotas:  [0, 83, 428, 1837, 1953]  Custo:  680
+Rotas:  [0, 1817, 1851, 1872]  Custo:  380
+Rotas:  [0, 282, 746, 97, 16]  Custo:  1050
+Rotas:  [0, 1153, 635, 46, 1776]  Custo:  344
+Rotas:  [0, 1075, 1088, 237]  Custo:  730
+Rotas:  [0, 955, 1390, 918, 382]  Custo:  396
+Rotas:  [0, 274, 1387, 375]  Custo:  464
+Rotas:  [0, 1627, 1741, 743]  Custo:  522
+Rotas:  [0, 912, 1553, 697, 1995]  Custo:  1116
+Rotas:  [0, 81, 1502, 1149]  Custo:  588
+Rotas:  [0, 1068, 939, 49, 255]  Custo:  513
+Rotas:  [0, 885, 1720, 1368]  Custo:  602
+Rotas:  [0, 948, 992, 643]  Custo:  785
+Rotas:  [0, 1490, 1976, 1295]  Custo:  325
+Rotas:  [0, 1015, 974, 849, 8]  Custo:  908
+Rotas:  [0, 757, 968, 1886]  Custo:  474
+Rotas:  [0, 596, 41, 1661]  Custo:  236
+Rotas:  [0, 1426, 1297, 1070]  Custo:  351
+Rotas:  [0, 1768, 1337, 1366]  Custo:  645
+Rotas:  [0, 969, 611, 1150]  Custo:  218
+Rotas:  [0, 1936, 789, 2006]  Custo:  286
+Rotas:  [0, 1103, 176, 1495]  Custo:  851
+Rotas:  [0, 859, 2007, 485, 1267]  Custo:  450
+Rotas:  [0, 753, 1748, 825]  Custo:  473
+Rotas:  [0, 1058, 703, 50, 1583]  Custo:  758
+Rotas:  [0, 1354, 430, 1973]  Custo:  547
+Rotas:  [0, 1134, 1165, 263, 525]  Custo:  1022
+Rotas:  [0, 579, 64, 1724]  Custo:  497
+Rotas:  [0, 785, 718, 976]  Custo:  994
+Rotas:  [0, 1367, 1666, 572]  Custo:  997
+Rotas:  [0, 80, 1710, 1279, 1230]  Custo:  711
+Rotas:  [0, 501, 78, 1500]  Custo:  933
+Rotas:  [0, 556, 1452, 283, 655]  Custo:  779
+Rotas:  [0, 1315, 797, 1613, 1605]  Custo:  1056
+Rotas:  [0, 1358, 1501, 1415]  Custo:  836
+Rotas:  [0, 1758, 539, 1729, 724]  Custo:  893
+Rotas:  [0, 1469, 193, 1101]  Custo:  756
+Rotas:  [0, 1535, 928, 336]  Custo:  622
+Rotas:  [0, 1449, 1, 1172]  Custo:  1108
+Rotas:  [0, 638, 1980, 1486]  Custo:  1060
+Rotas:  [0, 1813, 836, 1061]  Custo:  938
+Rotas:  [0, 1251, 2027, 484]  Custo:  1020
+Rotas:  [0, 1154, 422, 693]  Custo:  795
+Rotas:  [0, 198, 1691, 1081]  Custo:  1046
+Rotas:  [0, 1894, 1064, 1273]  Custo:  996
+Rotas:  [0, 1146, 528, 1867]  Custo:  1067
+Rotas:  [0, 1024, 206, 994]  Custo:  828
+Rotas:  [0, 1245, 1053, 1487]  Custo:  1054
+Rotas:  [0, 1456, 131, 997]  Custo:  289
+Rotas:  [0, 126, 1565, 1827]  Custo:  1204
+Rotas:  [0, 1292, 1419, 408]  Custo:  895
+Rotas:  [0, 148, 1069, 1466, 1792]  Custo:  844
+Rotas:  [0, 717, 1448, 1194]  Custo:  994
+Rotas:  [0, 1294, 1335, 1344]  Custo:  1099
+Rotas:  [0, 930, 160, 355]  Custo:  953
+Rotas:  [0, 322, 1693, 1860]  Custo:  884
+Rotas:  [0, 1779, 1481, 125]  Custo:  938
+Rotas:  [0, 133, 576, 771, 944]  Custo:  1141
+Rotas:  [0, 361, 1567, 941]  Custo:  822
+Rotas:  [0, 1865, 1217, 296, 1104]  Custo:  1082
+Rotas:  [0, 823, 1804, 1429]  Custo:  993
+Rotas:  [0, 1706, 1000, 1639]  Custo:  722
+Rotas:  [0, 1589, 1820, 390, 887]  Custo:  1179
+Rotas:  [0, 663, 1952, 1031]  Custo:  1063
+Rotas:  [0, 832, 1438, 1316]  Custo:  891
+Rotas:  [0, 1928, 1815, 1871]  Custo:  867
+Rotas:  [0, 1931, 1422, 578]  Custo:  841
+Rotas:  [0, 1140, 1694, 1136]  Custo:  1054
+Rotas:  [0, 267, 396, 1423]  Custo:  961
+Rotas:  [0, 14, 251, 872]  Custo:  1112
+Rotas:  [0, 209, 1359, 1160]  Custo:  1229
+Rotas:  [0, 1372, 1393, 1328]  Custo:  1168
+Rotas:  [0, 19, 1213, 1955]  Custo:  1188
+Rotas:  [0, 1611, 998, 252, 392]  Custo:  920
+Rotas:  [0, 1347, 316, 1215]  Custo:  1097
+Rotas:  [0, 547, 1007, 1443]  Custo:  1016
+Rotas:  [0, 1673, 1363, 748, 608]  Custo:  1016
+Rotas:  [0, 460, 1819, 1659]  Custo:  725
+Rotas:  [0, 1440, 1989, 1348, 11]  Custo:  1263
+Rotas:  [0, 1446, 1581, 181]  Custo:  1028
+Rotas:  [0, 417, 166, 1746]  Custo:  983
+Rotas:  [0, 204, 535, 1637, 1199]  Custo:  1003
+Rotas:  [0, 845, 1852, 446, 120]  Custo:  956
+Rotas:  [0, 1738, 937, 372]  Custo:  1055
+Rotas:  [0, 1633, 211, 24]  Custo:  1084
+Rotas:  [0, 1431, 1544, 1017]  Custo:  880
+Rotas:  [0, 1539, 1683, 432]  Custo:  1012
+Rotas:  [0, 763, 38, 1518]  Custo:  1083
+Rotas:  [0, 1224, 899, 345]  Custo:  988
+Rotas:  [0, 715, 371, 792]  Custo:  922
+Rotas:  [0, 1940, 1234, 938, 1203]  Custo:  992
+Rotas:  [0, 1039, 597, 418, 850]  Custo:  1117
+Rotas:  [0, 1638, 171, 767, 658]  Custo:  1207
+Rotas:  [0, 979, 858, 278]  Custo:  1037
+Rotas:  [0, 876, 476, 1970]  Custo:  951
+Rotas:  [0, 369, 801, 838]  Custo:  683
+Rotas:  [0, 1878, 1622, 561]  Custo:  1102
+Rotas:  [0, 110, 731, 1161, 367]  Custo:  861
+Rotas:  [0, 1761, 582, 268]  Custo:  959
+Rotas:  [0, 399, 1191, 1071, 1296]  Custo:  936
+Rotas:  [0, 2001, 1066, 1034]  Custo:  1027
+Rotas:  [0, 374, 222, 599]  Custo:  1287
+Rotas:  [0, 1828, 1703, 672]  Custo:  1078
+Rotas:  [0, 1078, 1489, 1697]  Custo:  1170
+Rotas:  [0, 1676, 149, 1432]  Custo:  875
+Rotas:  [0, 527, 1933, 925]  Custo:  1402
+Rotas:  [0, 151, 1884, 302]  Custo:  873
+Rotas:  [0, 1223, 644, 625]  Custo:  926
+Rotas:  [0, 987, 236, 754]  Custo:  1102
+Rotas:  [0, 1356, 705, 1241, 1866]  Custo:  1061
+Rotas:  [0, 393, 1055, 1317]  Custo:  876
+Rotas:  [0, 701, 98, 331]  Custo:  547
+Rotas:  [0, 1144, 1809, 1299, 600]  Custo:  1246
+Rotas:  [0, 1991, 1715, 907, 550]  Custo:  1165
+Rotas:  [0, 587, 1616, 401]  Custo:  1030
+Rotas:  [0, 273, 760, 339]  Custo:  1309
+Rotas:  [0, 470, 788, 1719]  Custo:  1006
+Rotas:  [0, 1278, 870, 1533]  Custo:  873
+Rotas:  [0, 684, 1176, 45]  Custo:  1186
+Rotas:  [0, 1907, 1474, 462]  Custo:  874
+Rotas:  [0, 1986, 1674, 1380, 1006]  Custo:  1164
+Rotas:  [0, 1798, 1131, 15]  Custo:  1148
+Rotas:  [0, 1133, 1965, 857]  Custo:  963
+Rotas:  [0, 73, 1379, 1164]  Custo:  939
+Rotas:  [0, 649, 1760, 1824]  Custo:  985
+Rotas:  [0, 123, 1861, 18]  Custo:  1079
+Rotas:  [0, 708, 289, 621]  Custo:  604
+Rotas:  [0, 1409, 973, 1522, 744]  Custo:  898
+Rotas:  [0, 1770, 465, 1019]  Custo:  861
+Rotas:  [0, 536, 756, 1726, 1333]  Custo:  1028
+Rotas:  [0, 1799, 831, 136]  Custo:  1130
+Rotas:  [0, 69, 1272, 328]  Custo:  1187
+Rotas:  [0, 1664, 435, 1182]  Custo:  1105
+Rotas:  [0, 496, 310, 6, 488]  Custo:  785
+Rotas:  [0, 108, 1261, 782, 344]  Custo:  1287
+Rotas:  [0, 827, 1847, 1018]  Custo:  1049
+Rotas:  [0, 1080, 1413, 950]  Custo:  936
+Rotas:  [0, 903, 909, 360, 321]  Custo:  1215
+Rotas:  [0, 778, 223, 1736]  Custo:  1176
+Rotas:  [0, 732, 1643, 1698]  Custo:  885
+Rotas:  [0, 498, 294, 929]  Custo:  947
+Rotas:  [0, 1046, 1579, 1111, 1727]  Custo:  881
+Rotas:  [0, 628, 2015, 1708]  Custo:  1029
+Rotas:  [0, 1506, 1063, 1873]  Custo:  1123
+Rotas:  [0, 183]  Custo:  96
+Rotas:  [0, 1623, 1218, 702, 1177]  Custo:  1115
+Rotas:  [0, 1853, 1117, 384]  Custo:  865
+Rotas:  [0, 439, 165, 1192]  Custo:  891
+Rotas:  [0, 1507, 1751, 141]  Custo:  1146
+Rotas:  [0, 711, 478, 2017]  Custo:  1131
+Rotas:  [0, 1906, 1766, 409]  Custo:  1104
+Rotas:  [0, 645, 1525, 619]  Custo:  672
+Rotas:  [0, 745, 1115, 1073]  Custo:  123
+Rotas salvas em arq_sol/XL-n2028-k617.vrp.result
+Resultados em /Users/gabrielferreira/develop/CVRP-ACO/analise/xl/runs/XL-n2028-k617_s1.csv

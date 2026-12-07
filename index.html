@@ -54,6 +54,14 @@ aside{display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:14px;overflow:
 .bar i{display:block;height:100%}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted)}
 .lhead{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);padding:0 2px}
+.filters{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:32px;padding:0 12px;font-size:14px;border-radius:16px}
+.chip small{font-weight:400;opacity:.7;margin-left:5px;font-variant-numeric:tabular-nums}
+input[type=search]{font:inherit;font-size:14px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;min-height:32px;padding:0 10px;flex:0 1 240px}
+.chk{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);cursor:pointer}
+.chk input{accent-color:var(--accent);width:16px;height:16px}
+.count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 @media(max-width:900px){html,body{height:auto}.app{display:block}.mapwrap{height:min(72svh,620px)}aside{margin-top:14px;overflow:visible}.list{max-height:420px}.pick{margin-left:0}}
 @media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.k b{font-size:19px}.speed input{flex-basis:80px}}
 </style>
@@ -67,6 +75,12 @@ aside{display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:14px;overflow:
         <button id="s-ours" aria-pressed="true">Nossa</button>
         <button id="s-ref" aria-pressed="false">Referência</button>
       </div>
+    </div>
+    <div class="filters" role="group" aria-label="Filtrar instâncias">
+      <div class="chips" id="chips"></div>
+      <input id="q" type="search" placeholder="Buscar: n1048, k55, Li_3…" aria-label="Buscar instância pelo nome">
+      <label class="chk"><input id="only-ours" type="checkbox"> só com a nossa rota</label>
+      <span class="count" id="count" aria-live="polite"></span>
     </div>
   </header>
 
@@ -98,17 +112,47 @@ const DATA = (window.CVRP_DATA && window.CVRP_DATA.instances) || [];
 const $ = id => document.getElementById(id);
 const cv = $("cv"), ctx = cv.getContext("2d"), fig = $("fig");
 const SPEEDS = [0.25, 0.5, 1, 2, 4];
-const SET_NAMES = {A: "Conjunto A", B: "Conjunto B", Li: "Li (grandes, limite de comprimento)", D: "Loggi (entregas reais)"};
+const SET_NAMES = {A: "Conjunto A", B: "Conjunto B", Li: "Li (grandes, limite de comprimento)", D: "Loggi (entregas reais)",
+  XL: "XL (Queiroga et al., 2026)"};
+const SET_SHORT = {D: "Loggi"};
 const fmt = (v, d = 0) => v == null ? "–" : Number(v).toLocaleString("pt-BR", {minimumFractionDigits: d, maximumFractionDigits: d});
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 
 let inst = null, solKey = "ours", sol = null, paths = [], total = 1, t = 0, playing = true, focus = -1, last = 0, view = null;
 
-// Instance picker grouped by set
-const groups = {};
-DATA.forEach((d, i) => (groups[d.set] = groups[d.set] || []).push(i));
-$("inst").innerHTML = Object.keys(groups).map(g => `<optgroup label="${esc(SET_NAMES[g] || g)}">` +
-  groups[g].map(i => `<option value="${i}">${esc(DATA[i].name)}</option>`).join("") + "</optgroup>").join("");
+// Instance picker: set chips + name search + "only ours" filter, options grouped by set with our gap
+const SETS = [...new Set(DATA.map(d => d.set))];
+const gapOf = d => { const o = d.solutions.ours; return o && d.bks ? 100 * (o.cost - d.bks) / d.bks : null; };
+const optLabel = d => { const g = gapOf(d); return d.name + (g == null ? (d.solutions.ours ? "" : " · só referência") : g < 0.005 ? " · ótimo" : " · +" + fmt(g, 2) + "%"); };
+let setFilter = "all";
+function renderChips() {
+  const chip = (key, text, n) => `<button class="chip" data-set="${esc(key)}" aria-pressed="${setFilter === key}">${esc(text)}<small>${n}</small></button>`;
+  $("chips").innerHTML = chip("all", "Todos", DATA.length) +
+    SETS.map(s => chip(s, SET_SHORT[s] || s, DATA.filter(d => d.set === s).length)).join("");
+}
+function renderPicker() {
+  const q = $("q").value.trim().toLowerCase(), onlyOurs = $("only-ours").checked;
+  const keep = DATA.map((d, i) => i).filter(i => {
+    const d = DATA[i];
+    return (setFilter === "all" || d.set === setFilter) && (!q || d.name.toLowerCase().includes(q)) && (!onlyOurs || d.solutions.ours);
+  });
+  const groups = {};
+  keep.forEach(i => (groups[DATA[i].set] = groups[DATA[i].set] || []).push(i));
+  Object.values(groups).forEach(g => g.sort((x, y) => DATA[x].name.localeCompare(DATA[y].name, "en", {numeric: true})));
+  $("inst").innerHTML = keep.length ? Object.keys(groups).map(g => `<optgroup label="${esc(SET_NAMES[g] || g)}">` +
+    groups[g].map(i => `<option value="${i}">${esc(optLabel(DATA[i]))}</option>`).join("") + "</optgroup>").join("")
+    : `<option value="" disabled selected>nenhuma instância encontrada</option>`;
+  $("count").textContent = `${keep.length} de ${DATA.length} instâncias`;
+  if (!keep.length) return;
+  if (inst && keep.includes(DATA.indexOf(inst))) $("inst").value = String(DATA.indexOf(inst));
+  else select(keep[0]);
+}
+$("chips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  setFilter = b.dataset.set; renderChips(); renderPicker();
+});
+$("q").addEventListener("input", renderPicker);
+$("only-ours").addEventListener("change", renderPicker);
 
 const hue = i => (i * 137.508 + 200) % 360;
 const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -179,7 +223,7 @@ function draw() {
   const {W, H, X, Y} = view, P = inst.coords, n = inst.n;
   ctx.clearRect(0, 0, W, H);
   const r0 = Math.max(1.6, Math.min(4.5, 900 / n));
-  const d = t * total, served = new Uint8Array(n), states = [];
+  const d = t * total, served = new Uint32Array(n), states = [];
   paths.forEach((p, i) => { const s = at(p, d); states.push(s); for (let k = 1; k <= Math.min(s.k, p.seq.length - 2); k++) served[p.seq[k]] = i + 1; });
   // Faint full routes as a planning sketch
   ctx.lineWidth = 1;
@@ -254,6 +298,7 @@ if (!DATA.length) {
 } else {
   const want = location.hash.slice(1), start = DATA.findIndex(d => d.name.replace(/[^A-Za-z0-9-]/g, "-") === want);
   const loggi = DATA.findIndex(d => d.name.startsWith("Loggi"));
+  renderChips(); renderPicker();
   select(start >= 0 ? start : (loggi >= 0 ? loggi : 0));
   requestAnimationFrame(tick);
 }

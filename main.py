@@ -75,7 +75,8 @@ def runner(heuristica_name, arq, file, ite: int = None, ants: int = 20, evapor=0
            num_populations=5, total_iters=100, AG=False, alpha=1.0, beta=2.0, patience=None, seed=None,
            ag_generations=1, save_routes=False, fleet_limit=True, granular=None, time_limit=None,
            ls_iters=None, cost_scale=None, ag_legacy=False, restart=None, eliminate=True,
-           ga_pop=20, ga_every=1, ga_children=30, penalty=True, split_rate=0.5):
+           ga_pop=20, ga_every=1, ga_children=30, penalty=True, split_rate=0.5, init_routes=None,
+           trace=False):
     """Solve one instance with the ACO (AG=True adds the memetic GA; ag_legacy=True seeds it with the legacy GA).
     Returns the CSV row; also appends it to `arq` if given."""
     if seed is None:
@@ -104,6 +105,15 @@ def runner(heuristica_name, arq, file, ite: int = None, ants: int = 20, evapor=0
         if result is not None:
             transformation = [[element - 1 for element in route.cast_list_int()] for route in result.routes]
 
+    # Warm start from saved routes (0-based, as in arq_sol/*.result); "auto" = arq_sol/<instance>.result
+    if init_routes:
+        path = os.path.join('arq_sol', name + '.result') if init_routes == 'auto' else init_routes
+        if os.path.exists(path):
+            transformation = read_routes_file(path)
+            print(f"Solução inicial lida de {path} (custo {cvrp.route_cost(transformation) / cvrp.cost_scale:.2f})")
+        else:
+            print(f"Aviso: {path} não encontrado; começando do zero")
+
     cost, routes, interacao = heuristicas.ant_colony(sol=transformation, ite=ite, ants=ants, k=k, worst=worst,
                                                      elitist=elitist, evapor=evapor, alpha=alpha, beta=beta,
                                                      patience=patience, ls_iters=ls_iters,
@@ -111,7 +121,7 @@ def runner(heuristica_name, arq, file, ite: int = None, ants: int = 20, evapor=0
                                                      granular=granular or None, time_limit=time_limit,
                                                      restart=restart, eliminate=eliminate, ga=AG, ga_pop=ga_pop,
                                                      ga_every=ga_every, ga_children=ga_children,
-                                                     penalty=penalty, split_rate=split_rate)
+                                                     penalty=penalty, split_rate=split_rate, trace=trace)
     fim = time.time()
     print("Finalizado " + name)
     for route in routes:
@@ -221,6 +231,10 @@ if __name__ == '__main__':
     parser.add_argument("--save_routes", action="store_true",
                         help="Salva a melhor rota em arq_sol/<instancia>.result (só se melhor que a existente)")
     parser.add_argument("--output", type=str, default=None, help="CSV de saída (padrão: analise/analise_Ant_*.csv)")
+    parser.add_argument("--init_routes", type=str, default=None,
+                        help="Solução inicial: arquivo .result (rotas 0-based) ou 'auto' = arq_sol/<instancia>.result")
+    parser.add_argument("--trace", action="store_true",
+                        help="Imprime [trace] tempo/iteração/custo a cada melhora (só saída; não muda a busca)")
     args = parser.parse_args()
 
     ag = "AG_ACO" if args.AG else ("AGlegacy_ACO" if args.ag_legacy else "ACO")
@@ -238,7 +252,8 @@ if __name__ == '__main__':
                   ls_iters=args.ls_iters, cost_scale=args.cost_scale, ag_legacy=args.ag_legacy,
                   restart=args.restart, eliminate=not args.no_eliminate, ga_pop=args.ga_pop,
                   ga_every=args.ga_every, ga_children=args.ga_children,
-                  penalty=not args.no_penalty, split_rate=args.split_rate)
+                  penalty=not args.no_penalty, split_rate=args.split_rate, init_routes=args.init_routes,
+                  trace=args.trace)
 
     if args.workers <= 1:
         for file in files:
