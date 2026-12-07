@@ -1,0 +1,261 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Despacho de Rotas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a technical viewer for colleagues, calm and exact
+   IDEA a dispatch survey map: depot, stops and vehicles drawn like a route chart with a legend panel
+   PICTURE the canvas map with every vehicle driving its route at once, stops filling as they are served
+   COLOUR land paper ground, ink, contour brown for unvisited stops, route hues on a fixed lightness, magenta accent
+   TYPE Overpass 800 for the title and figures, Overpass for text
+   LAYOUT laptop: map left ~2/3 full height, legend panel right; phone: title, map, controls, legend */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--panel:light-dark(#ffffff,#132834);--ink:light-dark(#13242e,#e6eef1);--muted:light-dark(#4f6470,#9db3bd);--line:light-dark(#d9ddd0,#24404e);--stop:light-dark(#a8551b,#d8925c);--accent:light-dark(#d6127e,#ff5fb4);--sea:light-dark(#e3f1f5,#0a161d);--l:42%}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--l:66%}}
+:root[data-theme=dark]{--l:66%}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Overpass,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:auto minmax(0,1fr);height:100%;gap:0 20px;padding-block:14px;padding-left:max(2vw,16px,env(safe-area-inset-left,0px));padding-right:max(2vw,16px,env(safe-area-inset-right,0px))}
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:end;gap:10px 24px;padding-bottom:12px}
+h1{font-weight:800;font-size:clamp(26px,3vw,36px);line-height:1.05;letter-spacing:-.02em;margin:0}
+.pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-left:auto}
+select,button{font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;min-height:40px;padding:0 12px}
+button{cursor:pointer;font-weight:600}
+button:hover,select:hover{border-color:var(--muted)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg{display:inline-flex}.seg button{border-radius:0}.seg button:first-child{border-radius:6px 0 0 6px}.seg button:last-child{border-radius:0 6px 6px 0;margin-left:-1px}
+.mapwrap{display:grid;grid-template-rows:minmax(0,1fr) auto;background:var(--sea);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-height:360px}
+.fig{position:relative}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.note{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--muted);background:color-mix(in srgb,var(--bg) 85%,transparent);padding:2px 8px;border-radius:4px}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 12px;border-top:1px solid var(--line);background:var(--panel)}
+.ctrl .play{min-width:96px}
+input[type=range]{accent-color:var(--accent);flex:1 1 160px;height:28px}
+.speed{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted)}
+.speed input{flex:0 0 110px}
+.clock{font-variant-numeric:tabular-nums;font-size:14px;color:var(--muted);white-space:nowrap}
+aside{display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:14px;overflow:hidden}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.k{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.k b{display:block;font-weight:800;font-size:22px;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
+.k span{font-size:13px;color:var(--muted)}
+.k.gap b{color:var(--accent)}
+.src{font-size:13px;color:var(--muted);margin:0}
+.list{overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.row{display:grid;grid-template-columns:12px 2.2em minmax(0,1fr) auto;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid var(--line);cursor:pointer;font-size:13px}
+.row:hover,.row.on{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.sw{width:12px;height:12px;border-radius:3px}
+.bar{height:8px;border-radius:4px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden}
+.bar i{display:block;height:100%}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted)}
+.lhead{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);padding:0 2px}
+@media(max-width:900px){html,body{height:auto}.app{display:block}.mapwrap{height:min(72svh,620px)}aside{margin-top:14px;overflow:visible}.list{max-height:420px}.pick{margin-left:0}}
+@media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.k b{font-size:19px}.speed input{flex-basis:80px}}
+</style>
+
+<div class="app">
+  <header>
+    <h1 id="title">Despacho de rotas</h1>
+    <div class="pick">
+      <select id="inst" aria-label="Instância"></select>
+      <div class="seg" role="group" aria-label="Solução">
+        <button id="s-ours" aria-pressed="true">Nossa</button>
+        <button id="s-ref" aria-pressed="false">Referência</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="mapwrap">
+    <div class="fig" id="fig"><canvas id="cv"></canvas><div class="note" id="note"></div></div>
+    <div class="ctrl">
+      <button class="play" id="play">Pausar</button>
+      <button id="restart" aria-label="Recomeçar">Recomeçar</button>
+      <input type="range" id="t" min="0" max="1000" value="0" aria-label="Linha do tempo">
+      <span class="clock" id="clock">0%</span>
+      <label class="speed">Velocidade <input type="range" id="speed" min="0" max="4" step="1" value="2" aria-label="Velocidade"></label>
+    </div>
+  </section>
+
+  <aside>
+    <div class="figs" id="figs"></div>
+    <p class="src" id="src"></p>
+    <div style="display:grid;grid-template-rows:auto minmax(0,1fr);gap:6px;min-height:0">
+      <div class="lhead"><span>Rotas · clique para isolar</span><span>carga / comprimento</span></div>
+      <div class="list" id="list"></div>
+    </div>
+  </aside>
+</div>
+
+<script src="data.js"></script>
+<script>
+{
+const DATA = (window.CVRP_DATA && window.CVRP_DATA.instances) || [];
+const $ = id => document.getElementById(id);
+const cv = $("cv"), ctx = cv.getContext("2d"), fig = $("fig");
+const SPEEDS = [0.25, 0.5, 1, 2, 4];
+const SET_NAMES = {A: "Conjunto A", B: "Conjunto B", Li: "Li (grandes, limite de comprimento)", D: "Loggi (entregas reais)"};
+const fmt = (v, d = 0) => v == null ? "–" : Number(v).toLocaleString("pt-BR", {minimumFractionDigits: d, maximumFractionDigits: d});
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+
+let inst = null, solKey = "ours", sol = null, paths = [], total = 1, t = 0, playing = true, focus = -1, last = 0, view = null;
+
+// Instance picker grouped by set
+const groups = {};
+DATA.forEach((d, i) => (groups[d.set] = groups[d.set] || []).push(i));
+$("inst").innerHTML = Object.keys(groups).map(g => `<optgroup label="${esc(SET_NAMES[g] || g)}">` +
+  groups[g].map(i => `<option value="${i}">${esc(DATA[i].name)}</option>`).join("") + "</optgroup>").join("");
+
+const hue = i => (i * 137.508 + 200) % 360;
+const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+let L = "42%";
+const color = (i, a = 1) => `hsla(${hue(i)},78%,${L},${a})`;
+
+function build() {
+  L = css("--l") || "42%";
+  sol = inst.solutions[solKey] || inst.solutions.ours || inst.solutions.ref;
+  solKey = inst.solutions[solKey] ? solKey : (inst.solutions.ours ? "ours" : "ref");
+  const P = inst.coords;
+  // Each route as a closed polyline with cumulative straight-line distance (animation clock)
+  paths = sol.routes.map(r => {
+    const seq = r.concat([0]), cum = [0];
+    for (let k = 1; k < seq.length; k++) cum.push(cum[k - 1] + Math.hypot(P[seq[k]][0] - P[seq[k - 1]][0], P[seq[k]][1] - P[seq[k - 1]][1]));
+    return {seq, cum, len: cum[cum.length - 1]};
+  });
+  total = Math.max(...paths.map(p => p.len)) || 1;
+  t = 0; focus = -1;
+  ["ours", "ref"].forEach(k => { const b = $("s-" + k); b.disabled = !inst.solutions[k]; b.setAttribute("aria-pressed", String(k === solKey)); });
+  panel(); resize();
+}
+
+function panel() {
+  const best = inst.bks, gap = best ? 100 * (sol.cost - best) / best : null;
+  const nd = inst.explicit ? 0 : (inst.coords.some(p => p[0] % 1) ? 2 : 0);
+  $("title").textContent = inst.name;
+  $("figs").innerHTML = [
+    [fmt(sol.cost, nd), "custo total"],
+    [best ? (gap < 0.005 ? "ótimo" : "+" + fmt(gap, 2) + "%") : "–", best ? "vs melhor conhecido " + fmt(best, nd) : "sem referência", "gap"],
+    [fmt(sol.routes.length) + (inst.vehicles ? " / " + inst.vehicles : ""), "rotas / frota"],
+    [fmt(inst.n - 1), "clientes · cap. " + fmt(inst.capacity)]
+  ].map(([v, l, c]) => `<div class="k ${c || ""}"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+  $("src").textContent = (solKey === "ours" ? "Nossa melhor rota salva em arq_sol/." : "Solução de referência do arquivo .sol (CVRPLIB).") +
+    (inst.maxLength ? ` Comprimento máximo por rota: ${fmt(inst.maxLength)}.` : "") +
+    (inst.explicit ? " Distâncias por rua (matriz do arquivo); o mapa liga as paradas em linha reta." : "");
+  $("note").textContent = inst.explicit ? "Coordenadas normalizadas (0–1000), sem mapa real" : "Coordenadas da instância";
+  const maxLen = Math.max(...sol.lengths);
+  $("list").innerHTML = sol.routes.map((r, i) =>
+    `<div class="row" data-i="${i}"><span class="sw" style="background:${color(i)}"></span><span class="num">#${i + 1}</span>` +
+    `<span class="bar" title="carga ${sol.loads[i]} de ${inst.capacity}"><i style="width:${100 * sol.loads[i] / inst.capacity}%;background:${color(i)}"></i></span>` +
+    `<span class="num">${fmt(sol.loads[i])} · ${fmt(sol.lengths[i], nd)}</span></div>`).join("");
+}
+
+function resize() {
+  const dpr = window.devicePixelRatio || 1, W = fig.clientWidth, H = fig.clientHeight;
+  cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const xs = inst.coords.map(p => p[0]), ys = inst.coords.map(p => p[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), m = 22;
+  const s = Math.min((W - 2 * m) / ((x1 - x0) || 1), (H - 2 * m) / ((y1 - y0) || 1));
+  const ox = (W - s * (x1 - x0)) / 2, oy = (H - s * (y1 - y0)) / 2;
+  view = {W, H, X: x => ox + (x - x0) * s, Y: y => H - oy - (y - y0) * s};
+  draw();
+}
+
+// Position of route p at clock d: returns {x, y, k} where k = last stop index reached
+function at(p, d) {
+  const P = inst.coords;
+  if (d >= p.len) return {x: P[0][0], y: P[0][1], k: p.seq.length - 1};
+  let k = 1; while (k < p.cum.length && p.cum[k] < d) k++;
+  const a = P[p.seq[k - 1]], b = P[p.seq[k]], f = (d - p.cum[k - 1]) / ((p.cum[k] - p.cum[k - 1]) || 1);
+  return {x: a[0] + (b[0] - a[0]) * f, y: a[1] + (b[1] - a[1]) * f, k: k - 1};
+}
+
+function draw() {
+  if (!view) return;
+  L = css("--l") || "42%";
+  const {W, H, X, Y} = view, P = inst.coords, n = inst.n;
+  ctx.clearRect(0, 0, W, H);
+  const r0 = Math.max(1.6, Math.min(4.5, 900 / n));
+  const d = t * total, served = new Uint8Array(n), states = [];
+  paths.forEach((p, i) => { const s = at(p, d); states.push(s); for (let k = 1; k <= Math.min(s.k, p.seq.length - 2); k++) served[p.seq[k]] = i + 1; });
+  // Faint full routes as a planning sketch
+  ctx.lineWidth = 1;
+  paths.forEach((p, i) => {
+    if (focus >= 0 && i !== focus) return;
+    ctx.strokeStyle = color(i, focus >= 0 ? 0.35 : 0.13); ctx.beginPath();
+    p.seq.forEach((v, k) => k ? ctx.lineTo(X(P[v][0]), Y(P[v][1])) : ctx.moveTo(X(P[v][0]), Y(P[v][1]))); ctx.stroke();
+  });
+  // Driven trail
+  ctx.lineWidth = n > 600 ? 1.6 : 2.2; ctx.lineJoin = "round";
+  paths.forEach((p, i) => {
+    if (focus >= 0 && i !== focus) return;
+    const s = states[i]; ctx.strokeStyle = color(i, 0.95); ctx.beginPath();
+    for (let k = 0; k <= s.k; k++) { const v = p.seq[k]; k ? ctx.lineTo(X(P[v][0]), Y(P[v][1])) : ctx.moveTo(X(P[v][0]), Y(P[v][1])); }
+    ctx.lineTo(X(s.x), Y(s.y)); ctx.stroke();
+  });
+  // Stops: hollow brown until served, then filled with the route colour
+  const stop = css("--stop");
+  for (let v = 1; v < n; v++) {
+    const own = served[v];
+    if (focus >= 0 && own !== focus + 1 && !paths[focus].seq.includes(v)) { ctx.globalAlpha = 0.25; }
+    ctx.beginPath(); ctx.arc(X(P[v][0]), Y(P[v][1]), r0, 0, 7);
+    if (own) { ctx.fillStyle = color(own - 1); ctx.fill(); } else { ctx.strokeStyle = stop; ctx.lineWidth = 1; ctx.stroke(); }
+    ctx.globalAlpha = 1;
+  }
+  // Vehicles
+  paths.forEach((p, i) => {
+    if (focus >= 0 && i !== focus) return;
+    const s = states[i]; if (d >= p.len) return;
+    ctx.beginPath(); ctx.arc(X(s.x), Y(s.y), r0 + 3, 0, 7); ctx.fillStyle = color(i); ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = css("--panel"); ctx.stroke();
+  });
+  // Depot
+  const dx = X(P[0][0]), dy = Y(P[0][1]), q = 9;
+  ctx.fillStyle = css("--ink"); ctx.fillRect(dx - q, dy - q, 2 * q, 2 * q);
+  ctx.strokeStyle = css("--accent"); ctx.lineWidth = 3; ctx.strokeRect(dx - q, dy - q, 2 * q, 2 * q);
+  const done = paths.filter(p => d >= p.len).length, cnt = served.reduce((a, v) => a + (v ? 1 : 0), 0);
+  $("clock").textContent = `${Math.round(t * 100)}% · ${fmt(cnt)}/${fmt(n - 1)} clientes · ${done}/${paths.length} de volta`;
+  $("t").value = Math.round(t * 1000);
+}
+
+function tick(ts) {
+  const dt = Math.min(0.1, (ts - last) / 1000 || 0); last = ts;
+  if (playing) { t = Math.min(1, t + dt * SPEEDS[$("speed").value] / 12); if (t >= 1) setPlaying(false); draw(); }
+  requestAnimationFrame(tick);
+}
+function setPlaying(v) { playing = v; $("play").textContent = v ? "Pausar" : (t >= 1 ? "Repetir" : "Animar"); }
+
+function select(i, key) {
+  inst = DATA[i]; if (key) solKey = key; $("inst").value = String(i);
+  try { history.replaceState(null, "", "#" + inst.name.replace(/[^A-Za-z0-9-]/g, "-")); } catch (e) { /* sandboxed */ }
+  build(); setPlaying(!matchMedia("(prefers-reduced-motion: reduce)").matches);
+  if (!playing) { t = 1; draw(); }
+}
+
+$("inst").addEventListener("change", e => select(+e.target.value));
+$("s-ours").addEventListener("click", () => { solKey = "ours"; build(); setPlaying(true); });
+$("s-ref").addEventListener("click", () => { solKey = "ref"; build(); setPlaying(true); });
+$("play").addEventListener("click", () => { if (t >= 1) t = 0; setPlaying(!playing); });
+$("restart").addEventListener("click", () => { t = 0; setPlaying(true); });
+$("t").addEventListener("input", e => { t = e.target.value / 1000; setPlaying(false); draw(); });
+$("list").addEventListener("click", e => {
+  const row = e.target.closest(".row"); if (!row) return;
+  const i = +row.dataset.i; focus = focus === i ? -1 : i;
+  document.querySelectorAll(".row").forEach(r => r.classList.toggle("on", +r.dataset.i === focus)); draw();
+});
+const ro = new ResizeObserver(() => inst && resize()); ro.observe(fig);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (inst) { L = css("--l") || "42%"; panel(); draw(); } });
+
+if (!DATA.length) {
+  $("note").textContent = "data.js não encontrado: rode python web/export_data.py na raiz do projeto.";
+} else {
+  const want = location.hash.slice(1), start = DATA.findIndex(d => d.name.replace(/[^A-Za-z0-9-]/g, "-") === want);
+  const loggi = DATA.findIndex(d => d.name.startsWith("Loggi"));
+  select(start >= 0 ? start : (loggi >= 0 ? loggi : 0));
+  requestAnimationFrame(tick);
+}
+}
+</script>

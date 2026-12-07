@@ -1,0 +1,2 @@
+Algoritmo,Nome,qnt Veiculos,custo,Tempo,iteracao,Valor Otimo,Desvio padrão,Gap (%),Otimo atingido,Semente
+AG_ACO,X-n561-k42.vrp,42,43071,00:22:24,498,42717.0,250.31580054003783,0.83,Não,4

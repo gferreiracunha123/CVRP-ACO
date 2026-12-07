@@ -1,0 +1,33 @@
+Start :X-n176-k26.vrp
+Processando...
+AG inicial: melhor custo 49184.00
+Limite de tempo atingido na iteração 24
+Finalizado X-n176-k26.vrp
+Rotas:  [0, 163, 100, 1, 109, 54, 70, 75, 165]  Custo:  1303
+Rotas:  [0, 30]  Custo:  494
+Rotas:  [0, 143, 10, 175]  Custo:  1212
+Rotas:  [0, 120, 26, 79, 147, 166, 19]  Custo:  1999
+Rotas:  [0, 14, 127, 36, 101, 157, 93]  Custo:  1656
+Rotas:  [0, 161, 155, 8, 113, 84, 121, 145, 123]  Custo:  2106
+Rotas:  [0, 60, 98, 171, 111, 172, 15, 114]  Custo:  1326
+Rotas:  [0, 122, 153, 31, 3]  Custo:  1066
+Rotas:  [0, 39, 62, 159, 102, 72, 12, 58]  Custo:  1781
+Rotas:  [0, 140, 2, 73, 25, 167, 90]  Custo:  1504
+Rotas:  [0, 18, 150, 43, 116, 82, 137, 136]  Custo:  2549
+Rotas:  [0, 89, 20, 78, 32]  Custo:  2320
+Rotas:  [0, 66, 149, 16, 132, 47, 124, 97, 67]  Custo:  2094
+Rotas:  [0, 17, 27]  Custo:  1994
+Rotas:  [0, 156, 148, 135, 151, 65, 74, 24, 41]  Custo:  1281
+Rotas:  [0, 88, 130, 5, 68, 152, 126, 107, 49, 174, 40]  Custo:  2509
+Rotas:  [0, 80, 129, 37, 112, 146, 108, 141, 50, 94, 59, 46]  Custo:  2871
+Rotas:  [0, 28, 105, 23]  Custo:  2398
+Rotas:  [0, 9, 169, 11]  Custo:  1053
+Rotas:  [0, 55, 29, 134, 21]  Custo:  2052
+Rotas:  [0, 170, 125, 128, 52, 4, 110, 76, 87, 115, 160, 61]  Custo:  2612
+Rotas:  [0, 44, 133, 142, 35, 119, 48, 38, 83, 45, 162]  Custo:  2049
+Rotas:  [0, 118, 57, 91, 86, 77, 7, 158, 53, 51, 42]  Custo:  1741
+Rotas:  [0, 104, 144, 71, 22, 99, 154]  Custo:  1140
+Rotas:  [0, 56, 138, 106, 6, 139, 63]  Custo:  1416
+Rotas:  [0, 69, 33, 34, 92]  Custo:  1539
+Rotas:  [0, 131, 173, 13, 81, 64, 117, 85, 168, 164, 95, 96, 103]  Custo:  2225
+Resultados em analise/x_amostra/X_ours_seed_3_X-n176-k26.csv

@@ -1,0 +1,520 @@
+Start :A-n45-k6.vrp
+Processando...
+AG inicial: melhor custo 944.00
+Finalizado A-n45-k6.vrp
+Rotas:  [0, 44, 34, 19, 30, 40, 11, 17, 18]  Custo:  173
+Rotas:  [0, 14, 35, 31, 38, 2, 25, 15]  Custo:  158
+Rotas:  [0, 9, 22, 16, 4, 42, 36, 39, 12]  Custo:  182
+Rotas:  [0, 3, 10, 8, 41, 33, 21, 5, 20, 32]  Custo:  204
+Rotas:  [0, 1, 6, 24, 37, 27, 26]  Custo:  112
+Rotas:  [0, 23, 28, 7, 13, 43, 29]  Custo:  115
+Start :A-n61-k9.vrp
+Processando...
+AG inicial: melhor custo 1058.00
+Finalizado A-n61-k9.vrp
+Rotas:  [0, 24, 10, 59, 45, 37, 30, 42, 33]  Custo:  138
+Rotas:  [0, 3, 38, 15]  Custo:  86
+Rotas:  [0, 49, 2, 46, 54, 5, 20]  Custo:  156
+Rotas:  [0, 51, 47, 56, 27, 21, 36, 29, 58]  Custo:  149
+Rotas:  [0, 25, 6, 41, 8, 53, 40, 19]  Custo:  109
+Rotas:  [0, 39, 28, 1, 16, 48, 18, 35, 34]  Custo:  123
+Rotas:  [0, 44, 11, 60, 31, 52, 57, 17, 50]  Custo:  104
+Rotas:  [0, 43, 32, 26, 4, 22, 12, 13]  Custo:  112
+Rotas:  [0, 9, 14, 23, 7, 55]  Custo:  58
+Start :B-n31-k5.vrp
+Processando...
+AG inicial: melhor custo 672.00
+Finalizado B-n31-k5.vrp
+Rotas:  [0, 14, 15, 11, 24, 19, 1, 3]  Custo:  154
+Rotas:  [0, 30, 13, 17, 9, 6, 22]  Custo:  110
+Rotas:  [0, 29, 4, 25, 5, 18, 16, 21]  Custo:  112
+Rotas:  [0, 26, 28, 12, 23, 7, 8]  Custo:  107
+Rotas:  [0, 2, 10, 27, 20]  Custo:  189
+Start :B-n39-k5.vrp
+Processando...
+AG inicial: melhor custo 549.00
+Finalizado B-n39-k5.vrp
+Rotas:  [0, 10, 13, 18, 6, 20, 19, 34, 9]  Custo:  76
+Rotas:  [0, 29, 7, 14, 8]  Custo:  56
+Rotas:  [0, 2, 33, 24, 21, 37, 23, 30, 16, 22, 26, 1]  Custo:  196
+Rotas:  [0, 3, 28, 17, 35, 4, 36, 31]  Custo:  59
+Rotas:  [0, 5, 15, 11, 12, 25, 32, 38, 27]  Custo:  162
+Start :B-n50-k7.vrp
+Processando...
+AG inicial: melhor custo 741.00
+Finalizado B-n50-k7.vrp
+Rotas:  [0, 47, 31, 41, 7, 30]  Custo:  87
+Rotas:  [0, 25, 18, 14, 43, 24, 27, 16, 42, 10, 3]  Custo:  97
+Rotas:  [0, 35, 4, 29, 46, 9, 38, 22, 33]  Custo:  102
+Rotas:  [0, 34, 49, 44, 19, 17, 48, 2, 6]  Custo:  104
+Rotas:  [0, 21, 37, 11, 8, 20, 5, 36, 45]  Custo:  151
+Rotas:  [0, 32, 28, 40, 15]  Custo:  85
+Rotas:  [0, 12, 39, 26, 13, 1, 23]  Custo:  115
+Start :B-n63-k10.vrp
+Processando...
+AG inicial: melhor custo 1531.00
+Finalizado B-n63-k10.vrp
+Rotas:  [0, 60, 44, 16, 40, 3, 4, 31]  Custo:  121
+Rotas:  [0, 48, 32, 13, 55, 5]  Custo:  39
+Rotas:  [0, 28, 29]  Custo:  28
+Rotas:  [0, 37, 57, 38, 53, 7, 20, 1, 18]  Custo:  238
+Rotas:  [0, 50, 27, 36, 45]  Custo:  197
+Rotas:  [0, 23, 11, 17, 43, 24, 14, 58, 12, 54, 41]  Custo:  232
+Rotas:  [0, 22, 34, 9, 47, 15]  Custo:  151
+Rotas:  [0, 30, 8, 46, 59, 56, 49]  Custo:  133
+Rotas:  [0, 39, 25, 35, 6, 26, 33, 62, 61, 10]  Custo:  192
+Rotas:  [0, 42, 2, 21, 51, 19, 52]  Custo:  165
+Start :A-n44-k6.vrp
+Processando...
+AG inicial: melhor custo 937.00
+Finalizado A-n44-k6.vrp
+Rotas:  [0, 7, 28, 27, 15, 8, 31]  Custo:  93
+Rotas:  [0, 26, 10, 11, 16, 20, 18, 35, 1]  Custo:  248
+Rotas:  [0, 19, 24, 5, 21, 32, 42, 37, 33]  Custo:  193
+Rotas:  [0, 2, 41, 14, 13, 38, 9, 36, 22]  Custo:  143
+Rotas:  [0, 6, 25, 3, 12, 39, 34, 4]  Custo:  100
+Rotas:  [0, 43, 29, 40, 30, 23, 17]  Custo:  160
+Start :A-n62-k8.vrp
+Processando...
+AG inicial: melhor custo 1312.00
+Finalizado A-n62-k8.vrp
+Rotas:  [0, 51, 28, 15]  Custo:  40
+Rotas:  [0, 7, 10, 8, 43, 29, 61, 40, 20]  Custo:  131
+Rotas:  [0, 56, 60, 25, 49, 35, 26, 59]  Custo:  198
+Rotas:  [0, 53, 48, 12, 13, 18, 1, 30, 19, 38]  Custo:  138
+Rotas:  [0, 6, 32, 57, 50, 17, 58, 33, 55]  Custo:  217
+Rotas:  [0, 34, 31, 11, 4, 21, 41, 23, 27, 39, 3, 54, 9, 5, 14]  Custo:  252
+Rotas:  [0, 36, 16, 37, 22, 44, 2, 52]  Custo:  131
+Rotas:  [0, 45, 47, 24, 42, 46]  Custo:  181
+Start :B-n34-k5.vrp
+Processando...
+AG inicial: melhor custo 788.00
+Finalizado B-n34-k5.vrp
+Rotas:  [0, 16, 9, 14]  Custo:  139
+Rotas:  [0, 15, 13, 28, 31, 17, 25, 6, 5]  Custo:  111
+Rotas:  [0, 8, 23, 10, 20, 4, 21, 7, 2]  Custo:  157
+Rotas:  [0, 11, 30, 22, 32, 33]  Custo:  212
+Rotas:  [0, 12, 26, 3, 27, 29, 24, 18, 19, 1]  Custo:  169
+Start :B-n43-k6.vrp
+Processando...
+AG inicial: melhor custo 742.00
+Finalizado B-n43-k6.vrp
+Rotas:  [0, 37, 28, 14, 19, 18, 5, 21, 20, 33]  Custo:  190
+Rotas:  [0, 4, 35, 41]  Custo:  27
+Rotas:  [0, 7, 38, 36, 15, 16, 17, 9]  Custo:  122
+Rotas:  [0, 1, 23, 2, 8, 12, 31, 10]  Custo:  135
+Rotas:  [0, 11, 13, 30, 29, 32, 25, 27, 40]  Custo:  105
+Rotas:  [0, 26, 42, 39, 34, 6, 24, 22, 3]  Custo:  163
+Start :B-n52-k7.vrp
+Processando...
+AG inicial: melhor custo 751.00
+Finalizado B-n52-k7.vrp
+Rotas:  [0, 1, 30, 18, 20, 42, 40]  Custo:  61
+Rotas:  [0, 4, 45, 14, 39, 21, 11, 28, 24, 31, 3]  Custo:  214
+Rotas:  [0, 44, 10, 5, 8, 27, 29, 37]  Custo:  52
+Rotas:  [0, 22, 17, 26, 46, 13, 9, 16]  Custo:  140
+Rotas:  [0, 47, 51, 7, 43, 33, 35]  Custo:  85
+Rotas:  [0, 2, 48, 38, 34, 32, 19, 15, 49, 50, 12, 23]  Custo:  165
+Rotas:  [0, 36, 6, 25, 41]  Custo:  30
+Start :B-n67-k10.vrp
+Processando...
+AG inicial: melhor custo 1044.00
+Finalizado B-n67-k10.vrp
+Rotas:  [0, 60, 3, 57, 30, 61, 62]  Custo:  237
+Rotas:  [0, 4, 42, 34, 6, 64, 40, 44, 53]  Custo:  138
+Rotas:  [0, 33, 47, 2, 26, 18, 31]  Custo:  62
+Rotas:  [0, 39, 36, 1, 49, 35, 19, 20, 14]  Custo:  151
+Rotas:  [0, 46, 11, 50, 7, 27, 43, 16]  Custo:  105
+Rotas:  [0, 58, 15, 56, 55, 54, 22, 52, 45, 12]  Custo:  71
+Rotas:  [0, 13, 28, 5]  Custo:  33
+Rotas:  [0, 41, 59, 24, 29, 10, 38, 17]  Custo:  77
+Rotas:  [0, 65, 37, 23, 8, 32, 51, 66]  Custo:  107
+Rotas:  [0, 9, 48, 21, 25, 63]  Custo:  51
+Start :A-n39-k5.vrp
+Processando...
+AG inicial: melhor custo 823.00
+Finalizado A-n39-k5.vrp
+Rotas:  [0, 6, 36, 27, 28, 13, 30, 21]  Custo:  183
+Rotas:  [0, 17, 24, 35, 37, 34, 26, 11, 8]  Custo:  212
+Rotas:  [0, 2, 22, 3, 7, 16, 32, 10]  Custo:  195
+Rotas:  [0, 9, 38, 15, 5, 29, 20, 23, 1, 31]  Custo:  138
+Rotas:  [0, 14, 19, 25, 33, 12, 18, 4]  Custo:  94
+Start :A-n55-k9.vrp
+Processando...
+AG inicial: melhor custo 1074.00
+Finalizado A-n55-k9.vrp
+Rotas:  [0, 28, 54, 13, 27, 19, 22, 30]  Custo:  126
+Rotas:  [0, 18, 48, 50, 44, 24, 52, 23]  Custo:  145
+Rotas:  [0, 25, 41, 29]  Custo:  54
+Rotas:  [0, 8, 6, 45, 1]  Custo:  125
+Rotas:  [0, 47, 39, 49, 9, 35, 43]  Custo:  176
+Rotas:  [0, 32, 38, 16, 40, 53, 5, 10, 12]  Custo:  135
+Rotas:  [0, 11, 15, 51, 2, 17, 14]  Custo:  138
+Rotas:  [0, 26, 46, 20, 31, 42, 7, 4]  Custo:  97
+Rotas:  [0, 36, 37, 3, 34, 33, 21]  Custo:  77
+Start :A-n65-k9.vrp
+Processando...
+AG inicial: melhor custo 1181.00
+Finalizado A-n65-k9.vrp
+Rotas:  [0, 47, 34, 31, 26, 6, 64, 46]  Custo:  79
+Rotas:  [0, 15, 22, 9, 14, 27, 43]  Custo:  115
+Rotas:  [0, 5, 53, 25, 21, 55, 29]  Custo:  119
+Rotas:  [0, 32, 20, 58, 40, 59, 44]  Custo:  164
+Rotas:  [0, 18, 19, 24, 52, 8, 10, 56]  Custo:  154
+Rotas:  [0, 7, 63, 11, 57, 48, 54, 39, 51, 17]  Custo:  120
+Rotas:  [0, 62, 28, 23, 1, 12, 13, 33]  Custo:  126
+Rotas:  [0, 30, 37, 35, 36, 3, 4, 49]  Custo:  120
+Rotas:  [0, 60, 50, 16, 41, 2, 38, 42, 61, 45]  Custo:  181
+Start :B-n35-k5.vrp
+Processando...
+AG inicial: melhor custo 955.00
+Finalizado B-n35-k5.vrp
+Rotas:  [0, 13, 32, 2, 19, 11, 5, 30, 15]  Custo:  226
+Rotas:  [0, 8, 31, 25, 21]  Custo:  131
+Rotas:  [0, 20, 7, 9, 23, 1, 26, 18, 3, 33, 6]  Custo:  241
+Rotas:  [0, 34, 27, 24, 28, 4, 14, 22]  Custo:  247
+Rotas:  [0, 12, 16, 10, 17, 29]  Custo:  110
+Start :B-n45-k5.vrp
+Processando...
+AG inicial: melhor custo 751.00
+Finalizado B-n45-k5.vrp
+Rotas:  [0, 3, 31, 38, 20, 35, 24, 10, 17, 23, 30]  Custo:  215
+Rotas:  [0, 1, 37, 32, 15, 2, 13, 28]  Custo:  134
+Rotas:  [0, 42, 40, 6, 12, 21, 8, 22, 41, 5, 39]  Custo:  148
+Rotas:  [0, 11, 25, 26, 33, 19, 16, 29, 4, 43]  Custo:  104
+Rotas:  [0, 9, 7, 34, 27, 14, 44, 18, 36]  Custo:  150
+Start :B-n57-k7.vrp
+Processando...
+AG inicial: melhor custo 1164.00
+Finalizado B-n57-k7.vrp
+Rotas:  [0, 5, 23, 46, 4, 29, 40, 35, 54]  Custo:  130
+Rotas:  [0, 15, 11, 31, 6, 45, 48]  Custo:  191
+Rotas:  [0, 27, 49, 44, 21, 10, 3, 13, 33]  Custo:  137
+Rotas:  [0, 16, 24, 26, 19, 41, 17, 34, 56]  Custo:  158
+Rotas:  [0, 28, 25, 8, 9, 51, 36, 38, 53, 12, 18]  Custo:  166
+Rotas:  [0, 52, 50, 37, 39, 42, 30, 2, 55, 1]  Custo:  169
+Rotas:  [0, 22, 14, 7, 43, 20, 47, 32]  Custo:  202
+Start :A-n36-k5.vrp
+Processando...
+AG inicial: melhor custo 799.00
+Finalizado A-n36-k5.vrp
+Rotas:  [0, 21, 18, 33, 29, 30, 17, 13, 32, 22, 1]  Custo:  193
+Rotas:  [0, 9, 6, 3, 4, 19, 31, 12]  Custo:  226
+Rotas:  [0, 15, 8, 35, 2, 23, 34, 14, 28]  Custo:  205
+Rotas:  [0, 16, 11, 24, 27, 25, 5, 20]  Custo:  136
+Rotas:  [0, 26, 7, 10]  Custo:  39
+Start :A-n48-k7.vrp
+Processando...
+AG inicial: melhor custo 1073.00
+Finalizado A-n48-k7.vrp
+Rotas:  [0, 23, 43, 31, 1, 5, 12]  Custo:  109
+Rotas:  [0, 18, 35, 44]  Custo:  39
+Rotas:  [0, 6, 22, 25, 19, 38, 36, 32]  Custo:  173
+Rotas:  [0, 40, 7, 8, 39, 26, 20, 3, 37]  Custo:  206
+Rotas:  [0, 34, 9, 24, 4, 11, 42, 15, 27, 45]  Custo:  205
+Rotas:  [0, 28, 29, 21, 30, 13, 46, 33, 16]  Custo:  202
+Rotas:  [0, 14, 17, 47, 10, 2, 41]  Custo:  139
+Start :A-n64-k9.vrp
+Processando...
+AG inicial: melhor custo 1433.00
+Finalizado A-n64-k9.vrp
+Rotas:  [0, 6, 25, 29]  Custo:  47
+Rotas:  [0, 34, 55, 49, 44, 39, 40, 36, 7, 21, 26, 35, 30, 45]  Custo:  263
+Rotas:  [0, 20, 19, 51, 3, 53]  Custo:  118
+Rotas:  [0, 17, 1, 27, 14, 28, 43, 38]  Custo:  165
+Rotas:  [0, 18, 22, 12, 57, 11, 15]  Custo:  152
+Rotas:  [0, 10, 56, 52, 13, 61, 24, 32, 42]  Custo:  138
+Rotas:  [0, 41, 60, 16, 8, 46, 47, 63, 2, 58, 54, 9]  Custo:  236
+Rotas:  [0, 4, 5, 50, 31, 59, 37, 23]  Custo:  184
+Rotas:  [0, 48, 62, 33]  Custo:  98
+Start :B-n50-k8.vrp
+Processando...
+AG inicial: melhor custo 1329.00
+Finalizado B-n50-k8.vrp
+Rotas:  [0, 31, 14, 46, 38, 13, 3]  Custo:  114
+Rotas:  [0, 1, 28, 29, 19, 32]  Custo:  243
+Rotas:  [0, 25, 4, 18, 26, 47, 24, 11, 37]  Custo:  206
+Rotas:  [0, 5, 16, 30]  Custo:  206
+Rotas:  [0, 27, 12, 33, 9, 49, 43, 36, 20, 6]  Custo:  97
+Rotas:  [0, 2, 34, 48, 40, 7, 44]  Custo:  74
+Rotas:  [0, 10, 21, 42, 17, 8, 15]  Custo:  234
+Rotas:  [0, 22, 23, 41, 45, 39, 35]  Custo:  139
+Start :B-n64-k9.vrp
+Processando...
+AG inicial: melhor custo 871.00
+Finalizado B-n64-k9.vrp
+Rotas:  [0, 60, 48, 36, 35, 15, 19, 9, 37]  Custo:  99
+Rotas:  [0, 24, 5, 4, 14, 59, 51, 55, 22, 18]  Custo:  125
+Rotas:  [0, 12, 10, 50, 61, 47]  Custo:  56
+Rotas:  [0, 16, 13, 56, 28, 11, 29, 33]  Custo:  77
+Rotas:  [0, 1, 26, 41, 54, 31, 7]  Custo:  69
+Rotas:  [0, 30, 46, 34, 40, 38, 27, 21, 8, 17]  Custo:  70
+Rotas:  [0, 52, 43, 49, 62]  Custo:  59
+Rotas:  [0, 2, 45, 44, 58, 53, 6, 3, 32]  Custo:  204
+Rotas:  [0, 25, 23, 39, 42, 63, 20, 57]  Custo:  102
+Start :A-n37-k6.vrp
+Processando...
+AG inicial: melhor custo 949.00
+Finalizado A-n37-k6.vrp
+Rotas:  [0, 18, 17, 34, 1, 3, 5, 8, 20]  Custo:  167
+Rotas:  [0, 10, 11, 12, 22, 23, 28, 2, 33]  Custo:  250
+Rotas:  [0, 7, 25, 35, 16]  Custo:  104
+Rotas:  [0, 27, 32, 15, 30, 13]  Custo:  172
+Rotas:  [0, 24, 29, 36, 6, 14]  Custo:  97
+Rotas:  [0, 4, 26, 21, 9, 19, 31]  Custo:  159
+Start :A-n60-k9.vrp
+Processando...
+AG inicial: melhor custo 1359.00
+Finalizado A-n60-k9.vrp
+Rotas:  [0, 41, 33, 38, 59, 52]  Custo:  80
+Rotas:  [0, 7, 29, 13, 8, 15, 55, 35]  Custo:  129
+Rotas:  [0, 32, 9, 51, 12, 56, 43, 50]  Custo:  230
+Rotas:  [0, 10, 54, 5, 45, 42]  Custo:  189
+Rotas:  [0, 31, 36, 22, 48, 1, 2]  Custo:  188
+Rotas:  [0, 25, 46, 40, 11, 3, 20, 16]  Custo:  84
+Rotas:  [0, 34, 24, 58, 23, 47, 14]  Custo:  112
+Rotas:  [0, 4, 21, 53, 30, 49, 44, 28, 6]  Custo:  180
+Rotas:  [0, 39, 26, 17, 37, 57, 27, 19, 18]  Custo:  162
+Start :B-n38-k6.vrp
+Processando...
+AG inicial: melhor custo 806.00
+Finalizado B-n38-k6.vrp
+Rotas:  [0, 14, 15, 1, 10, 20]  Custo:  116
+Rotas:  [0, 16, 26]  Custo:  46
+Rotas:  [0, 36, 17, 8, 34, 24, 29, 12, 7, 25]  Custo:  166
+Rotas:  [0, 31, 30, 2, 35, 37, 13, 3, 11]  Custo:  211
+Rotas:  [0, 27, 5, 4, 18, 33, 23]  Custo:  176
+Rotas:  [0, 21, 28, 32, 22, 6, 19, 9]  Custo:  90
+Start :B-n45-k6.vrp
+Processando...
+AG inicial: melhor custo 690.00
+Finalizado B-n45-k6.vrp
+Rotas:  [0, 39, 8, 22, 28, 32, 23, 37, 19, 27, 4]  Custo:  86
+Rotas:  [0, 21, 31, 41, 38, 35, 12]  Custo:  142
+Rotas:  [0, 20, 7, 15, 3, 9, 40, 33, 44]  Custo:  132
+Rotas:  [0, 16, 25, 26, 6, 34, 18, 29]  Custo:  102
+Rotas:  [0, 43, 13, 42, 30, 5]  Custo:  60
+Rotas:  [0, 1, 11, 10, 36, 2, 17, 14, 24]  Custo:  156
+Start :B-n57-k9.vrp
+Processando...
+AG inicial: melhor custo 1611.00
+Finalizado B-n57-k9.vrp
+Rotas:  [0, 8, 15, 25, 51, 37, 11, 33]  Custo:  249
+Rotas:  [0, 7, 20, 2, 23, 16, 44, 42]  Custo:  213
+Rotas:  [0, 14, 34, 19, 39, 26, 13]  Custo:  227
+Rotas:  [0, 53, 29, 41, 21, 36, 47, 5]  Custo:  116
+Rotas:  [0, 54, 43, 52, 24, 45, 17, 10]  Custo:  203
+Rotas:  [0, 12, 38, 48, 35, 49, 30, 4]  Custo:  144
+Rotas:  [0, 22, 46, 50, 3, 40, 32]  Custo:  127
+Rotas:  [0, 31, 55, 9, 28, 18, 27, 1]  Custo:  215
+Rotas:  [0, 56, 6]  Custo:  104
+Start :A-n38-k5.vrp
+Processando...
+AG inicial: melhor custo 731.00
+Finalizado A-n38-k5.vrp
+Rotas:  [0, 9, 8, 23, 35, 33, 24]  Custo:  122
+Rotas:  [0, 20, 32, 15, 13, 36, 17, 2, 14]  Custo:  155
+Rotas:  [0, 7, 5, 22, 27, 11, 37]  Custo:  148
+Rotas:  [0, 10, 30, 29, 34, 19, 18]  Custo:  95
+Rotas:  [0, 21, 26, 12, 3, 1, 4, 16, 25, 6, 31, 28]  Custo:  210
+Start :A-n54-k7.vrp
+Processando...
+AG inicial: melhor custo 1167.00
+Finalizado A-n54-k7.vrp
+Rotas:  [0, 52, 34, 41, 46, 42, 24, 51, 47, 25, 30]  Custo:  171
+Rotas:  [0, 14, 2, 12, 27, 6, 16]  Custo:  147
+Rotas:  [0, 32, 37, 48, 40, 31, 8, 19, 11]  Custo:  228
+Rotas:  [0, 44, 53, 3, 22, 13]  Custo:  190
+Rotas:  [0, 29, 26, 45, 21, 33, 9, 38]  Custo:  200
+Rotas:  [0, 23, 20, 49, 36, 1, 17, 10, 15, 35]  Custo:  135
+Rotas:  [0, 18, 5, 50, 39, 7, 28, 4, 43]  Custo:  96
+Start :A-n69-k9.vrp
+Processando...
+AG inicial: melhor custo 1166.00
+Finalizado A-n69-k9.vrp
+Rotas:  [0, 62, 56, 36, 1, 48, 16]  Custo:  140
+Rotas:  [0, 66, 13, 35, 45, 44, 15, 3, 6, 51]  Custo:  163
+Rotas:  [0, 23, 30, 9, 49, 33, 2, 53, 18]  Custo:  171
+Rotas:  [0, 28, 7, 67, 21, 61, 64, 31]  Custo:  106
+Rotas:  [0, 27, 65, 55, 60, 4, 47, 14, 34]  Custo:  106
+Rotas:  [0, 57, 42, 25, 11, 63, 46, 5, 54, 43]  Custo:  136
+Rotas:  [0, 52, 50, 10, 32, 17, 37, 26]  Custo:  121
+Rotas:  [0, 29, 40, 38, 39, 8, 59, 20, 41, 68]  Custo:  153
+Rotas:  [0, 24, 12, 22, 58, 19]  Custo:  63
+Start :B-n41-k6.vrp
+Processando...
+AG inicial: melhor custo 832.00
+Finalizado B-n41-k6.vrp
+Rotas:  [0, 9, 37, 21, 18, 3, 2, 35, 24]  Custo:  96
+Rotas:  [0, 4, 39, 38, 27, 19, 26]  Custo:  53
+Rotas:  [0, 23, 10, 40, 20, 16, 7]  Custo:  169
+Rotas:  [0, 28, 11, 34, 33, 6, 25]  Custo:  187
+Rotas:  [0, 30, 36, 12, 32, 17, 14, 29, 1]  Custo:  177
+Rotas:  [0, 8, 13, 22, 31, 15, 5]  Custo:  147
+Start :B-n51-k7.vrp
+Processando...
+AG inicial: melhor custo 1032.00
+Finalizado B-n51-k7.vrp
+Rotas:  [0, 21, 44, 20, 1, 9, 49, 15]  Custo:  135
+Rotas:  [0, 50, 23, 45, 47, 30, 24, 22, 46, 25]  Custo:  141
+Rotas:  [0, 17, 10, 34, 38, 2, 16, 11, 6]  Custo:  163
+Rotas:  [0, 8, 12, 37, 32, 31, 27, 41]  Custo:  152
+Rotas:  [0, 43, 26, 28, 7, 14, 42, 4]  Custo:  123
+Rotas:  [0, 18, 39, 29, 13]  Custo:  103
+Rotas:  [0, 48, 33, 19, 3, 35, 5, 36, 40]  Custo:  215
+Start :B-n66-k9.vrp
+Processando...
+AG inicial: melhor custo 1324.00
+Finalizado B-n66-k9.vrp
+Rotas:  [0, 41, 17, 20, 53, 54, 52]  Custo:  42
+Rotas:  [0, 45, 31, 13, 56, 22, 43, 34, 51]  Custo:  115
+Rotas:  [0, 18, 23, 11, 57, 38, 19, 35, 7, 1]  Custo:  113
+Rotas:  [0, 47, 59, 64, 44, 30, 55]  Custo:  155
+Rotas:  [0, 50, 28, 16, 62, 48, 37, 61]  Custo:  147
+Rotas:  [0, 25, 63, 46, 26, 10, 2, 6]  Custo:  162
+Rotas:  [0, 49, 12, 9, 5, 42]  Custo:  153
+Rotas:  [0, 27, 14, 39, 29, 3, 15, 60, 4, 21, 36, 24]  Custo:  267
+Rotas:  [0, 32, 58, 40, 8, 65, 33]  Custo:  162
+Start :A-n37-k5.vrp
+Processando...
+AG inicial: melhor custo 669.00
+Finalizado A-n37-k5.vrp
+Rotas:  [0, 34, 26, 18, 35, 25, 8, 27, 11, 9, 24, 3]  Custo:  211
+Rotas:  [0, 36, 29, 32, 28, 31, 30, 15]  Custo:  98
+Rotas:  [0, 1, 12, 2, 19, 20, 23, 14, 17]  Custo:  144
+Rotas:  [0, 16, 21]  Custo:  24
+Rotas:  [0, 7, 4, 33, 5, 6, 10, 13, 22]  Custo:  192
+Start :A-n46-k7.vrp
+Processando...
+AG inicial: melhor custo 919.00
+Finalizado A-n46-k7.vrp
+Rotas:  [0, 19, 15, 24, 16, 42, 33, 8]  Custo:  147
+Rotas:  [0, 21, 29, 31, 34, 40, 1, 27, 20, 41, 28]  Custo:  195
+Rotas:  [0, 14, 26, 43, 6, 45, 17, 9]  Custo:  109
+Rotas:  [0, 23]  Custo:  12
+Rotas:  [0, 38, 4, 30, 37, 2, 13]  Custo:  137
+Rotas:  [0, 36, 5, 39, 7, 10, 22, 32]  Custo:  116
+Rotas:  [0, 3, 44, 25, 18, 35, 12, 11]  Custo:  198
+Start :A-n63-k9.vrp
+Processando...
+AG inicial: melhor custo 1636.00
+Finalizado A-n63-k9.vrp
+Rotas:  [0, 21, 55, 32, 58, 40, 14, 50, 22]  Custo:  203
+Rotas:  [0, 56, 15, 44, 33, 11]  Custo:  80
+Rotas:  [0, 53, 17, 37, 6, 28, 12]  Custo:  170
+Rotas:  [0, 35, 51, 57, 62, 47, 4, 23, 39, 10]  Custo:  227
+Rotas:  [0, 9, 38, 31, 43, 46, 1, 18, 52]  Custo:  267
+Rotas:  [0, 16, 42, 41, 3, 48, 36, 49, 13]  Custo:  193
+Rotas:  [0, 26, 19, 25, 60, 61, 7]  Custo:  134
+Rotas:  [0, 5, 45, 27, 59, 24, 8]  Custo:  206
+Rotas:  [0, 54, 29, 30, 2, 34, 20]  Custo:  136
+Start :B-n78-k10.vrp
+Processando...
+AG inicial: melhor custo 1241.00
+Finalizado B-n78-k10.vrp
+Rotas:  [0, 65, 30, 37, 70, 29, 57, 75]  Custo:  85
+Rotas:  [0, 58, 38, 56, 12, 34, 15, 71, 22, 8]  Custo:  100
+Rotas:  [0, 51, 45, 46, 31, 73, 76, 32, 47]  Custo:  137
+Rotas:  [0, 17, 72, 69, 67, 43, 21, 52, 24, 1]  Custo:  27
+Rotas:  [0, 53, 68, 10, 25, 18, 16, 42]  Custo:  133
+Rotas:  [0, 77, 23, 44, 26, 11, 64, 40]  Custo:  95
+Rotas:  [0, 41, 14, 36, 4, 59, 35, 55, 33, 13, 28]  Custo:  218
+Rotas:  [0, 9, 19, 74, 48, 39, 61, 50]  Custo:  161
+Rotas:  [0, 66, 60, 6, 62, 54, 20, 3, 7]  Custo:  205
+Rotas:  [0, 2, 63, 5, 49, 27]  Custo:  60
+Start :A-n45-k7.vrp
+Processando...
+AG inicial: melhor custo 1148.00
+Finalizado A-n45-k7.vrp
+Rotas:  [0, 32, 9, 14, 44, 24, 21, 39]  Custo:  151
+Rotas:  [0, 40, 20, 16, 7, 18]  Custo:  99
+Rotas:  [0, 31, 36, 19, 29, 33]  Custo:  205
+Rotas:  [0, 27, 41, 43, 11, 3, 28, 6, 2]  Custo:  219
+Rotas:  [0, 22, 5, 30, 37, 1, 42, 8]  Custo:  229
+Rotas:  [0, 12, 4, 26, 34, 35]  Custo:  83
+Rotas:  [0, 10, 15, 25, 23, 17, 38, 13]  Custo:  160
+Start :A-n63-k10.vrp
+Processando...
+AG inicial: melhor custo 1322.00
+Finalizado A-n63-k10.vrp
+Rotas:  [0, 17, 56, 29, 40, 25]  Custo:  69
+Rotas:  [0, 18, 45, 39, 1, 9, 2, 14, 53]  Custo:  176
+Rotas:  [0, 41, 12, 6, 35, 27, 8]  Custo:  204
+Rotas:  [0, 31, 23, 46, 7]  Custo:  122
+Rotas:  [0, 54, 16, 37, 60, 61, 21]  Custo:  124
+Rotas:  [0, 58, 22, 55, 33, 24]  Custo:  177
+Rotas:  [0, 15, 49, 5, 3, 42, 19, 10, 59]  Custo:  162
+Rotas:  [0, 20, 13, 26, 4, 38, 36]  Custo:  67
+Rotas:  [0, 28, 57, 32, 34, 11, 47, 44, 51, 50, 62]  Custo:  145
+Rotas:  [0, 48, 30, 43, 52]  Custo:  68
+Start :B-n44-k7.vrp
+Processando...
+AG inicial: melhor custo 909.00
+Finalizado B-n44-k7.vrp
+Rotas:  [0, 25, 28, 3, 12, 1, 40]  Custo:  118
+Rotas:  [0, 29, 16, 7]  Custo:  32
+Rotas:  [0, 15, 33, 43, 31, 27, 35, 20]  Custo:  135
+Rotas:  [0, 9, 26, 24, 39, 14, 36, 2, 17, 5]  Custo:  212
+Rotas:  [0, 6, 21, 34, 41, 37, 13, 19]  Custo:  74
+Rotas:  [0, 4, 8, 42, 30, 22, 38]  Custo:  171
+Rotas:  [0, 10, 23, 11, 32, 18]  Custo:  167
+Start :B-n56-k7.vrp
+Processando...
+AG inicial: melhor custo 709.00
+Finalizado B-n56-k7.vrp
+Rotas:  [0, 33, 11, 55, 20, 31, 30, 34, 54, 2, 19, 25]  Custo:  202
+Rotas:  [0, 1, 52, 16, 35, 27]  Custo:  27
+Rotas:  [0, 41, 42, 47, 39, 4, 26, 21]  Custo:  64
+Rotas:  [0, 45, 29, 37, 7, 15, 24, 6, 53]  Custo:  45
+Rotas:  [0, 46, 28, 44, 14, 51, 17, 8, 10, 18]  Custo:  140
+Rotas:  [0, 40, 5, 12, 9, 38, 50, 22, 23, 43]  Custo:  188
+Rotas:  [0, 3, 13, 49, 32, 36, 48]  Custo:  41
+Start :B-n68-k9.vrp
+Processando...
+AG inicial: melhor custo 1288.00
+Finalizado B-n68-k9.vrp
+Rotas:  [0, 49, 22, 2, 8, 41, 37]  Custo:  178
+Rotas:  [0, 17, 26, 61, 51, 57, 20]  Custo:  180
+Rotas:  [0, 45, 12, 16, 34, 44, 48, 52, 67]  Custo:  221
+Rotas:  [0, 15, 33, 56, 1, 4, 60, 35, 64, 31]  Custo:  90
+Rotas:  [0, 9, 59, 30, 21, 54, 62, 14, 5, 13, 46]  Custo:  182
+Rotas:  [0, 47, 7, 43, 66, 65, 27]  Custo:  117
+Rotas:  [0, 19, 53, 38, 50, 63]  Custo:  55
+Rotas:  [0, 40, 55, 23, 39, 11, 3, 25]  Custo:  62
+Rotas:  [0, 29, 36, 32, 6, 58, 10, 24, 18, 28, 42]  Custo:  190
+Start :A-n39-k6.vrp
+Processando...
+AG inicial: melhor custo 831.00
+Finalizado A-n39-k6.vrp
+Rotas:  [0, 26, 11]  Custo:  52
+Rotas:  [0, 24, 3, 38, 12, 9, 28, 29, 5]  Custo:  137
+Rotas:  [0, 2, 19, 33, 25, 35, 14, 31, 37]  Custo:  221
+Rotas:  [0, 18, 27, 10, 16, 4, 8, 7]  Custo:  207
+Rotas:  [0, 6, 1, 36, 17, 23, 21, 22, 34, 32, 20]  Custo:  176
+Rotas:  [0, 30, 13, 15]  Custo:  38
+Start :A-n53-k7.vrp
+Processando...
+AG inicial: melhor custo 1017.00
+Finalizado A-n53-k7.vrp
+Rotas:  [0, 33, 6, 20, 31]  Custo:  95
+Rotas:  [0, 4, 28, 17, 41, 24, 11, 52, 34]  Custo:  151
+Rotas:  [0, 27, 35, 8, 46, 51]  Custo:  86
+Rotas:  [0, 1, 30, 44, 29, 49, 10, 26, 40, 18, 38]  Custo:  158
+Rotas:  [0, 9, 16, 32, 15, 19, 23, 43, 50, 36, 2, 37]  Custo:  225
+Rotas:  [0, 25, 21, 13, 14, 5, 3, 39]  Custo:  140
+Rotas:  [0, 47, 7, 12, 48, 42, 45, 22]  Custo:  155
+Start :A-n80-k10.vrp
+Processando...
+AG inicial: melhor custo 1798.00
+Finalizado A-n80-k10.vrp
+Rotas:  [0, 1, 7, 21, 40]  Custo:  86
+Rotas:  [0, 34, 2, 37, 8, 68, 43, 16, 61, 78, 5]  Custo:  232
+Rotas:  [0, 11, 52, 28, 79, 18, 48, 14]  Custo:  192
+Rotas:  [0, 24, 6, 30, 59, 27, 17, 29]  Custo:  173
+Rotas:  [0, 3, 39, 60, 74, 13]  Custo:  122
+Rotas:  [0, 31, 20, 75, 57, 19, 47, 26, 35, 65, 69, 56, 15, 33, 64, 77, 51]  Custo:  290
+Rotas:  [0, 46, 25, 41, 55, 9, 54, 72, 38]  Custo:  224
+Rotas:  [0, 49, 73, 36, 66, 67, 53, 42]  Custo:  96
+Rotas:  [0, 58, 32, 4, 22, 45, 50, 76, 70]  Custo:  195
+Rotas:  [0, 10, 71, 63, 62, 23, 44, 12]  Custo:  156
+Resultados em analise/ab_10sementes/AB_seed_1.csv

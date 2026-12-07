@@ -3,3 +3,5 @@ numpy
 matplotltib
 scipy
 tsplib95
+numba==0.68.1
+pyvrp==0.14.1

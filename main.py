@@ -1,12 +1,13 @@
-
 import argparse
+import ast
 import csv
+import datetime
+import os
+import random
 import statistics
 import time
-from datetime import datetime
-from os import listdir
-from os.path import isfile, join
-import datetime
+from concurrent.futures import ProcessPoolExecutor, as_completed
+
 import numpy as np
 
 from cvrp import CVRP
@@ -15,12 +16,14 @@ from cvrp_ag_info import CVRPInfo
 from cvrp_ag_runner import CVRPRunnerAg
 from heuristicas import Heuristicas
 
+CSV_HEADER = ["Algoritmo", "Nome", "qnt Veiculos", "custo", "Tempo", "iteracao", "Valor Otimo",
+              "Desvio padrão", "Gap (%)", "Otimo atingido", "Semente"]
 
-def cria_csv(heuristica_name, arq, nome, qnt_veiculo, total_custo, tempo, interacao, otimo, desvio):
-    f = open(arq, 'a', newline='', encoding='utf-8')
-    w = csv.writer(f)
-    w.writerow([heuristica_name, nome, qnt_veiculo, total_custo, tempo, interacao, otimo, desvio])
-    f.close()
+
+def cria_csv(heuristica_name, arq, nome, qnt_veiculo, total_custo, tempo, interacao, otimo, desvio, *extra):
+    with open(arq, 'a', newline='', encoding='utf-8') as f:
+        csv.writer(f).writerow([heuristica_name, nome, qnt_veiculo, total_custo, tempo, interacao, otimo, desvio,
+                                *extra])
 
 
 def cria_arq_plot(nome, value):
@@ -33,98 +36,107 @@ def cria_arq_plot(nome, value):
         print(f"Erro ao criar o arquivo: {e}")
 
 
-# 1- apresentar graficos.
-# 2- cometarios da funções.
-# 3- paramentros main.
-# 4- algoritmos para ajuste de parametrôs automaticos.
-# 5- rodar os dados no AG e Ant.
-# paralelismo aco
+def read_routes_file(path):
+    """Parse an arq_sol/*.result file: one CSV cell holding the routes list as text."""
+    with open(path, newline='', encoding='utf-8') as f:
+        return ast.literal_eval(next(csv.reader(f))[0])
+
+
+def save_best_routes(cvrp, name, routes, cost, folder='arq_sol'):
+    """Write routes to <folder>/<name>.result unless the existing file already holds a solution at least as good
+    (ranked by routes above the fleet size k, then cost).
+
+    Returns True if the file was written."""
+    path = os.path.join(folder, name + '.result')
+
+    def rank(n_routes, value):
+        # A solution within the instance fleet size (k) always beats one that exceeds it
+        excess = max(0, n_routes - cvrp.max_vehicles) if cvrp.max_vehicles else 0
+        return excess, value
+
+    if os.path.exists(path):
+        try:
+            old = read_routes_file(path)
+            if cvrp.is_feasible(old) and rank(len(old), cvrp.route_cost(old)) <= rank(len(routes), cost):
+                return False
+        except (ValueError, SyntaxError, IndexError, StopIteration):
+            pass  # unreadable or incompatible file: overwrite it
+    os.makedirs(folder, exist_ok=True)
+    with open(path, 'w', newline='', encoding='utf-8') as f:
+        csv.writer(f).writerow([str([[int(v) for v in r] for r in routes])])
+    return True
+
+
+def format_elapsed(seconds: float) -> str:
+    return "{:02}:{:02}:{:02}".format(int(seconds // 3600), int((seconds % 3600) // 60), int(seconds % 60))
+
 
 def runner(heuristica_name, arq, file, ite: int = None, ants: int = 20, evapor=0.1, k=3, worst=False, elitist=False,
-           num_populations=5,
-           total_iters=100, AG=False):
-    # Inicializa o índice como 0
-    index = 0
-    # Itera sobre os arquivos fornecidos
+           num_populations=5, total_iters=100, AG=False, alpha=1.0, beta=2.0, patience=None, seed=None,
+           ag_generations=1, save_routes=False, fleet_limit=True, granular=None, time_limit=None,
+           ls_iters=None, cost_scale=None, ag_legacy=False, restart=None, eliminate=True,
+           ga_pop=20, ga_every=1, ga_children=30, penalty=True, split_rate=0.5):
+    """Solve one instance with the ACO (AG=True adds the memetic GA; ag_legacy=True seeds it with the legacy GA).
+    Returns the CSV row; also appends it to `arq` if given."""
+    if seed is None:
+        seed = random.randrange(2 ** 31)
+    random.seed(seed)
+    np.random.seed(seed)
+    if ite is None:
+        ite = 100
 
-    routes = []
+    cvrp = CVRP(str(file), cost_scale=cost_scale)
+    if granular is None:
+        # Full neighborhood scans are fine (and validated) up to ~200 nodes; beyond that use candidate lists
+        granular = 0 if cvrp.n <= 200 else 30
+    heuristicas = Heuristicas(cvrp, plot=False)
+    name = os.path.basename(str(file))
+    print("Start :" + name)
+    inicio = time.time()
 
-    # Verifica se o arquivo é "A-n32-k5.vrp"
-    if "" in file:
-        # Cria uma instância do problema CVRP
-        cvrp = CVRP(str(file))
-        # Cria uma instância das heurísticas para o problema CVRP
-        heuristicas = Heuristicas(cvrp, plot=False)
-        # Imprime uma mensagem indicando o início do processamento do arquivo
-        print("Start :" + str(file).split('/')[-1])
-        # Registra o tempo de início do processamento
-        inicio = time.time()
+    # Legacy GA (cvrp_ag_*): builds one initial solution (1-based nodes; converted to 0-based).
+    # It ignores route-length limits and caps routes at 10 customers, so the ACO discards it when infeasible.
+    transformation = None
+    if ag_legacy:
+        cvrp_ag = CVRPRunnerAg(CVRPAdvancedGA(CVRPInfo(file, debug=False), num_populations, total_iters),
+                               ag_generations)
+        result = cvrp_ag.run()
+        if result is not None:
+            transformation = [[element - 1 for element in route.cast_list_int()] for route in result.routes]
 
-        # Define o número de iterações baseado na metade do número de nós, se não for especificado
-        try:
-            if ite == None:
-                # olhar concetração de pontos e possivel ??
-                # Olhar as demandas ??
-                ite, ants = 2, 20
-                
-                print("Número de iterações:", ite)
-                #ite = int(cvrp.n * 0.4)  # 10% do número total de nós para as iterações
-                #ants = int(cvrp.n * 0.6)  # 60% do número total de nós para o número de formigas
-        except Exception as e:
-            # Exibe uma mensagem de erro se houver um problema com o cálculo do número de iterações
-            print("ite: " + cvrp.n + " e: " + str(e))
+    cost, routes, interacao = heuristicas.ant_colony(sol=transformation, ite=ite, ants=ants, k=k, worst=worst,
+                                                     elitist=elitist, evapor=evapor, alpha=alpha, beta=beta,
+                                                     patience=patience, ls_iters=ls_iters,
+                                                     max_vehicles=cvrp.max_vehicles if fleet_limit else None,
+                                                     granular=granular or None, time_limit=time_limit,
+                                                     restart=restart, eliminate=eliminate, ga=AG, ga_pop=ga_pop,
+                                                     ga_every=ga_every, ga_children=ga_children,
+                                                     penalty=penalty, split_rate=split_rate)
+    fim = time.time()
+    print("Finalizado " + name)
+    for route in routes:
+        print("Rotas: ", route, " Custo: ", cvrp.route_one_cost(route))
 
-        # Executa o algoritmo genético para gerar a população incial.
-        transfomation = None
-        if AG:
-            cvrp_ag = CVRPRunnerAg(CVRPAdvancedGA(CVRPInfo(file, debug=False), num_populations, total_iters), 1)
-            result = cvrp_ag.run()
-            # Converte as rotas obtidas para um formato compatível com o algoritmo de colônia de formigas
-            list = []
-            if result is None:
-                resultAux = cvrp_ag.algorithm.best_solution.routes
-                for route in resultAux:
-                    list.append(route.cast_list_int())
-                transfomation = [[element - 1 for element in sublist] for sublist in list]
+    # Report the cost in the original distance unit (integer for TSPLIB-rounded instances)
+    cost_result = cvrp.route_cost(routes) if cvrp.cost_scale == 1 else round(cvrp.real_cost(routes), 3)
+    optimal_value = cvrp.optimal_value
+    if optimal_value is not None:
+        desvio = statistics.stdev([cost_result, optimal_value])
+        gap = round(100.0 * (cost_result - optimal_value) / optimal_value, 2)
+        # Known optima in .sol files are integers for EUC_2D-rounded instances (A, B); some sets (Li) use real costs
+        within_fleet = cvrp.max_vehicles is None or len(routes) <= cvrp.max_vehicles
+        # Relative tolerance absorbs fixed-point rounding of real-valued distances
+        reached = "Sim" if cost_result <= optimal_value * (1 + 1e-5) and within_fleet else "Não"
+    else:
+        optimal_value, desvio, gap, reached = "", "", "", ""
+    row = [heuristica_name, name, len(routes), cost_result, format_elapsed(fim - inicio), interacao,
+           optimal_value, desvio, gap, reached, seed]
+    if save_routes and save_best_routes(cvrp, name, routes, cvrp.route_cost(routes)):
+        print("Rotas salvas em arq_sol/" + name + ".result")
+    if arq:
+        cria_csv(row[0], arq, *row[1:])
+    return row
 
-            if result != None:
-                for route in result.routes:
-                    list.append(route.cast_list_int())
-                transfomation = [[element - 1 for element in sublist] for sublist in list]
-
-        if AG == False or transfomation is not None:
-            # Executa o algoritmo de colônia de formigas para otimizar as rotas
-            cost, routes, interacao = heuristicas.ant_colony(sol=transfomation, ite=ite, ants=ants, k=k,
-                                                             worst=worst,
-                                                             elitist=elitist,
-                                                             evapor=evapor)
-            # Registra o tempo de término do processamento
-            fim = time.time()
-            # Imprime uma mensagem indicando o fim do processamento do arquivo
-            print("Finalizado")
-
-            # Imprime as rotas e seus custos
-            for route in routes:
-                print("Rotas: ", route, " Custo: ", cvrp.route_one_cost(route))
-
-            # Cria um arquivo CSV com os resultados
-            # Converte o timestamp em um objeto datetime
-            diferenca_segundos = fim - inicio
-            horas = int(diferenca_segundos // 3600)
-            minutos = int((diferenca_segundos % 3600) // 60)
-            segundos = int(diferenca_segundos % 60)
-
-            # Formatar a diferença de tempo
-            tempo_formatado = "{:02}:{:02}:{:02}".format(horas, minutos, segundos)
-            cost_result = cvrp.route_cost(routes)
-            optimal_value = 0
-            if cvrp.optimal_value != None:
-                try:
-                    round(cvrp.optimal_value, 2)
-                except Exception as e:
-                    print(e);
-            cria_csv(heuristica_name, arq, str(file).split('/')[-1], len(routes), cost_result,
-                     tempo_formatado, interacao, optimal_value, statistics.stdev([cost_result, optimal_value]))
 
 def calculate_stop_criteria(cvrp):
     # Calcula a densidade de pontos
@@ -147,70 +159,94 @@ def calculate_stop_criteria(cvrp):
         num_ants *= 2
 
     return num_iterations, num_ants
-if __name__ == '__main__':
-    # Define o nome do arquivo CSV para armazenar os resultados da análise
 
-    # Define o diretório raiz dos datasets
-    folds_raiz = 'dataset/'
-    # Lista os diretórios dentro do diretório raiz
-    folds = listdir(folds_raiz)
-    # Inicializa uma lista vazia para armazenar os arquivos
+
+def list_instances(roots):
+    """All .vrp files directly inside each root or inside its immediate subfolders, sorted."""
     files = []
-    # Para cada diretório dentro dos diretórios listados
-    for fold in folds:
-        # Lista os arquivos dentro do diretório
-        listA = [f for f in listdir(folds_raiz + fold + "/") if isfile(join(folds_raiz + fold + "/", f))]
-        # Concatena o caminho do diretório raiz com o nome do arquivo
-        listB = [folds_raiz + fold + "/" + item for item in listA]
-        # Adiciona a lista de arquivos resultante à lista de arquivos
-        files.append(listB)
-    # Inicializa um índice
-    index = 0
-    # Inicializa uma lista vazia para armazenar os resultados estendidos
-    resultado_extend = []
-    # Para cada arquivo na lista de arquivos
-    for file in files:
-        # Estende a lista de resultados estendidos com os arquivos
-        resultado_extend.extend(file)
-    # Filtra apenas os arquivos que não têm extensão ".sol"
-    nova_files = [item for item in resultado_extend if ".sol" not in item]
+    for root in roots:
+        for entry in sorted(os.listdir(root)):
+            path = os.path.join(root, entry)
+            if os.path.isdir(path):
+                files.extend(os.path.join(path, f) for f in sorted(os.listdir(path)) if f.endswith('.vrp'))
+            elif entry.endswith('.vrp'):
+                files.append(path)
+    return files
 
-    # Configuração e análise dos argumentos passados pelo terminal
-    parser = argparse.ArgumentParser(description="Descrição do seu programa")
-    parser.add_argument("--ite", type=int, default=None, help="Número de iterações")
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description="CVRP: colônia de formigas com busca local (AG opcional)")
+    parser.add_argument("--ite", type=int, default=100, help="Número máximo de iterações do ACO")
     parser.add_argument("--ants", type=int, default=20, help="Número de formigas")
     parser.add_argument("--evapor", type=float, default=0.1, help="Taxa de evaporação")
-    parser.add_argument("-k", type=int, default=3, help="Parâmetro k")
-    parser.add_argument("--worst", action="store_true", help="Indicador para usar a pior formiga")
-    parser.add_argument("--elitist", action="store_true", help="Indicador para usar a melhor formiga")
-    parser.add_argument("--AG", action="store_true", help="Inicia a popualação inicial com Algoritimo genetico")
-    parser.add_argument("--num_populations", type=int, default=5, help="Número de populações AG")
-    parser.add_argument("--total_iters", type=int, default=100, help="Total de iterações AG")
-    parser.add_argument("--file", type=str, default='', help="nome do arquivo")
-    # Parseia os argumentos da linha de comando
+    parser.add_argument("-k", type=int, default=3, help="Soluções que reforçam feromônio / rotas destruídas no shake")
+    parser.add_argument("--worst", action="store_true", help="Evaporação extra nas arestas da pior formiga")
+    parser.add_argument("--elitist", action="store_true", help="A melhor solução global também reforça")
+    parser.add_argument("--alpha", type=float, default=1.0, help="Peso do feromônio")
+    parser.add_argument("--beta", type=float, default=2.0, help="Peso da heurística 1/distância")
+    parser.add_argument("--patience", type=int, default=None,
+                        help="Iterações sem melhoria até parar (padrão: max(10, ite/3))")
+    parser.add_argument("--AG", action="store_true",
+                        help="AG memético integrado ao ACO (população inicial evoluída + filhos periódicos)")
+    parser.add_argument("--ga_pop", type=int, default=20, help="Tamanho da população do AG memético")
+    parser.add_argument("--ga_every", type=int, default=1, help="Iterações do ACO entre rodadas do AG")
+    parser.add_argument("--ga_children", type=int, default=30, help="Filhos gerados por rodada do AG")
+    parser.add_argument("--restart", type=int, default=None,
+                        help="Iterações sem melhora até reiniciar o feromônio (padrão: desligado)")
+    parser.add_argument("--no_eliminate", action="store_true", help="Desliga a eliminação de rota")
+    parser.add_argument("--no_penalty", action="store_true",
+                        help="Eliminação de rota e AG sem a busca penalizada (só soluções viáveis; ADR 0004)")
+    parser.add_argument("--split_rate", type=float, default=0.5,
+                        help="Probabilidade de o AG usar cruzamento OX + Split em vez do cruzamento por setor")
+    parser.add_argument("--ag_legacy", action="store_true",
+                        help="Solução inicial com o AG antigo (cvrp_ag_*); não respeita limite de comprimento")
+    parser.add_argument("--num_populations", type=int, default=5, help="Número de populações do AG antigo")
+    parser.add_argument("--total_iters", type=int, default=100, help="Escala da penalidade do AG antigo")
+    parser.add_argument("--ag_generations", type=int, default=1, help="Gerações executadas pelo AG antigo")
+    parser.add_argument("--file", type=str, default='', help="Filtro (substring) do nome do arquivo")
+    parser.add_argument("--dataset", nargs="+", default=["dataset"],
+                        help="Pastas de instâncias (ex.: dataset/Vrp-Set-A Vrp-Set-B)")
+    parser.add_argument("--seed", type=int, default=None, help="Semente aleatória (mesma para cada instância)")
+    parser.add_argument("--workers", type=int, default=1, help="Instâncias processadas em paralelo")
+    parser.add_argument("--no_fleet_limit", action="store_true",
+                        help="Não prioriza soluções com até k veículos (k do nome da instância, ex.: -k7)")
+    parser.add_argument("--granular", type=int, default=None,
+                        help="Vizinhos mais próximos por cliente na construção e na busca local "
+                             "(padrão: 0 = varredura completa se n ≤ 200, senão 30)")
+    parser.add_argument("--ls_iters", type=int, default=None,
+                        help="Rodadas da Busca Tabu na melhor formiga (padrão: min(max(2, n/10), 8))")
+    parser.add_argument("--time_limit", type=float, default=None, help="Limite de tempo do ACO por instância (s)")
+    parser.add_argument("--cost_scale", type=int, default=None,
+                        help="Escala do custo inteiro (padrão: 1 se coordenadas inteiras, senão 1000)")
+    parser.add_argument("--save_routes", action="store_true",
+                        help="Salva a melhor rota em arq_sol/<instancia>.result (só se melhor que a existente)")
+    parser.add_argument("--output", type=str, default=None, help="CSV de saída (padrão: analise/analise_Ant_*.csv)")
     args = parser.parse_args()
-    ag = "AG_ACO" if args.AG else "ACO"
-    # Gerar um timestamp atual
+
+    ag = "AG_ACO" if args.AG else ("AGlegacy_ACO" if args.ag_legacy else "ACO")
     timestamp = datetime.datetime.now().strftime("%Y%m%d%H%M%S")
+    arq = args.output or "analise/analise_Ant_" + ag + "_" + timestamp + ".csv"
+    with open(arq, 'w', newline='', encoding='utf-8') as f:
+        csv.writer(f).writerow(CSV_HEADER)
 
-    # Nome do arquivo com timestamp concatenado
-    arq = "analise/analise_Ant_"+ag+"_"+timestamp+".csv"
-    # Abre o arquivo CSV em modo de escrita
-    f = open(arq, 'w', newline='', encoding='utf-8')
-    # Cria um escritor CSV
-    w = csv.writer(f)
-    # Escreve a linha de cabeçalho no arquivo CSV
-    w.writerow(["Algoritmo", "Nome", "qnt Veiculos", "custo", "Tempo", "iteracao", "Valor Otimo", "Desvio padrão"])
-    # Fecha o arquivo CSV
-    f.close()
+    files = [f for f in list_instances(args.dataset) if args.file in f]
+    params = dict(ite=args.ite, ants=args.ants, evapor=args.evapor, k=args.k, worst=args.worst,
+                  elitist=args.elitist, num_populations=args.num_populations, total_iters=args.total_iters,
+                  AG=args.AG, alpha=args.alpha, beta=args.beta, patience=args.patience, seed=args.seed,
+                  ag_generations=args.ag_generations, save_routes=args.save_routes,
+                  fleet_limit=not args.no_fleet_limit, granular=args.granular, time_limit=args.time_limit,
+                  ls_iters=args.ls_iters, cost_scale=args.cost_scale, ag_legacy=args.ag_legacy,
+                  restart=args.restart, eliminate=not args.no_eliminate, ga_pop=args.ga_pop,
+                  ga_every=args.ga_every, ga_children=args.ga_children,
+                  penalty=not args.no_penalty, split_rate=args.split_rate)
 
-    # Chama a função `runner` com os argumentos analisados
-    for file in nova_files:
-        # Verifica se o arquivo é do tipo ".vrp"
-        if not ".vrp" in file:
-            # Se não for, pula para o próximo arquivo
-           # print("skip: " + file)
-            continue
-        if  args.file in file:
-            runner("+AG", arq, file, args.ite, args.ants, args.evapor, args.k, args.worst, args.elitist,
-                   args.num_populations, args.total_iters, True)
+    if args.workers <= 1:
+        for file in files:
+            runner(ag, arq, file, **params)
+    else:
+        # Workers return rows; only the parent process writes the CSV
+        with ProcessPoolExecutor(max_workers=args.workers) as executor:
+            futures = {executor.submit(runner, ag, None, file, **params): file for file in files}
+            for future in as_completed(futures):
+                cria_csv(future.result()[0], arq, *future.result()[1:])
+    print("Resultados em " + arq)

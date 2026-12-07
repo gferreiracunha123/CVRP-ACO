@@ -1,0 +1,2 @@
+Algoritmo,Nome,qnt Veiculos,custo,Tempo,iteracao,Valor Otimo,Desvio padrão,Gap (%),Otimo atingido,Semente
+AG_ACO,X-n322-k28.vrp,28,30300,00:12:50,659,29834.0,329.51176003293114,1.56,Não,5

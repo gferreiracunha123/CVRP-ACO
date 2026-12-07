@@ -1,0 +1,474 @@
+Start :A-n45-k7.vrp
+Processando...
+Finalizado A-n45-k7.vrp
+Rotas:  [0, 21, 27, 41, 43, 11, 3, 28, 6, 2]  Custo:  219
+Rotas:  [0, 31, 29, 19, 36, 5, 32]  Custo:  209
+Rotas:  [0, 9, 22, 30, 37, 1, 42, 8]  Custo:  221
+Rotas:  [0, 10, 15, 25, 23, 17, 38, 13]  Custo:  160
+Rotas:  [0, 40, 20, 16, 7, 18]  Custo:  99
+Rotas:  [0, 12, 4, 26, 34, 35]  Custo:  83
+Rotas:  [0, 39, 14, 33, 44, 24]  Custo:  155
+Start :A-n63-k10.vrp
+Processando...
+Finalizado A-n63-k10.vrp
+Rotas:  [0, 62, 50, 51, 44, 47, 11, 34, 32, 57, 28]  Custo:  145
+Rotas:  [0, 52, 43, 30, 48]  Custo:  68
+Rotas:  [0, 58, 22, 55, 33, 24]  Custo:  177
+Rotas:  [0, 54, 16, 37, 60, 61, 21]  Custo:  124
+Rotas:  [0, 8, 35, 27, 6, 12]  Custo:  201
+Rotas:  [0, 53, 14, 2, 9, 41, 1, 39, 45, 49]  Custo:  175
+Rotas:  [0, 18, 5, 3, 42, 19, 10, 59]  Custo:  153
+Rotas:  [0, 20, 13, 26, 4, 38, 36]  Custo:  67
+Rotas:  [0, 25, 15, 40, 29, 56, 17]  Custo:  86
+Rotas:  [0, 7, 23, 46, 31]  Custo:  122
+Start :B-n45-k6.vrp
+Processando...
+Finalizado B-n45-k6.vrp
+Rotas:  [0, 20, 18, 34, 6, 26, 25, 42, 16]  Custo:  106
+Rotas:  [0, 29, 13, 30, 1, 5]  Custo:  63
+Rotas:  [0, 43, 11, 10, 36, 2, 14, 17, 24]  Custo:  156
+Rotas:  [0, 27, 28, 19, 37, 23, 32, 12, 8, 22, 39]  Custo:  89
+Rotas:  [0, 4, 44, 40, 9, 3, 15, 7]  Custo:  132
+Rotas:  [0, 35, 38, 41, 31, 21, 33]  Custo:  134
+Start :B-n64-k9.vrp
+Processando...
+Finalizado B-n64-k9.vrp
+Rotas:  [0, 1, 52, 26, 21, 8, 31, 17]  Custo:  75
+Rotas:  [0, 7, 30, 40, 34, 38, 27, 54, 46]  Custo:  69
+Rotas:  [0, 47, 61, 50, 18, 37]  Custo:  58
+Rotas:  [0, 19, 15, 60, 36, 48, 12, 10]  Custo:  102
+Rotas:  [0, 33, 29, 11, 28, 56, 13, 16]  Custo:  77
+Rotas:  [0, 62, 49, 43, 41]  Custo:  66
+Rotas:  [0, 32, 3, 6, 53, 58, 44, 45, 2]  Custo:  204
+Rotas:  [0, 9, 22, 55, 51, 59, 35, 14, 4, 5, 24]  Custo:  123
+Rotas:  [0, 25, 23, 39, 42, 63, 20, 57]  Custo:  102
+Start :A-n37-k5.vrp
+Processando...
+Finalizado A-n37-k5.vrp
+Rotas:  [0, 36, 29, 32, 28, 31, 30, 15]  Custo:  98
+Rotas:  [0, 16, 21]  Custo:  24
+Rotas:  [0, 34, 26, 18, 35, 25, 8, 27, 11, 9, 24, 3]  Custo:  211
+Rotas:  [0, 1, 12, 2, 19, 20, 23, 14, 17]  Custo:  144
+Rotas:  [0, 22, 13, 10, 6, 5, 33, 4, 7]  Custo:  192
+Start :A-n46-k7.vrp
+Processando...
+Finalizado A-n46-k7.vrp
+Rotas:  [0, 32, 3, 22, 7, 10, 39, 5, 36]  Custo:  116
+Rotas:  [0, 14, 26, 43, 6, 45, 17, 9]  Custo:  109
+Rotas:  [0, 21, 29, 31, 34, 40, 1, 27, 20, 41, 28]  Custo:  195
+Rotas:  [0, 19, 15, 24, 16, 42, 33, 8]  Custo:  147
+Rotas:  [0, 13, 2, 37, 30, 4, 38]  Custo:  137
+Rotas:  [0, 44, 25, 18, 35, 12, 11]  Custo:  198
+Rotas:  [0, 23]  Custo:  12
+Start :A-n63-k9.vrp
+Processando...
+Finalizado A-n63-k9.vrp
+Rotas:  [0, 21, 40, 14, 58, 32, 55, 53, 44]  Custo:  188
+Rotas:  [0, 25, 60, 49, 36, 48, 16, 7]  Custo:  167
+Rotas:  [0, 11, 33, 15, 56, 26]  Custo:  86
+Rotas:  [0, 13, 8, 24, 59, 27, 45, 5]  Custo:  206
+Rotas:  [0, 39, 23, 62, 57, 51, 35, 37, 6]  Custo:  216
+Rotas:  [0, 54, 29, 30, 2, 34, 20, 19]  Custo:  136
+Rotas:  [0, 12, 17, 50, 22, 28]  Custo:  168
+Rotas:  [0, 52, 47, 4, 18, 1, 46, 31, 38, 43]  Custo:  266
+Rotas:  [0, 61, 3, 41, 9, 42, 10]  Custo:  195
+Start :B-n57-k7.vrp
+Processando...
+Finalizado B-n57-k7.vrp
+Rotas:  [0, 27, 13, 33, 10, 21, 44, 49, 48]  Custo:  136
+Rotas:  [0, 45, 15, 11, 31, 6, 3]  Custo:  198
+Rotas:  [0, 1, 2, 30, 42, 22, 14, 39, 50, 52]  Custo:  167
+Rotas:  [0, 5, 46, 23, 4, 29, 40, 35, 54]  Custo:  130
+Rotas:  [0, 18, 12, 53, 38, 36, 51, 9, 8, 28, 25]  Custo:  166
+Rotas:  [0, 16, 24, 34, 17, 19, 41, 26, 56]  Custo:  158
+Rotas:  [0, 32, 47, 20, 43, 7, 37, 55]  Custo:  208
+Start :A-n45-k6.vrp
+Processando...
+Finalizado A-n45-k6.vrp
+Rotas:  [0, 29, 43, 18, 17, 13]  Custo:  130
+Rotas:  [0, 9, 22, 16, 4, 42, 36, 39, 12]  Custo:  182
+Rotas:  [0, 23, 28, 7, 27, 11, 40, 30, 19, 34]  Custo:  169
+Rotas:  [0, 14, 35, 31, 38, 2, 25, 15]  Custo:  158
+Rotas:  [0, 3, 10, 8, 41, 33, 21, 5, 20, 32]  Custo:  204
+Rotas:  [0, 1, 44, 6, 24, 37, 26]  Custo:  108
+Start :A-n62-k8.vrp
+Processando...
+Finalizado A-n62-k8.vrp
+Rotas:  [0, 49, 35, 33, 58, 17, 50]  Custo:  236
+Rotas:  [0, 34, 31, 25, 11, 4, 21, 41, 23, 27, 39, 3, 54, 9, 60, 14]  Custo:  254
+Rotas:  [0, 36, 16, 37, 22, 44, 2, 52]  Custo:  131
+Rotas:  [0, 59, 55, 26, 57, 32, 6, 40, 7]  Custo:  175
+Rotas:  [0, 45, 47, 24, 42, 46, 13]  Custo:  183
+Rotas:  [0, 51, 10, 8, 43, 29, 61, 20, 28]  Custo:  119
+Rotas:  [0, 38, 19, 18, 30, 1, 5, 56]  Custo:  140
+Rotas:  [0, 48, 12, 53, 15]  Custo:  60
+Start :B-n43-k6.vrp
+Processando...
+Finalizado B-n43-k6.vrp
+Rotas:  [0, 11, 13, 30, 29, 32, 25, 27, 40]  Custo:  105
+Rotas:  [0, 41, 35, 4]  Custo:  27
+Rotas:  [0, 1, 23, 2, 8, 38, 7]  Custo:  136
+Rotas:  [0, 3, 22, 24, 6, 42, 39, 17, 9]  Custo:  158
+Rotas:  [0, 37, 28, 14, 19, 18, 5, 21, 20, 33]  Custo:  190
+Rotas:  [0, 26, 34, 16, 15, 36, 12, 31, 10]  Custo:  126
+Start :B-n50-k7.vrp
+Processando...
+Finalizado B-n50-k7.vrp
+Rotas:  [0, 33, 22, 12, 38, 9, 46, 29, 23]  Custo:  100
+Rotas:  [0, 6, 2, 48, 17, 19, 44, 49, 34]  Custo:  104
+Rotas:  [0, 45, 36, 5, 20, 8, 11, 37, 21]  Custo:  151
+Rotas:  [0, 15, 28, 32, 40]  Custo:  85
+Rotas:  [0, 39, 26, 13, 1, 4, 35]  Custo:  117
+Rotas:  [0, 3, 10, 42, 16, 27, 24, 43, 14, 18, 25]  Custo:  97
+Rotas:  [0, 30, 7, 41, 31, 47]  Custo:  87
+Start :B-n57-k9.vrp
+Processando...
+Finalizado B-n57-k9.vrp
+Rotas:  [0, 4, 30, 49, 35, 48, 38, 12]  Custo:  144
+Rotas:  [0, 42, 19, 39, 26, 23, 2, 7]  Custo:  228
+Rotas:  [0, 5, 47, 36, 21, 41, 29, 53]  Custo:  116
+Rotas:  [0, 43, 54, 52, 24, 45]  Custo:  198
+Rotas:  [0, 20, 16, 13, 44, 34, 14]  Custo:  214
+Rotas:  [0, 33, 11, 37, 25, 51, 15, 8]  Custo:  249
+Rotas:  [0, 32, 40, 3, 50, 17, 10, 46]  Custo:  132
+Rotas:  [0, 6, 22, 56]  Custo:  107
+Rotas:  [0, 31, 55, 9, 28, 18, 27, 1]  Custo:  215
+Start :A-n36-k5.vrp
+Processando...
+Finalizado A-n36-k5.vrp
+Rotas:  [0, 10, 7, 26]  Custo:  39
+Rotas:  [0, 15, 8, 35, 2, 23, 34, 14, 28]  Custo:  205
+Rotas:  [0, 9, 6, 3, 4, 19, 31, 12]  Custo:  226
+Rotas:  [0, 21, 18, 33, 29, 30, 17, 13, 32, 22, 1]  Custo:  193
+Rotas:  [0, 20, 5, 25, 27, 24, 11, 16]  Custo:  136
+Start :A-n54-k7.vrp
+Processando...
+Finalizado A-n54-k7.vrp
+Rotas:  [0, 35, 15, 10, 17, 1, 36, 49, 20, 23]  Custo:  135
+Rotas:  [0, 11, 19, 8, 31, 40, 48, 37, 32]  Custo:  228
+Rotas:  [0, 44, 53, 3, 22, 13]  Custo:  190
+Rotas:  [0, 52, 34, 41, 46, 42, 24, 51, 47, 25, 30]  Custo:  171
+Rotas:  [0, 18, 5, 50, 39, 7, 28, 4, 43]  Custo:  96
+Rotas:  [0, 38, 9, 33, 21, 45, 26, 29]  Custo:  200
+Rotas:  [0, 14, 2, 12, 27, 6, 16]  Custo:  147
+Start :A-n80-k10.vrp
+Processando...
+Finalizado A-n80-k10.vrp
+Rotas:  [0, 74, 17, 31, 60, 39, 3]  Custo:  137
+Rotas:  [0, 71, 14, 48, 18, 79, 28, 52]  Custo:  191
+Rotas:  [0, 51, 77, 64, 33, 15, 55, 9, 54, 72, 76, 58, 38]  Custo:  219
+Rotas:  [0, 67, 66, 70, 50, 45, 22, 4, 32]  Custo:  193
+Rotas:  [0, 10, 63, 24, 6, 23, 44, 12]  Custo:  167
+Rotas:  [0, 62, 11, 34, 2, 37, 8, 30, 5]  Custo:  201
+Rotas:  [0, 27, 20, 75, 19, 26, 35, 65, 69, 56, 47, 41, 25, 46]  Custo:  274
+Rotas:  [0, 40, 21, 7, 1]  Custo:  86
+Rotas:  [0, 49, 73, 36, 53, 42, 13]  Custo:  92
+Rotas:  [0, 29, 59, 57, 61, 16, 43, 68, 78]  Custo:  224
+Start :A-n38-k5.vrp
+Processando...
+Finalizado A-n38-k5.vrp
+Rotas:  [0, 9, 17, 36, 13, 15, 2, 14, 24]  Custo:  130
+Rotas:  [0, 20, 37, 31, 28, 34, 19, 18]  Custo:  147
+Rotas:  [0, 8, 33, 35, 23, 30, 10, 21]  Custo:  139
+Rotas:  [0, 7, 5, 11, 27, 22, 32]  Custo:  126
+Rotas:  [0, 29, 6, 25, 16, 4, 1, 3, 12, 26]  Custo:  188
+Start :A-n55-k9.vrp
+Processando...
+Finalizado A-n55-k9.vrp
+Rotas:  [0, 23, 52, 24, 44, 50, 48, 18]  Custo:  145
+Rotas:  [0, 28, 54, 13, 27, 19, 22, 30]  Custo:  126
+Rotas:  [0, 32, 38, 16, 40, 53, 5, 10, 12]  Custo:  135
+Rotas:  [0, 21, 8, 41, 25]  Custo:  65
+Rotas:  [0, 47, 39, 49, 9, 35, 43]  Custo:  176
+Rotas:  [0, 14, 34, 17, 3, 37]  Custo:  69
+Rotas:  [0, 11, 15, 51, 2, 33, 36]  Custo:  134
+Rotas:  [0, 26, 46, 20, 31, 42, 7, 4]  Custo:  97
+Rotas:  [0, 6, 45, 1, 29]  Custo:  127
+Start :A-n69-k9.vrp
+Processando...
+Finalizado A-n69-k9.vrp
+Rotas:  [0, 18, 53, 64, 61, 21, 67, 7]  Custo:  119
+Rotas:  [0, 57, 11, 63, 25, 42, 28]  Custo:  119
+Rotas:  [0, 26, 17, 32, 10, 36, 1, 48, 16, 43]  Custo:  140
+Rotas:  [0, 27, 65, 55, 60, 4, 47, 14, 34]  Custo:  106
+Rotas:  [0, 31, 2, 33, 49, 9, 30, 6, 51, 3, 15, 44, 13]  Custo:  206
+Rotas:  [0, 12, 40, 39, 56, 62]  Custo:  121
+Rotas:  [0, 68, 41, 35, 45, 20, 59, 8, 38, 29]  Custo:  172
+Rotas:  [0, 52, 50, 37, 5, 46, 54]  Custo:  102
+Rotas:  [0, 19, 23, 66, 58, 22, 24]  Custo:  85
+Start :B-n45-k5.vrp
+Processando...
+Finalizado B-n45-k5.vrp
+Rotas:  [0, 20, 35, 38, 31, 3, 24, 10, 17, 30, 23]  Custo:  215
+Rotas:  [0, 36, 18, 44, 14, 27, 34, 7, 9]  Custo:  150
+Rotas:  [0, 1, 37, 32, 15, 2, 13, 28]  Custo:  134
+Rotas:  [0, 4, 16, 19, 33, 26, 25, 11, 29, 43]  Custo:  104
+Rotas:  [0, 39, 5, 41, 22, 8, 21, 12, 6, 40, 42]  Custo:  148
+Start :B-n52-k7.vrp
+Processando...
+Finalizado B-n52-k7.vrp
+Rotas:  [0, 23, 12, 50, 49, 15, 19, 34, 32, 38, 48, 2]  Custo:  165
+Rotas:  [0, 36, 1, 18, 30, 20, 42, 40]  Custo:  63
+Rotas:  [0, 35, 33, 43, 7, 51, 47]  Custo:  85
+Rotas:  [0, 37, 29, 27, 8, 5, 10, 44]  Custo:  52
+Rotas:  [0, 16, 9, 13, 46, 26, 17, 22]  Custo:  140
+Rotas:  [0, 4, 45, 14, 39, 24, 31, 3, 28, 11, 21]  Custo:  214
+Rotas:  [0, 25, 6, 41]  Custo:  28
+Start :B-n66-k9.vrp
+Processando...
+Finalizado B-n66-k9.vrp
+Rotas:  [0, 52, 20, 53, 54, 18, 23]  Custo:  49
+Rotas:  [0, 41, 17, 55, 11, 57, 38, 35, 19]  Custo:  110
+Rotas:  [0, 27, 9, 49, 12, 24]  Custo:  146
+Rotas:  [0, 45, 31, 13, 56, 22, 43, 34, 51]  Custo:  115
+Rotas:  [0, 42, 33, 65, 8, 40, 58, 32]  Custo:  168
+Rotas:  [0, 5, 4, 60, 15, 3, 29, 39, 14, 21, 36]  Custo:  270
+Rotas:  [0, 28, 16, 62, 25, 48, 37, 61]  Custo:  147
+Rotas:  [0, 6, 2, 10, 26, 46, 63, 30]  Custo:  162
+Rotas:  [0, 50, 47, 59, 64, 44, 7, 1]  Custo:  154
+Start :A-n39-k5.vrp
+Processando...
+Finalizado A-n39-k5.vrp
+Rotas:  [0, 14, 19, 25, 33, 12, 18, 4]  Custo:  94
+Rotas:  [0, 2, 22, 3, 7, 16, 32, 10]  Custo:  195
+Rotas:  [0, 8, 11, 26, 34, 37, 35, 24, 17]  Custo:  212
+Rotas:  [0, 6, 36, 27, 28, 13, 30, 21]  Custo:  183
+Rotas:  [0, 9, 38, 15, 5, 29, 20, 23, 1, 31]  Custo:  138
+Start :A-n48-k7.vrp
+Processando...
+Finalizado A-n48-k7.vrp
+Rotas:  [0, 14, 17, 47, 10, 2, 41]  Custo:  139
+Rotas:  [0, 37, 3, 20, 26, 39, 8, 7, 40]  Custo:  206
+Rotas:  [0, 44, 35, 18]  Custo:  39
+Rotas:  [0, 45, 27, 15, 42, 11, 4, 24, 9, 34]  Custo:  205
+Rotas:  [0, 12, 5, 1, 31, 43, 23]  Custo:  109
+Rotas:  [0, 16, 33, 46, 13, 30, 21, 29, 28]  Custo:  202
+Rotas:  [0, 6, 22, 25, 19, 38, 36, 32]  Custo:  173
+Start :A-n65-k9.vrp
+Processando...
+Finalizado A-n65-k9.vrp
+Rotas:  [0, 46, 64, 6, 26, 31, 34, 47]  Custo:  79
+Rotas:  [0, 17, 51, 39, 7, 63, 11, 54, 48, 57]  Custo:  120
+Rotas:  [0, 49, 4, 3, 36, 35, 37, 30]  Custo:  120
+Rotas:  [0, 5, 53, 25, 21, 55, 29]  Custo:  119
+Rotas:  [0, 62, 28, 23, 33, 1, 12, 13]  Custo:  127
+Rotas:  [0, 43, 27, 14, 9, 22, 15]  Custo:  115
+Rotas:  [0, 18, 19, 24, 52, 8, 10, 44]  Custo:  154
+Rotas:  [0, 60, 50, 16, 41, 2, 38, 42, 61, 45]  Custo:  181
+Rotas:  [0, 32, 20, 58, 40, 59, 56]  Custo:  164
+Start :B-n63-k10.vrp
+Processando...
+Finalizado B-n63-k10.vrp
+Rotas:  [0, 28, 29]  Custo:  28
+Rotas:  [0, 48, 32, 13, 55, 5, 60]  Custo:  40
+Rotas:  [0, 30, 8, 46, 59, 56, 49, 31]  Custo:  133
+Rotas:  [0, 1, 27, 36, 20, 45]  Custo:  196
+Rotas:  [0, 61, 14, 58, 24, 43, 17, 11, 57]  Custo:  216
+Rotas:  [0, 18, 50, 7, 23, 53, 38, 10, 37]  Custo:  239
+Rotas:  [0, 39, 21, 51, 19, 52, 34]  Custo:  165
+Rotas:  [0, 4, 3, 40, 16, 44]  Custo:  120
+Rotas:  [0, 25, 33, 26, 35, 6, 12, 54, 41, 2, 62]  Custo:  218
+Rotas:  [0, 15, 47, 9, 22, 42]  Custo:  152
+Start :A-n44-k6.vrp
+Processando...
+Finalizado A-n44-k6.vrp
+Rotas:  [0, 16, 20, 18, 35, 1, 43, 29]  Custo:  250
+Rotas:  [0, 25, 40, 23, 30, 12]  Custo:  134
+Rotas:  [0, 39, 26, 10, 11, 37, 42, 32, 21, 5, 15]  Custo:  206
+Rotas:  [0, 31, 4, 34, 17, 3, 6]  Custo:  89
+Rotas:  [0, 7, 28, 27, 24, 33, 19, 8]  Custo:  126
+Rotas:  [0, 22, 36, 9, 38, 13, 14, 41, 2]  Custo:  143
+Start :A-n61-k9.vrp
+Processando...
+Finalizado A-n61-k9.vrp
+Rotas:  [0, 58, 27, 29, 36, 21, 56, 47, 35]  Custo:  161
+Rotas:  [0, 20, 6, 54, 46, 5, 2, 24]  Custo:  159
+Rotas:  [0, 12, 22, 4, 26, 43, 32, 42, 33]  Custo:  119
+Rotas:  [0, 7, 23, 55, 50, 13, 9]  Custo:  73
+Rotas:  [0, 17, 57, 52, 31, 11, 60, 28, 39]  Custo:  93
+Rotas:  [0, 44, 1, 16, 18, 48, 34, 51]  Custo:  116
+Rotas:  [0, 25, 40, 49, 10, 59, 45, 37, 30]  Custo:  154
+Rotas:  [0, 3, 38, 15]  Custo:  86
+Rotas:  [0, 41, 8, 53, 19, 14]  Custo:  109
+Start :B-n31-k5.vrp
+Processando...
+Finalizado B-n31-k5.vrp
+Rotas:  [0, 29, 4, 5, 25, 18, 16, 21]  Custo:  112
+Rotas:  [0, 26, 28, 12, 8, 23, 30]  Custo:  107
+Rotas:  [0, 14, 15, 11, 24, 19, 1, 3]  Custo:  154
+Rotas:  [0, 22, 9, 6, 17, 13, 7]  Custo:  110
+Rotas:  [0, 20, 27, 10, 2]  Custo:  189
+Start :B-n34-k5.vrp
+Processando...
+Finalizado B-n34-k5.vrp
+Rotas:  [0, 8, 23, 10, 20, 4, 21, 7, 2]  Custo:  157
+Rotas:  [0, 5, 6, 25, 17, 31, 28, 13, 15]  Custo:  111
+Rotas:  [0, 11, 30, 22, 33, 32]  Custo:  212
+Rotas:  [0, 1, 19, 18, 24, 29, 27, 3, 26, 12]  Custo:  169
+Rotas:  [0, 16, 9, 14]  Custo:  139
+Start :B-n39-k5.vrp
+Processando...
+Finalizado B-n39-k5.vrp
+Rotas:  [0, 9, 34, 19, 20, 6, 18, 13, 10]  Custo:  76
+Rotas:  [0, 29, 7, 14, 8]  Custo:  56
+Rotas:  [0, 3, 28, 17, 35, 4, 36, 31]  Custo:  59
+Rotas:  [0, 27, 38, 32, 25, 12, 11, 15, 5]  Custo:  162
+Rotas:  [0, 2, 33, 24, 21, 37, 23, 30, 16, 22, 26, 1]  Custo:  196
+Start :B-n44-k7.vrp
+Processando...
+Finalizado B-n44-k7.vrp
+Rotas:  [0, 15, 33, 43, 31, 27, 35, 20]  Custo:  135
+Rotas:  [0, 32, 11, 23, 10, 18]  Custo:  167
+Rotas:  [0, 4, 8, 30, 42, 22, 38]  Custo:  171
+Rotas:  [0, 16, 29, 7]  Custo:  32
+Rotas:  [0, 19, 13, 41, 37, 34, 21, 6]  Custo:  74
+Rotas:  [0, 40, 1, 12, 3, 28, 25]  Custo:  118
+Rotas:  [0, 5, 17, 2, 36, 14, 39, 24, 26, 9]  Custo:  212
+Start :B-n56-k7.vrp
+Processando...
+Finalizado B-n56-k7.vrp
+Rotas:  [0, 21, 26, 4, 39, 47, 42, 41]  Custo:  64
+Rotas:  [0, 43, 23, 22, 50, 38, 9, 12, 5, 40]  Custo:  188
+Rotas:  [0, 27, 35, 16, 52, 1]  Custo:  27
+Rotas:  [0, 45, 29, 37, 7, 15, 24, 6, 53]  Custo:  45
+Rotas:  [0, 3, 13, 49, 32, 36, 48]  Custo:  41
+Rotas:  [0, 46, 8, 28, 14, 51, 44, 17, 10, 18]  Custo:  140
+Rotas:  [0, 25, 19, 2, 34, 54, 30, 31, 20, 55, 11, 33]  Custo:  202
+Start :B-n78-k10.vrp
+Processando...
+Finalizado B-n78-k10.vrp
+Rotas:  [0, 2, 27, 63, 5, 49]  Custo:  61
+Rotas:  [0, 77, 23, 44, 26, 11, 64, 40]  Custo:  95
+Rotas:  [0, 28, 74, 48, 39, 61, 50]  Custo:  159
+Rotas:  [0, 45, 46, 34, 12, 15, 71, 22]  Custo:  115
+Rotas:  [0, 53, 68, 10, 25, 18, 16, 42]  Custo:  133
+Rotas:  [0, 75, 57, 29, 70, 37, 30, 65]  Custo:  85
+Rotas:  [0, 47, 7, 3, 20, 54, 62, 6, 60, 66]  Custo:  205
+Rotas:  [0, 9, 19, 4, 13, 33, 55, 35, 59, 36, 14, 41]  Custo:  221
+Rotas:  [0, 1, 24, 52, 21, 43, 67, 69, 72, 17]  Custo:  27
+Rotas:  [0, 58, 38, 56, 8, 51, 31, 73, 76, 32]  Custo:  128
+Start :A-n39-k6.vrp
+Processando...
+Finalizado A-n39-k6.vrp
+Rotas:  [0, 21, 18, 22, 34, 27, 16, 10, 32]  Custo:  209
+Rotas:  [0, 24, 29, 28, 9, 5, 26]  Custo:  98
+Rotas:  [0, 13, 15]  Custo:  26
+Rotas:  [0, 14, 25, 35, 31, 37, 38, 12, 3]  Custo:  203
+Rotas:  [0, 20, 7, 8, 4, 19, 33, 2, 30]  Custo:  177
+Rotas:  [0, 6, 1, 23, 17, 36, 11]  Custo:  120
+Start :A-n53-k7.vrp
+Processando...
+Finalizado A-n53-k7.vrp
+Rotas:  [0, 48, 42, 23, 19, 15, 32, 16, 12, 7]  Custo:  208
+Rotas:  [0, 1, 30, 37, 2, 36, 50, 43, 45, 22, 28, 4]  Custo:  173
+Rotas:  [0, 31, 38, 18, 40, 26, 10, 49, 29, 44]  Custo:  157
+Rotas:  [0, 20, 6, 33, 3, 5]  Custo:  133
+Rotas:  [0, 47, 9, 17, 41, 11, 24]  Custo:  121
+Rotas:  [0, 25, 21, 34, 52, 13, 14, 39]  Custo:  139
+Rotas:  [0, 27, 35, 8, 46, 51]  Custo:  86
+Start :A-n64-k9.vrp
+Processando...
+Finalizado A-n64-k9.vrp
+Rotas:  [0, 11, 57, 27, 14, 30, 3]  Custo:  144
+Rotas:  [0, 17, 1, 35, 26, 21, 7, 40, 36, 39, 44, 49, 55]  Custo:  253
+Rotas:  [0, 54, 58, 2, 63, 47, 46, 8, 16, 60, 10]  Custo:  234
+Rotas:  [0, 20, 51, 19, 34, 9, 42]  Custo:  125
+Rotas:  [0, 23, 37, 59, 31, 50, 5, 4]  Custo:  184
+Rotas:  [0, 38, 43, 28, 12, 22, 18]  Custo:  164
+Rotas:  [0, 48, 62, 53, 15]  Custo:  106
+Rotas:  [0, 32, 24, 61, 13, 52, 56, 41]  Custo:  136
+Rotas:  [0, 33, 45, 29, 25, 6]  Custo:  74
+Start :B-n35-k5.vrp
+Processando...
+Finalizado B-n35-k5.vrp
+Rotas:  [0, 8, 31, 25, 21]  Custo:  131
+Rotas:  [0, 6, 33, 3, 18, 26, 1, 23, 9, 7, 20]  Custo:  241
+Rotas:  [0, 22, 14, 4, 28, 24, 27, 34]  Custo:  247
+Rotas:  [0, 15, 30, 5, 11, 19, 2, 32, 13]  Custo:  226
+Rotas:  [0, 12, 16, 10, 29, 17]  Custo:  110
+Start :B-n41-k6.vrp
+Processando...
+Finalizado B-n41-k6.vrp
+Rotas:  [0, 24, 35, 2, 3, 18, 21, 37, 9]  Custo:  96
+Rotas:  [0, 4, 39, 38, 27, 26, 19]  Custo:  53
+Rotas:  [0, 7, 16, 20, 40, 10, 23]  Custo:  169
+Rotas:  [0, 28, 11, 34, 33, 6, 25]  Custo:  187
+Rotas:  [0, 1, 29, 14, 17, 32, 12, 36, 30]  Custo:  177
+Rotas:  [0, 5, 15, 31, 22, 13, 8]  Custo:  147
+Start :B-n51-k7.vrp
+Processando...
+Finalizado B-n51-k7.vrp
+Rotas:  [0, 21, 44, 20, 1, 9, 49, 15, 50]  Custo:  135
+Rotas:  [0, 40, 36, 5, 35, 3, 19, 48, 33]  Custo:  215
+Rotas:  [0, 18, 39, 29, 13]  Custo:  103
+Rotas:  [0, 4, 42, 14, 7, 28, 26, 43]  Custo:  123
+Rotas:  [0, 23, 45, 47, 30, 24, 22, 46, 25]  Custo:  141
+Rotas:  [0, 6, 11, 16, 2, 38, 34, 10, 17]  Custo:  163
+Rotas:  [0, 8, 12, 37, 32, 31, 27, 41]  Custo:  152
+Start :B-n68-k9.vrp
+Processando...
+Finalizado B-n68-k9.vrp
+Rotas:  [0, 19, 38, 53, 40, 50]  Custo:  56
+Rotas:  [0, 5, 62, 14, 54, 16, 44, 34, 59, 30, 21, 15]  Custo:  184
+Rotas:  [0, 63, 25, 3, 11, 23, 39, 55]  Custo:  62
+Rotas:  [0, 65, 43, 66, 13, 46, 7]  Custo:  123
+Rotas:  [0, 42, 28, 18, 24, 10, 58, 6, 32, 36, 67]  Custo:  192
+Rotas:  [0, 64, 27, 47, 35, 60, 4, 1]  Custo:  96
+Rotas:  [0, 12, 45, 48, 9, 26, 57, 52, 56, 33]  Custo:  181
+Rotas:  [0, 29, 8, 37, 41, 2, 22, 51, 61]  Custo:  216
+Rotas:  [0, 17, 49, 20, 31]  Custo:  172
+Start :A-n37-k6.vrp
+Processando...
+Finalizado A-n37-k6.vrp
+Rotas:  [0, 14, 6, 36, 29, 24]  Custo:  97
+Rotas:  [0, 7, 25, 35, 16]  Custo:  104
+Rotas:  [0, 17, 34, 1, 3, 5, 8, 20]  Custo:  167
+Rotas:  [0, 13, 30, 15, 32, 27]  Custo:  172
+Rotas:  [0, 4, 10, 11, 12, 22, 23, 28, 2, 33]  Custo:  250
+Rotas:  [0, 26, 21, 9, 19, 31, 18]  Custo:  159
+Start :A-n60-k9.vrp
+Processando...
+Finalizado A-n60-k9.vrp
+Rotas:  [0, 7, 29, 13, 8, 15, 55, 35]  Custo:  129
+Rotas:  [0, 50, 43, 56, 12, 51, 9, 32]  Custo:  230
+Rotas:  [0, 4, 21, 53, 30, 49, 44, 28, 6]  Custo:  180
+Rotas:  [0, 16, 20, 3, 11, 40, 46, 25]  Custo:  84
+Rotas:  [0, 14, 47, 23, 58, 24, 34]  Custo:  112
+Rotas:  [0, 48, 22, 54, 10, 36, 31]  Custo:  191
+Rotas:  [0, 18, 52, 59, 38, 33, 41]  Custo:  80
+Rotas:  [0, 19, 27, 57, 37, 17, 26, 39]  Custo:  162
+Rotas:  [0, 42, 45, 5, 1, 2]  Custo:  188
+Start :B-n38-k6.vrp
+Processando...
+Finalizado B-n38-k6.vrp
+Rotas:  [0, 30, 2, 35, 37, 13, 3, 28, 21]  Custo:  217
+Rotas:  [0, 11, 32, 22, 9, 19, 6, 31]  Custo:  84
+Rotas:  [0, 26, 16]  Custo:  46
+Rotas:  [0, 25, 7, 12, 24, 29, 34, 8, 17, 36]  Custo:  166
+Rotas:  [0, 27, 5, 4, 33, 18, 23]  Custo:  176
+Rotas:  [0, 14, 15, 1, 10, 20]  Custo:  116
+Start :B-n50-k8.vrp
+Processando...
+Finalizado B-n50-k8.vrp
+Rotas:  [0, 19, 29, 28, 32, 1]  Custo:  244
+Rotas:  [0, 34, 48, 7, 40, 2]  Custo:  72
+Rotas:  [0, 20, 11, 24, 47, 26, 18, 4, 25]  Custo:  205
+Rotas:  [0, 22, 23, 41, 45, 39, 35]  Custo:  139
+Rotas:  [0, 15, 8, 17, 42, 21, 10]  Custo:  234
+Rotas:  [0, 3, 13, 38, 46, 14, 31]  Custo:  114
+Rotas:  [0, 44, 16, 5]  Custo:  206
+Rotas:  [0, 6, 30, 36, 43, 49, 9, 33, 12, 27, 37]  Custo:  100
+Start :B-n67-k10.vrp
+Processando...
+Finalizado B-n67-k10.vrp
+Rotas:  [0, 33, 47, 2, 26, 18, 31]  Custo:  62
+Rotas:  [0, 12, 45, 52, 22, 54, 55, 15, 56, 58]  Custo:  71
+Rotas:  [0, 13, 28, 5]  Custo:  33
+Rotas:  [0, 9, 48, 21, 25, 63]  Custo:  51
+Rotas:  [0, 17, 38, 29, 59, 10, 27, 41, 16]  Custo:  78
+Rotas:  [0, 66, 51, 8, 23, 37, 65, 32]  Custo:  107
+Rotas:  [0, 14, 50, 19, 20, 7, 24, 43]  Custo:  118
+Rotas:  [0, 46, 4, 39, 42, 44, 40, 53]  Custo:  124
+Rotas:  [0, 64, 34, 6, 36, 1, 49, 35, 11]  Custo:  158
+Rotas:  [0, 62, 61, 30, 57, 3, 60]  Custo:  237
+Resultados em analise/ab_10sementes_aco_ts/ACO_TS_seed_6.csv

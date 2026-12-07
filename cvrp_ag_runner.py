@@ -1,10 +1,4 @@
-from past.builtins import raw_input
-
-from cvrp_ag_info import CVRPInfo
-from cvrp_ag_advancedga import CVRPAdvancedGA
-import os
 import time
-import signal
 
 
 class CVRPRunnerAg(object):
@@ -14,20 +8,21 @@ class CVRPRunnerAg(object):
         self.print_cycle = 10
         self.num_iter = iterations
         self.iter = 0
+        self.best = None
 
     def run(self):
-        aux=None
+        """Run `num_iter` GA generations; return the best solution found (None if none was produced)."""
         self.start_time = time.time()
         while self.iter < self.num_iter:
             try:
-                best = self.algorithm.step()
-                self.best = best
-                aux = self.best
-                # aux = best
-            except Exception as e:
+                self.best = self.algorithm.step()
+            except (ValueError, IndexError) as e:
+                # GA operators can fail on degenerate routes; keep the best solution found so far
+                print(f"AG interrompido na geração {self.iter}: {e!r}")
                 break
-        if self.algorithm and self.algorithm.best_solution:
-            print(self.algorithm.best_solution.cost)
-        if aux is None:
-            print(aux)
-        return aux
+            self.iter += 1
+        if self.best is None:
+            self.best = self.algorithm.best_solution
+        if self.best is not None:
+            print(f"AG custo: {self.best.cost:.1f} em {self.iter} gerações")
+        return self.best
