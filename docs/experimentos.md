@@ -16,7 +16,7 @@ ambiente, comandos, rodadas, validação e problemas encontrados.
 | Loggi (DIMACS 2021) | 6 | melhor conhecido (`.sol`) | 0/6, gap médio **0,63%** | `..._20261202233119_Loggi.csv`, `..._20261203032248_Loggi_sementes.csv` |
 
 A melhor rota de cada instância está em `arq_sol/` (gráficos em `images/pt` e `images/in`; animação
-em `web/`). Comparação com a literatura e referências completas: ADR 0004, seção "Comparação com a
+em `index.html`, na raiz). Comparação com a literatura e referências completas: ADR 0004, seção "Comparação com a
 literatura".
 
 ## 2. Ambiente
@@ -140,5 +140,5 @@ avisa); o ótimo declarado (1312 e 1153) coincide com Uchoa et al. (2017) e noss
 conda activate cvrp-env
 # comandos da seção 4 (ajuste --seed e --file); depois:
 python main_plot.py --dataset Vrp-Set-D --filter Loggi     # gráficos PNG
-python web/export_data.py && open web/index.html            # animação das rotas
+python web/export_data.py && open index.html            # animação das rotas
 ```

@@ -1,4 +1,4 @@
-"""Export instances and routes to web/data.js for the route viewer (web/index.html).
+"""Export instances and routes to data.js (project root) for the route viewer (index.html).
 
 For each instance it writes coordinates, demands, capacity, the known best cost (.sol) and up to two
 solutions: ours (arq_sol/<file>.result) and the reference one (.sol). Costs and route lengths are
@@ -80,10 +80,10 @@ def export_instance(vrp: Path) -> dict | None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Gera web/data.js para o visualizador de rotas")
+    parser = argparse.ArgumentParser(description="Gera data.js (raiz) para o visualizador de rotas")
     parser.add_argument("--dataset", nargs="+", default=DEFAULT_DATASETS, help="Pastas de instâncias")
     parser.add_argument("--filter", default=None, help="Só instâncias cujo nome contém este texto")
-    parser.add_argument("--output", default=str(ROOT / "web" / "data.js"), help="Arquivo de saída")
+    parser.add_argument("--output", default=str(ROOT / "data.js"), help="Arquivo de saída")
     args = parser.parse_args()
 
     instances = []
