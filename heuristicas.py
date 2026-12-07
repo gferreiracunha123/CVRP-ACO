@@ -4,6 +4,7 @@ from copy import deepcopy
 
 import numpy as np
 
+import ls_kernels
 import tsp
 from cvrp import CVRP
 
@@ -27,6 +28,7 @@ class Heuristicas:
         # The vectorized 3-opt assumes a symmetric matrix (true for EUC_2D instances)
         self._sym = bool(np.array_equal(cvrp.c, cvrp.c.T))
         self._ls = None  # granular-neighborhood state of the running VND (see _ls_state)
+        self._c_np = np.ascontiguousarray(cvrp.c, dtype=np.int64)  # for the numba kernels
 
     def _rlen(self, r):
         """Closed length of one route (depot return included), in scaled cost units."""
@@ -44,7 +46,7 @@ class Heuristicas:
 
     def intra_route(self, route, cost=0):
         c = self.cvrp.cl
-        cmat = self.cvrp.c
+        cmat = self._c_np
         chg = False
         done = self._intra_done
         if len(done) > 200000:
@@ -56,16 +58,12 @@ class Heuristicas:
             key = tuple(r)
             if key in done:
                 continue
-            route_changed = False
-            imp = True
-            while imp:
-                imp = tsp.two_opt(r, c)
-                if not imp:
-                    imp = tsp.three_opt_np(r, cmat) if self._sym else None
-                    if imp is None:
-                        imp = tsp.three_opt(r, c)
-                if imp:
-                    chg = route_changed = True
+            # numba port of the 2-opt/3-opt loop (exact, see ls_kernels and ADR 0005)
+            arr = np.array(r, dtype=np.int64)
+            route_changed = ls_kernels.intra_opt(arr, cmat)
+            if route_changed:
+                r[:] = arr.tolist()
+                chg = True
             if route_changed:
                 self._touch(st, idx)
             done.add(tuple(r))

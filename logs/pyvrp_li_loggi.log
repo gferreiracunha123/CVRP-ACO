@@ -1,0 +1,36 @@
+/opt/miniconda3/envs/cvrp-env/lib/python3.11/site-packages/pyvrp/PenaltyManager.py:228: PenaltyBoundWarning: 
+            A penalty parameter has reached its maximum value. This means PyVRP
+            struggles to find a feasible solution for this instance, either
+            because the instance has no feasible solution, or it is hard to
+            find one - possibly due to large data scaling differences. Check
+            the instance carefully to determine if a feasible solution exists,
+            or consider increasing PenaltyParams.max_penalty.
+            
+  warn(msg, PenaltyBoundWarning)
+/opt/miniconda3/envs/cvrp-env/lib/python3.11/site-packages/pyvrp/PenaltyManager.py:228: PenaltyBoundWarning: 
+            A penalty parameter has reached its maximum value. This means PyVRP
+            struggles to find a feasible solution for this instance, either
+            because the instance has no feasible solution, or it is hard to
+            find one - possibly due to large data scaling differences. Check
+            the instance carefully to determine if a feasible solution exists,
+            or consider increasing PenaltyParams.max_penalty.
+            
+  warn(msg, PenaltyBoundWarning)
+[PyVRP] Loggi-n401-k23.vrp seed 1: 337964 (23 routes, gap 0.31%)
+[PyVRP] Loggi-n501-k24.vrp seed 1: 177795 (24 routes, gap 0.35%)
+[PyVRP] 1-Li_21.vrp seed 1: 16212.85 (10 routes, gap 0.0%)
+[PyVRP] 2-Li_22.vrp seed 1: 14598.655 (15 routes, gap 0.69%)
+[PyVRP] Loggi-n601-k42.vrp seed 1: 347505 (42 routes, gap 0.13%)
+[PyVRP] Loggi-n601-k19.vrp seed 1: 113516 (19 routes, gap 0.32%)
+[PyVRP] 4-Li_23.vrp seed 1: 18801.15 (10 routes, gap 0.0%)
+[PyVRP] Loggi-n901-k42.vrp seed 1: 247742 (42 routes, gap 0.59%)
+[PyVRP] Loggi-n1001-k31.vrp seed 1: 287186 (31 routes, gap 1.0%)
+[PyVRP] 5-Li_24.vrp seed 1: 21389.45 (10 routes, gap 0.0%)
+[PyVRP] Li_25.vrp seed 1: 16773.06 (19 routes, gap 0.64%)
+[PyVRP] Li_26.vrp seed 1: 23977.75 (10 routes, gap 0.0%)
+[PyVRP] Li_27.vrp seed 1: 17358.475 (20 routes, gap 0.22%)
+[PyVRP] Li_28.vrp seed 1: 26566.05 (10 routes, gap 0.0%)
+[PyVRP] Li_29.vrp seed 1: 29154.35 (10 routes, gap 0.0%)
+[PyVRP] Li_30.vrp seed 1: 31742.65 (10 routes, gap 0.0%)
+[PyVRP] Li_31.vrp seed 1: 34330.95 (10 routes, gap 0.0%)
+[PyVRP] Li_32.vrp seed 1: 37159.417 (11 routes, gap 0.0%)

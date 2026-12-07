@@ -11,7 +11,9 @@ heuristicas.Heuristicas. Distances are assumed symmetric (EUC_2D instances).
 """
 import random
 
-import tsp
+import numpy as np
+
+import ls_kernels
 
 EPS = 1e-6
 
@@ -42,6 +44,10 @@ class PenalizedSearch:
         self.rng = rng
         self._hist_q = []
         self._hist_l = []
+        # numpy views for the numba kernels (ls_kernels)
+        self._c_np = np.ascontiguousarray(cv.c, dtype=np.int64)
+        self._d_np = np.asarray(self.d, dtype=np.int64)
+        self._nb_np = np.ascontiguousarray(cv.neighbors(k), dtype=np.int64)
 
     # ------------------------------------------------------------------ penalties
 
@@ -79,196 +85,71 @@ class PenalizedSearch:
 
     def run(self, routes, scale: float = 1.0):
         """Penalized local search to a local optimum (relocate, swap, 2-opt* on neighbor lists, then
-        intra-route 2-opt/3-opt). Returns (routes, feasible); the input is not modified."""
-        c, d, q, L, nb, n = self.c, self.d, self.q, self.L, self.nb, self.n
+        intra-route 2-opt/3-opt). Returns (routes, feasible); the input is not modified.
+
+        The inter-route passes and the intra-route moves run in numba kernels (ls_kernels) that are
+        exact ports of the previous pure-Python loops; the customer order is still shuffled here, with
+        the same random source, so the search trajectory is unchanged (ADR 0005)."""
+        q, L, n = self.q, self.L, self.n
         pq, pl = self.pq * scale, self.pl * scale
-        cmat = self.cv.c
-        sym = self.h._sym
+        has_l = L is not None
+        lim = L if has_l else 0
+        c, d, nb = self._c_np, self._d_np, self._nb_np
         done = self.h._intra_done
+        k = ls_kernels
 
-        def pen(ld, ln):
-            p = 0.0
-            if ld > q:
-                p += pq * (ld - q)
-            if L is not None and ln > L:
-                p += pl * (ln - L)
-            return p
-
-        routes = [list(r) for r in routes if len(r) > 1]
-        routes.append([0])  # an empty route, target of "relocate to a new route"
-        where_r = [0] * n
-        where_i = [0] * n
-        load, pref, plen, rpen, stamp = [], [], [], [], []
-
-        def refresh(a):
-            r = routes[a]
-            acc_l, acc_d = 0, 0
-            pl_, pd_ = [0], [0]
-            for idx in range(1, len(r)):
-                v = r[idx]
-                acc_l += c[r[idx - 1]][v]
-                acc_d += d[v]
-                pl_.append(acc_l)
-                pd_.append(acc_d)
-                where_r[v] = a
-                where_i[v] = idx
-            pl_.append(acc_l + c[r[-1]][0])
-            plen[a], pref[a], load[a] = pl_, pd_, acc_d
-            rpen[a] = pen(acc_d, pl_[-1])
-
-        for a in range(len(routes)):
-            load.append(0)
-            pref.append(None)
-            plen.append(None)
-            rpen.append(0.0)
-            stamp.append(0)
-            refresh(a)
-
-        clock = 0
-        tested = [-1] * n
+        init = [r for r in routes if len(r) > 1]
+        nr0 = len(init) + 1  # plus an empty route, target of "relocate to a new route"
+        max_routes = max(nr0, n) + 1
+        width = n + 2
+        R = np.empty((max_routes, width), dtype=np.int64)
+        lens = np.zeros(max_routes, dtype=np.int64)
+        for a, r in enumerate(init):
+            R[a, :len(r)] = r
+            lens[a] = len(r)
+        R[nr0 - 1, 0] = 0
+        lens[nr0 - 1] = 1
+        where_r = np.zeros(n, dtype=np.int64)
+        where_i = np.zeros(n, dtype=np.int64)
+        load = np.zeros(max_routes, dtype=np.int64)
+        pref = np.zeros((max_routes, width), dtype=np.int64)
+        plen = np.zeros((max_routes, width + 1), dtype=np.int64)
+        rpen = np.zeros(max_routes, dtype=np.float64)
+        stamp = np.zeros(max_routes, dtype=np.int64)
+        state = np.array([0, nr0], dtype=np.int64)  # [clock, number of routes]
+        for a in range(nr0):
+            k.refresh(a, R, lens, where_r, where_i, load, pref, plen, rpen, c, d, q, lim, has_l, pq, pl)
+        tested = np.full(n, -1, dtype=np.int64)
         order = list(range(1, n))
-
-        def touch(*ids):
-            nonlocal clock
-            clock += 1
-            for a in ids:
-                refresh(a)
-                stamp[a] = clock
-
-        def empty_route():
-            for a, r in enumerate(routes):
-                if len(r) == 1:
-                    return a
-            routes.append([0])
-            load.append(0)
-            pref.append([0])
-            plen.append([0, 0])
-            rpen.append(0.0)
-            stamp.append(clock)
-            return len(routes) - 1
 
         while True:
             any_move = True
             while any_move:
-                any_move = False
                 self.rng.shuffle(order)
-                for u in order:
-                    a, i = where_r[u], where_i[u]
-                    ra = routes[a]
-                    la = len(ra)
-                    pu, xu = ra[i - 1], ra[(i + 1) % la]
-                    du = d[u]
-                    pla, pa = plen[a], pref[a]
-                    len_a, ld_a, pen_a = pla[-1], load[a], rpen[a]
-                    rem = c[pu][xu] - c[pu][u] - c[u][xu]
-                    pen_a_rem = pen(ld_a - du, len_a + rem)
-                    t = tested[u]
-                    full = stamp[a] > t
-                    move = None
-                    if full and la > 2:
-                        # relocate u to an empty route
-                        e = empty_route()
-                        ln = c[0][u] + c[u][0]
-                        delta = ln + rem + pen_a_rem + pen(du, ln) - pen_a
-                        if delta < -EPS:
-                            move = ("rel", e, 1)
-                    if move is None:
-                        cu = c[u]
-                        for v in nb[u]:
-                            b = where_r[v]
-                            if b == a or (not full and stamp[b] <= t):
-                                continue
-                            rb = routes[b]
-                            j = where_i[v]
-                            lb = len(rb)
-                            pv, xv = rb[j - 1], rb[(j + 1) % lb]
-                            plb, pb = plen[b], pref[b]
-                            len_b, ld_b = plb[-1], load[b]
-                            base = pen_a + rpen[b]
-                            cv_ = c[v]
-                            # relocate u after v
-                            add = cv_[u] + cu[xv] - cv_[xv]
-                            if rem + add + pen_a_rem + pen(ld_b + du, len_b + add) - base < -EPS:
-                                move = ("rel", b, j + 1)
-                                break
-                            # relocate u before v
-                            add = c[pv][u] + cu[v] - c[pv][v]
-                            if rem + add + pen_a_rem + pen(ld_b + du, len_b + add) - base < -EPS:
-                                move = ("rel", b, j)
-                                break
-                            # swap u and v
-                            dv = d[v]
-                            da = c[pu][v] + cv_[xu] - c[pu][u] - cu[xu]
-                            db = c[pv][u] + cu[xv] - c[pv][v] - cv_[xv]
-                            if (da + db + pen(ld_a - du + dv, len_a + da) +
-                                    pen(ld_b - dv + du, len_b + db) - base < -EPS):
-                                move = ("swap", b, j)
-                                break
-                            # 2-opt* variant 2: edges (u, v) and (next(u), next(v)), tails reversed
-                            ln_a = pla[i] + cu[v] + plb[j]
-                            ln_b = (len_a - pla[i + 1]) + c[xu][xv] + (len_b - plb[j + 1])
-                            ld_na = pa[i] + pb[j]
-                            if (ln_a + ln_b - len_a - len_b + pen(ld_na, ln_a) +
-                                    pen(ld_a + ld_b - ld_na, ln_b) - base < -EPS):
-                                move = ("2opt2", b, j)
-                                break
-                            # 2-opt* variant 1: edges (u, v) and (prev(v), next(u)), tails exchanged
-                            j1 = j - 1
-                            ln_a = pla[i] + cu[v] + (len_b - plb[j1 + 1])
-                            ln_b = plb[j1] + c[pv][xu] + (len_a - pla[i + 1])
-                            ld_na = pa[i] + (ld_b - pb[j1])
-                            if (ln_a + ln_b - len_a - len_b + pen(ld_na, ln_a) +
-                                    pen(ld_a + ld_b - ld_na, ln_b) - base < -EPS):
-                                move = ("2opt1", b, j)
-                                break
-                    if move is None:
-                        tested[u] = clock
-                        continue
-                    kind, b, j = move
-                    rb = routes[b]
-                    if kind == "rel":
-                        del ra[i]
-                        rb.insert(j, u)
-                    elif kind == "swap":
-                        v = rb[j]
-                        ra[i], rb[j] = v, u
-                    elif kind == "2opt2":
-                        na = ra[:i + 1] + rb[j:0:-1]
-                        nb_ = [0] + ra[:i:-1] + rb[j + 1:]
-                        ra[:], rb[:] = na, nb_
-                    else:
-                        j1 = j - 1
-                        na = ra[:i + 1] + rb[j1 + 1:]
-                        nb_ = rb[:j1 + 1] + ra[i + 1:]
-                        ra[:], rb[:] = na, nb_
-                    touch(a, b)
-                    any_move = True
+                any_move = k.penalized_pass(np.array(order, dtype=np.int64), R, lens, where_r, where_i,
+                                            load, pref, plen, rpen, stamp, tested, state,
+                                            c, d, nb, q, lim, has_l, pq, pl, EPS)
 
             # intra-route 2-opt / 3-opt on routes not yet at their local optimum
             changed = []
-            for a, r in enumerate(routes):
-                if len(r) < 4:
+            for a in range(int(state[1])):
+                la = int(lens[a])
+                if la < 4:
                     continue
-                key = tuple(r)
+                row = R[a, :la]
+                key = tuple(row.tolist())
                 if key in done:
                     continue
-                route_changed = False
-                imp = True
-                while imp:
-                    imp = tsp.two_opt(r, c)
-                    if not imp:
-                        imp = tsp.three_opt_np(r, cmat) if sym else None
-                        if imp is None:
-                            imp = tsp.three_opt(r, c)
-                    route_changed = route_changed or imp
-                done.add(tuple(r))
+                route_changed = k.intra_opt(row, c)
+                done.add(tuple(row.tolist()) if route_changed else key)
                 if route_changed:
                     changed.append(a)
             if not changed:
                 break
-            touch(*changed)
+            k.touch(np.array(changed, dtype=np.int64), R, lens, where_r, where_i, load, pref, plen,
+                    rpen, stamp, state, c, d, q, lim, has_l, pq, pl)
 
-        routes = [r for r in routes if len(r) > 1]
+        routes = [R[a, :lens[a]].tolist() for a in range(int(state[1])) if lens[a] > 1]
         return routes, self.is_feasible(routes)
 
     def repair(self, routes):
