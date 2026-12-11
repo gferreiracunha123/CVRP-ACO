@@ -6,7 +6,7 @@ recomputed from the same cost matrix the solver uses (CVRP.c / cost_scale).
 
 Usage (from the project root):
     python web/export_data.py
-    python web/export_data.py --dataset Vrp-Set-D --filter Loggi
+    python web/export_data.py --dataset dataset/Vrp-Set-D --filter Loggi
 """
 import argparse
 import json
@@ -20,8 +20,9 @@ sys.path.insert(0, str(ROOT))
 from cvrp import CVRP  # noqa: E402
 from main import read_routes_file  # noqa: E402
 
-DEFAULT_DATASETS = ["dataset/Vrp-Set-A", "Vrp-Set-B", "Vrp-Set-Li", "Vrp-Set-D"]
-DEFAULT_FILTERS = {"Vrp-Set-D": "Loggi"}  # only the Loggi instances of set D by default
+DEFAULT_DATASETS = ["dataset/Vrp-Set-A", "dataset/Vrp-Set-B", "dataset/Vrp-Set-Li", "dataset/Vrp-Set-D",
+                    "dataset/XL"]
+DEFAULT_FILTERS = {"dataset/Vrp-Set-D": "Loggi"}  # only the Loggi instances of set D by default
 
 
 def read_sol_routes(path: Path) -> list | None:
@@ -88,6 +89,9 @@ def main() -> None:
 
     instances = []
     for folder in args.dataset:
+        if not (ROOT / folder).is_dir():
+            print(f"  aviso: pasta {folder} não encontrada (ignorada)")
+            continue
         text = args.filter if args.filter is not None else DEFAULT_FILTERS.get(folder, "")
         for vrp in sorted((ROOT / folder).glob("*.vrp")):
             if text in vrp.name:

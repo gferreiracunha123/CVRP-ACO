@@ -32,6 +32,7 @@ Efeito em resultados, compatibilidade com CSVs anteriores, trabalho futuro.
 | [0003](0003-ag-memetico-eliminacao-reinicio.md) | AG memético integrado, eliminação de rota e reinício do feromônio | aceita |
 | [0004](0004-busca-penalizada-split-desempenho.md) | Busca penalizada, OX + Split e aceleração exata da busca local | aceita |
 | [0005](0005-numba-busca-local-e-referencia-pyvrp.md) | Kernels numba exatos na busca local e referência PyVRP (HGS) | aceita |
+| [0006](0006-xl-retomada-e-trace.md) | Conjunto XL: retomada a partir de rotas salvas e registro de convergência | aceita |
 
 ## Decisões implícitas identificadas no código (não registradas, [não confirmado] pelo autor)
 
