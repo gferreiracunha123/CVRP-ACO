@@ -3,7 +3,7 @@
 Every kernel reproduces, move by move, the pure-Python code it replaces:
 
 - `intra_opt`: the intra-route loop of `Heuristicas.intra_route` / `PenalizedSearch.run`
-  (`tsp.two_opt` until no improvement, then `tsp.three_opt`, repeated), on an int64 route array.
+  (2-opt until no improvement, then 3-opt, repeated; ports of the former pure-Python tsp.py, removed in ADR 0007), on an int64 route array.
 - `penalized_pass`: one pass of the inter-route phase of `PenalizedSearch.run` over a given
   customer order (relocate, relocate to an empty route, swap, two 2-opt* variants), with the
   routes stored in fixed-size arrays.
@@ -21,7 +21,7 @@ from numba import njit
 
 @njit(cache=True)
 def _two_opt(r, c):
-    """Port of tsp.two_opt on an int64 array (in place). Returns True if the route changed."""
+    """2-opt (port of the former tsp.two_opt) on an int64 array (in place). Returns True if the route changed."""
     n = r.shape[0]
     imp = True
     changed = False
@@ -81,7 +81,7 @@ def _two_opt(r, c):
 
 @njit(cache=True)
 def _three_opt(r, c):
-    """Port of tsp.three_opt on an int64 array (in place). Returns True if the route changed."""
+    """3-opt (port of the former tsp.three_opt) on an int64 array (in place). Returns True if the route changed."""
     n = r.shape[0]
     imp = True
     changed = False

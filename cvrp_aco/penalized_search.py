@@ -13,7 +13,7 @@ import random
 
 import numpy as np
 
-import ls_kernels
+from cvrp_aco import ls_kernels
 
 EPS = 1e-6
 
@@ -33,7 +33,6 @@ class PenalizedSearch:
         self.h, self.cv = h, cv
         self.c, self.d, self.q, self.L, self.n = cv.cl, cv.dl, cv.q, h.L, cv.n
         k = granular or h.granular or min(30, self.n - 1)
-        self.nb = cv.neighbors(k).tolist()
         # Initial weights: one unit of excess load costs as much as the longest edge per unit of the
         # largest demand (HGS); one unit of excess length costs one unit of distance.
         max_dist = float(cv.c.max())

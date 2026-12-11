@@ -8,13 +8,14 @@ read per instance and seed from one of our CSVs (--time_csv), to compare both me
 time. Every solution is checked with CVRP.is_feasible and its cost is recomputed independently.
 
 Usage examples:
-    python pyvrp_baseline.py --dataset Vrp-Set-X --file X-n101-k25 --time_per_customer 2.4 --seeds 1 2
-    python pyvrp_baseline.py --dataset dataset/Vrp-Set-A Vrp-Set-B --time_csv analise/ab_10sementes \
+    python scripts/pyvrp_baseline.py --dataset dataset/Vrp-Set-X --file X-n101-k25 --time_per_customer 2.4 --seeds 1 2
+    python scripts/pyvrp_baseline.py --dataset dataset/Vrp-Set-A dataset/Vrp-Set-B --time_csv analise/ab_10sementes \
         --seeds 1 2 3 --workers 9
 """
 import argparse
 import csv
 import statistics
+import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -22,9 +23,11 @@ from pathlib import Path
 from pyvrp import Model
 from pyvrp.stop import MaxRuntime
 
-from cvrp import CVRP
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
 
-ROOT = Path(__file__).resolve().parent
+from cvrp_aco.cvrp import CVRP  # noqa: E402
+
 HEADER = ["Algoritmo", "Nome", "qnt Veiculos", "custo", "Tempo", "iteracao", "Valor Otimo",
           "Desvio padrão", "Gap (%)", "Otimo atingido", "Semente"]
 

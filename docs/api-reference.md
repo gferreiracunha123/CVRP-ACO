@@ -23,10 +23,6 @@ a linha de comando e as classes Python.
 | `--no_eliminate` | flag | desliga a eliminação de rota |
 | `--no_penalty` | flag | eliminação de rota e AG só com soluções viáveis (sem busca penalizada nem OX + Split) |
 | `--split_rate` | float / 0.5 | probabilidade de o AG usar OX + Split em vez do cruzamento por setor |
-| `--ag_legacy` | flag | solução inicial com o AG antigo (`cvrp_ag_*`; ignora limite de comprimento) |
-| `--num_populations` | int / 5 | populações do AG antigo |
-| `--total_iters` | int / 100 | escala da penalidade do AG antigo |
-| `--ag_generations` | int / 1 | gerações do AG antigo |
 | `--file` | str / `''` | filtro por substring no caminho da instância |
 | `--dataset` | uma ou mais pastas / `dataset` | onde procurar `.vrp` (na pasta e em subpastas imediatas) |
 | `--seed` | int / aleatória | semente (registrada no CSV) |
@@ -41,9 +37,9 @@ a linha de comando e as classes Python.
 
 Saída: um CSV novo em `analise/` por execução, prints no stdout.
 
-## CLI — `main_plot.py`
+## CLI — `scripts/main_plot.py`
 
-`python main_plot.py [--dataset DIR ...] [--filter TEXTO] [--ext png|svg]`
+`python scripts/main_plot.py [--dataset DIR ...] [--filter TEXTO] [--ext png|svg]`
 
 Para cada `arq_sol/*.result` (filtrado por substring), encontra a instância nas pastas de `--dataset`
 (padrão: `dataset/Vrp-Set-A` e todas as `Vrp-Set-*` da raiz) e grava `images/pt/<instancia>.<ext>` e
@@ -66,7 +62,7 @@ Para cada `arq_sol/*.result` (filtrado por substring), encontra a instância nas
 - `is_feasible(routes) -> bool` (imprime o motivo)
 - `plot(routes=None, edges=None, clear_edges=True, stop=True, sleep_time=0.01, nome=None, language="pt")`
 
-### `main.runner(heuristica_name, arq, file, ..., alpha, beta, patience, seed, ag_generations) -> list`
+### `main.runner(heuristica_name, arq, file, ..., alpha, beta, patience, seed, init_routes, trace) -> list`
 Resolve uma instância e devolve a linha do CSV (grava em `arq` se informado).
 
 ### `heuristicas.Heuristicas(cvrp: CVRP, plot=False)`
@@ -78,11 +74,6 @@ Resolve uma instância e devolve a linha do CSV (grava em `arq` se informado).
 - Vizinhanças `swap`, `replace`, `two_opt_star`, `intra_route`: `(route, cost) -> (changed, cost)`,
   **modificam `route` in-place** e fazem `assert is_feasible`.
 
-### `tsp.two_opt(route, mat)`, `tsp.three_opt(route, mat) -> bool`
-In-place; `mat` é a matriz em listas (`cvrp.cl`); retornam se houve mudança.
-`tsp.three_opt_np(route, cmat) -> bool | None`: mesma sequência de movimentos com numpy (`cmat` =
-`cvrp.c`, simétrica); devolve `None` para rotas com menos de 30 nós (use `three_opt`).
-
 ### AG memético — `memetic_ga.MemeticGA(heuristicas, rank, pop_size=20, mutation_rate=0.3, elimination_rate=0.3, penalized=None, split_rate=0.5)`
 - `add(cost, routes) -> bool`, `best`, `crossover(a, b, require_feasible=True)`, `giant_tour(routes)`,
   `order_crossover(tour_a, tour_b)`, `split(tour)`, `mutate(routes)`, `make_child()`,
@@ -92,12 +83,3 @@ In-place; `mat` é a matriz em listas (`cvrp.cl`); retornam se houve mudança.
 - `run(routes, scale=1.0) -> (routes, feasible)`, `repair(routes)`, `educate(routes, repair_rate=0.5)
   -> routes | None`, `record(routes)` (adapta `pq`/`pl`), `eliminate_route(sol, cost, rank, attempts=2)`.
 - `Heuristicas.eliminate_route(sol, cost, rank=None, attempts=3)`, `Heuristicas._insert_all(routes, customers)`.
-
-### AG antigo (`--ag_legacy`)
-- `CVRPInfo(data_file, debug=False)` — instância 1-based.
-- `CVRPAdvancedGA(info, num_populations, total_iters)` — `.step() -> Solution`, `.best_solution`.
-- `CVRPRunnerAg(algorithm, iterations).run() -> Solution | None`.
-- `Route.cast_list_int() -> list[int]`.
-
-### `assignment.assignment(C: np.matrix) -> (dcost, x, v, u)`
-Não utilizado.

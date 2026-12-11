@@ -9,19 +9,14 @@ raiz). Há um `__init__.py` vazio na raiz, mas o código não é usado como paco
 
 | Módulo | Responsabilidade | Depende de |
 |---|---|---|
-| `main.py` | CLI, descoberta de instâncias, orquestração AG→ACO, tempo, escrita do CSV | todos abaixo |
-| `cvrp.py` — `CVRP` | Carrega `.vrp` (tsplib95), matriz `c` arredondada (lazy), `route_cost`, `is_feasible`, `plot` | tsplib95, numpy, scipy, networkx, matplotlib |
-| `heuristicas.py` — `Heuristicas` | ACO (`ant_colony`, `_ant_run`, `_reinforcement`), Busca Tabu (`tabu_search`, `_shake`, `_is_tabu`), `VND` e vizinhanças | `cvrp`, `tsp`, tqdm (importado, não usado) |
-| `tsp.py` | `two_opt`, `three_opt` e `three_opt_np` (vetorizado, mesmo resultado) intra-rota (in-place) | numpy |
-| `memetic_ga.py` | AG memético (`--AG`): população de soluções do ACO, cruzamento por setor e OX + Split, mutação, educação, eliminação de rota | `heuristicas`, `penalized_search` (via instância) |
-| `penalized_search.py` | `PenalizedSearch`: busca local com penalidade adaptativa para capacidade/comprimento, reparo, eliminação de rota penalizada | `heuristicas` (via instância), `tsp` |
-| `cvrp_ag_info.py` | Modelo do AG antigo (`--ag_legacy`): `Route`, `Solution`, `CVRPInfo` (leitura própria, distâncias float, 1-based) | tsplib95 |
-| `cvrp_ag_advancedga.py` | `AGAPopulation` (operadores) e `CVRPAdvancedGA` (multi-população) | `cvrp_ag_algorithm` |
-| `cvrp_ag_algorithm.py` | Classe base trivial `CVRPAlgorithm` | — |
-| `cvrp_ag_runner.py` | `CVRPRunnerAg.run` — laço do AG | `future` (`past.builtins`, import não usado) |
-| `main_plot.py` | Lê `arq_sol/*.result` e gera SVGs | `cvrp` |
-| `assignment.py` | Algoritmo de atribuição (tipo Húngaro). **Não é importado por nenhum módulo** | numpy |
-| `custo.py` | Script avulso: recalcula o custo de uma solução fixa da A-n32-k5 (executa ao importar) | numpy, scipy |
+| `main.py` | CLI, descoberta de instâncias, orquestração do ACO (+ AG memético), tempo, escrita do CSV | todos abaixo |
+| `cvrp_aco/cvrp.py` — `CVRP` | Carrega `.vrp` (tsplib95), matriz `c` arredondada (lazy), `route_cost`, `is_feasible`, `plot` | tsplib95, numpy, scipy, networkx, matplotlib |
+| `cvrp_aco/heuristicas.py` — `Heuristicas` | ACO (`ant_colony`, `_ant_run`, `_reinforcement`), Busca Tabu (`tabu_search`, `_shake`, `_is_tabu`), `VND` e vizinhanças | `cvrp`, `ls_kernels`, `memetic_ga`, `penalized_search` |
+| `cvrp_aco/memetic_ga.py` | AG memético (`--AG`): população de soluções do ACO, cruzamento por setor e OX + Split, mutação, educação, eliminação de rota | `heuristicas`, `penalized_search` (via instância) |
+| `cvrp_aco/penalized_search.py` | `PenalizedSearch`: busca local com penalidade adaptativa para capacidade/comprimento, reparo, eliminação de rota penalizada | `heuristicas` (via instância), `ls_kernels` |
+| `cvrp_aco/ls_kernels.py` | Kernels numba exatos (intra-rota, passada da busca penalizada, Split); ADR 0005 | numba, numpy |
+| `scripts/pyvrp_baseline.py` | Referência: HGS do PyVRP no mesmo modelo | pyvrp, `cvrp` |
+| `scripts/main_plot.py` | Lê `arq_sol/*.result` e gera SVGs | `cvrp` |
 
 ### Fluxo de execução (`python main.py`)
 
@@ -31,45 +26,28 @@ flowchart TD
     B --> C[cria analise/analise_Ant_<ACO|AG_ACO>_<timestamp>.csv]
     C --> D{para cada instância}
     D --> E[CVRP + Heuristicas, semente]
-    E --> F[AG se --AG: CVRPRunnerAg → CVRPAdvancedGA]
-    F --> G[converte rotas 1-based → 0-based]
-    G --> H[Heuristicas.ant_colony]
+    E --> F[--init_routes: rotas salvas como solução inicial]
+    F --> H[Heuristicas.ant_colony; --AG: população inicial do AG memético]
     H --> I[por iteração: N formigas sequenciais → _ant_run vetorizado]
-    I --> J[VND em cada formiga; tabu_search na melhor da iteração]
+    I --> J[VND em cada formiga; tabu_search na melhor; filhos do AG memético]
     J --> K[evaporação + reforço por ranking, limites MAX-MIN]
     K --> H
     H --> L[append linha no CSV]
 ```
 
-### Dois modelos de dados paralelos
-
-| Aspecto | Lado ACO (`CVRP`) | Lado AG (`CVRPInfo`) |
-|---|---|---|
-| Índices | 0-based, depósito = 0 | 1-based, depósito = 1 (posição 0 dos vetores = sentinela -1) |
-| Rota | `list[int]` `[0, c1, ..., ck]`, retorno implícito | `Route.route` `[1, c1, ..., ck, 1]` |
-| Solução | `list[list[int]]` | `Solution` com `routes: list[Route]` |
-| Distância | `np.round` da euclidiana (convenção TSPLIB) | euclidiana float |
-| Leitura | `tsplib95.load` | `tsplib95.load` + `open()` não usado |
-
-A ponte é feita em `main.py:83-93` (`cast_list_int` e `-1`). O depósito final duplicado (`[0,...,0]`)
-não é removido na conversão.
-
 ### Problemas arquiteturais identificados
 
-- **Duplicação**: leitura de instância e cálculo de distâncias em `cvrp.py` e `cvrp_ag_info.py`, com
-  regras de arredondamento diferentes.
+- ~~Duplicação de modelos (ACO 0-based × AG antigo 1-based)~~: resolvida na ADR 0007 (AG antigo removido).
 - **Acoplamento**: `main.py` mistura CLI, descoberta de arquivos, orquestração, métricas e I/O de CSV.
   `Heuristicas` concentra ACO, Tabu, VND e vizinhanças (495 linhas) e guarda estado mutável
   (`tabu_list`) no objeto, o que impede rodar tabu em paralelo.
-- **Configuração embutida**: dezenas de constantes mágicas (800 cromossomos, 12 pais, `0.4·ants`,
-  `0.7·ite`, tenure 10, reset 1.01, `q·0.5`, `max_route_len=10`) sem ponto único de configuração.
+- **Configuração embutida**: constantes internas (tenure 10, reset da Busca Tabu, taxas de mutação e
+  eliminação do AG) sem ponto único de configuração.
 - ~~Paralelismo com threads~~ e ~~sem reprodutibilidade~~: resolvidos na ADR 0001 (execução
   sequencial com `--seed`, paralelismo entre instâncias com `--workers`).
-- **Caminhos frágeis**: `main_plot.py` aponta para `dataset/Vrp-Set-Li`, que foi movida para a raiz
-  no commit `7eb2ab1`.
-- **Erros silenciados**: `except: pass`/`break` em `cvrp_ag_runner.py`, `cvrp_ag_advancedga.py`,
-  `main_plot.py`.
-- **Código morto**: `assignment.py`, `custo.py`, `main.calculate_stop_criteria`, `main.cria_arq_plot`.
+- ~~Caminhos frágeis~~: todas as instâncias ficam em `dataset/`; scripts atualizados na ADR 0007.
+- ~~Erros silenciados no AG antigo~~ e ~~código morto~~ (`assignment.py`, `custo.py`, `tsp.py`,
+  `calculate_stop_criteria`, `cria_arq_plot`): removidos na ADR 0007.
 
 ## 2. Arquitetura desejada (proposta)
 
@@ -93,9 +71,9 @@ tests/
 
 | Tema | Atual | Desejado |
 |---|---|---|
-| Organização | scripts na raiz | pacote + `tests/` |
-| Modelo de solução | dois (0-based e 1-based) | um, com adaptador temporário para o AG |
-| Distância | arredondada (ACO) e float (AG) | uma convenção explícita (TSPLIB nint) |
+| Organização | pacote `cvrp_aco/` + `scripts/` (ADR 0007) | + `tests/` |
+| Modelo de solução | um (0-based), desde a ADR 0007 | — |
+| Distância | arredondada (TSPLIB nint) ou ponto fixo ×1000 (Li) | — |
 | Configuração | constantes espalhadas + CLI parcialmente ignorada | dataclass de config, CLI respeitada |
 | Ótimo conhecido | não lido (0) | lido do `.sol`, gap % calculado |
 | Reprodutibilidade | nenhuma | semente por execução registrada no CSV |
