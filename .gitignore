@@ -18,3 +18,7 @@ vcs.xml
 __pycache__/
 *.pyc
 .DS_Store
+
+# Article drafts: keep private (not published in this public repo)
+artigo/Artigo_Gabriel_Cunha____ESWA_Journal_Article_Template/
+artigo/*.tex
