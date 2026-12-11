@@ -23,8 +23,8 @@ código, isso é dito explicitamente.
 ## 2. Orquestração (`main.runner`)
 
 1. Semeia `random` e `numpy` com `--seed` (ou uma semente aleatória, registrada no CSV).
-2. Se `--AG`: executa o AG por `--ag_generations` gerações e converte as rotas para 0-based.
-3. Executa o ACO (com a solução do AG como candidata inicial, se houver).
+2. Se `--init_routes`: lê rotas salvas (0-based) como solução inicial (ADR 0006).
+3. Executa o ACO (com `--AG`, o AG memético roda dentro dele; seção 3).
 4. Grava uma linha no CSV: rotas, custo, tempo, última iteração, ótimo, desvio, gap, semente.
    Com `--workers > 1` as instâncias rodam em processos separados e só o processo pai escreve o CSV.
 
@@ -51,24 +51,6 @@ Usa o mesmo modelo, custos e restrições do ACO (capacidade, comprimento máxim
 - **Integração**: a melhor formiga de cada iteração entra na população; a cada `--ga_every` (1)
   iterações são gerados `--ga_children` (30) filhos; se um filho for melhor que a melhor formiga da
   iteração, ele a substitui (e portanto reforça o feromônio e pode virar a melhor global).
-
-## 3b. AG antigo (`cvrp_ag_*`, `--ag_legacy`)
-
-- `num_populations` populações independentes (`--num_populations`, padrão 5).
-- Cada população: 800 soluções iniciais gulosas-aleatórias (próximo cliente mais próximo do último
-  nó com prob. 0,9, senão do depósito), com no máximo `max_route_len = 10` clientes por rota,
-  respeitando capacidade, melhoradas por troca de nós tipo 2-opt (`steep_improve_route`, até 1000
-  passos). Mantidas num heap por custo.
-- Geração (`AGAPopulation.step`): para os pares entre os 12 melhores; com prob. 0,2 o segundo pai é
-  aleatório (posição ≥ 10). Crossover "biggest overlap" (95%) ou "simple random" (5%), 3 tentativas
-  mantendo o melhor filho; mutação (move um cliente, mesma rota com prob. 0,25); reparo (move um
-  cliente da rota mais carregada para a menos carregada se exceder capacidade); melhoria 2-opt;
-  filho substitui as piores posições do heap.
-- Fitness = custo + penalidade adaptativa quadrática pelo excesso de capacidade, crescente com
-  `iters / total_iters` (`--total_iters`, padrão 100, **usado só na penalidade**).
-- Execução (`CVRPRunnerAg.run`): roda `--ag_generations` gerações (padrão 1). `ValueError`/`IndexError`
-  de operadores interrompem o laço e devolvem a melhor solução até então (com aviso no stdout).
-- A solução do AG pode ser inviável (fitness penalizado permite excesso de capacidade).
 
 ## 4. Colônia de formigas (`Heuristicas.ant_colony`) — MAX-MIN com ranking
 
@@ -108,8 +90,8 @@ Com n ≤ 200 o padrão é a varredura completa, e os resultados de A e B não m
 - Toda formiga: `VND` (ordem aleatória de `swap`, `replace`, `two_opt_star`, `intra_route` com 2-opt
   e 3-opt; primeira melhoria; remove rotas vazias).
 - `intra_route` guarda as rotas que já são ótimo local de 2-opt/3-opt e não as reprocessa (exato:
-  os dois movimentos são determinísticos). Rotas com 30+ nós usam o 3-opt vetorizado
-  (`tsp.three_opt_np`), que faz exatamente a mesma sequência de movimentos.
+  os dois movimentos são determinísticos). O 2-opt/3-opt roda nos kernels numba
+  (`ls_kernels.intra_opt`, ADR 0005), com exatamente a mesma sequência de movimentos do código Python original.
 - Vizinhanças granulares: um par (cliente, vizinho) só é reavaliado se uma das duas rotas mudou desde
   a última avaliação sem melhora daquele cliente (exato: o delta só depende das duas rotas).
 - Melhor formiga da iteração: `tabu_search(ls_iters, k, tenure, reset_factor=1.01)`:

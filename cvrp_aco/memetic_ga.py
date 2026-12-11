@@ -7,7 +7,7 @@ instance has one, maximum route length).
 Operators:
 - crossover: sector route exchange. A random route of parent B plus its angular neighbours (around
   the depot) are copied whole into parent A, after removing their customers from A's routes. This is
-  the "biggest overlap" idea of the legacy GA (cvrp_ag_advancedga.py) adapted to keep feasibility.
+  the "biggest overlap" idea of the original GA of this project (removed; ADR 0007) adapted to keep feasibility.
 - crossover (alternative, `split_rate`): order crossover (OX) on the parents' giant tours (routes
   sorted by angle around the depot, customers concatenated) followed by Split, the optimal division
   of the tour into routes (soft limits: excess load/length charged with the current penalties).
@@ -22,7 +22,7 @@ from copy import deepcopy
 
 import numpy as np
 
-import ls_kernels
+from cvrp_aco import ls_kernels
 
 
 class MemeticGA:

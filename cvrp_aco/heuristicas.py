@@ -4,9 +4,8 @@ from copy import deepcopy
 
 import numpy as np
 
-import ls_kernels
-import tsp
-from cvrp import CVRP
+from cvrp_aco import ls_kernels
+from cvrp_aco.cvrp import CVRP
 
 # Moves must improve by more than this to be accepted (costs are integers, so any real gain qualifies)
 EPS = 1e-3
@@ -45,7 +44,6 @@ class Heuristicas:
     # Hot loops read the cost matrix through `cvrp.cl` (nested lists) for speed.
 
     def intra_route(self, route, cost=0):
-        c = self.cvrp.cl
         cmat = self._c_np
         chg = False
         done = self._intra_done
@@ -485,7 +483,7 @@ class Heuristicas:
                 c_vi_vni = c[vi][vni]
                 if L is not None:
                     pla = plen[a]
-                    len_a, hl_a, tl_a = pla[-1], pla[i], pla[-1] - pla[i + 1]
+                    hl_a, tl_a = pla[i], pla[-1] - pla[i + 1]
                 for u in nb[vi]:
                     b = where_r[u]
                     if b == a or (not full and stamp[b] <= t):
@@ -636,7 +634,7 @@ class Heuristicas:
         best_sol = sol
         current_sol = deepcopy(best_sol)
         current_cost = best_cost
-        for i in range(ite):
+        for _ in range(ite):
             current_cost, current_sol = self._shake(current_sol, current_cost, k, tenure)
             current_cost, current_sol = self.VND(current_sol, current_cost)
             if best_cost > current_cost:
@@ -654,7 +652,7 @@ class Heuristicas:
     def _insert_all(self, routes, customers):
         """Cheapest feasible insertion (capacity and length) of each customer, largest demand first.
         Modifies `routes`; returns False if some customer fits nowhere."""
-        c, d, q, L = self.cvrp.cl, self.cvrp.dl, self.cvrp.q, self.L
+        d, q, L = self.cvrp.dl, self.cvrp.q, self.L
         load = [sum(d[v] for v in r) for r in routes]
         rlen = [self._rlen(r) for r in routes] if L is not None else None
         for v in sorted(customers, key=lambda x: -d[x]):
@@ -852,13 +850,13 @@ class Heuristicas:
 
         ps = None
         if penalty:
-            from penalized_search import PenalizedSearch
+            from cvrp_aco.penalized_search import PenalizedSearch
             ps = PenalizedSearch(self)
 
         population = None
         if ga:
             # Initial population: randomized constructions (heuristic only) + VND, then evolution
-            from memetic_ga import MemeticGA
+            from cvrp_aco.memetic_ga import MemeticGA
             population = MemeticGA(self, rank, pop_size=ga_pop, penalized=ps, split_rate=split_rate)
             population.add(best_cost, best_route)
             while len(population.population) < ga_pop and (deadline is None or elapsed() < deadline):

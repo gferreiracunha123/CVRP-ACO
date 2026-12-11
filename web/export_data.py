@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from cvrp import CVRP  # noqa: E402
+from cvrp_aco.cvrp import CVRP  # noqa: E402
 from main import read_routes_file  # noqa: E402
 
 DEFAULT_DATASETS = ["dataset/Vrp-Set-A", "dataset/Vrp-Set-B", "dataset/Vrp-Set-Li", "dataset/Vrp-Set-D",

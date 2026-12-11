@@ -7,7 +7,7 @@
 
 ### Instâncias `.vrp` (TSPLIB/CVRPLIB)
 
-Lidas por `tsplib95.load` em `cvrp.py:36` e `cvrp_ag_info.py:98`. Campos usados:
+Lidas por `tsplib95.load` em `cvrp_aco/cvrp.py` (`CVRP.__init__`). Campos usados:
 
 | Campo | Uso |
 |---|---|
@@ -29,7 +29,7 @@ Formato CVRPLIB: linhas `Route #i: c1 c2 ...` (clientes 1-based, sem depósito) 
 Lidos por `CVRP.read_optimal_value` (linha `Cost N`) para preencher `Valor Otimo` e `Gap (%)`.
 Prefixos de ordem no nome do `.vrp` são removidos na busca (`1-Li_21.vrp` → `Li_21.sol`).
 
-### Limites de comprimento de rota — `Vrp-Set-Li/route_length_limits.csv`
+### Limites de comprimento de rota — `dataset/Vrp-Set-Li/route_length_limits.csv`
 
 Os `.vrp` do conjunto Li não trazem o campo `DISTANCE`, mas as instâncias têm comprimento máximo
 por rota. A tabela (`name, capacity, max_route_length, source`) foi extraída da tese de F. Li (2005,
@@ -39,7 +39,7 @@ conferem com os `.vrp` e todas as rotas das soluções `.sol` respeitam os limit
 ### Localização
 
 `main.py --dataset <pasta> [<pasta> ...]` lê os `.vrp` da pasta e das subpastas imediatas
-(padrão: `dataset`, que contém só `Vrp-Set-A`). Os demais conjuntos ficam na raiz (`Vrp-Set-B` etc.).
+(padrão: `dataset`, que contém todos os conjuntos: `dataset/Vrp-Set-A`, `dataset/Vrp-Set-B`, …, `dataset/XL`).
 
 ## Saída
 
@@ -69,8 +69,8 @@ gerados por **versões anteriores** do código e/ou editados manualmente [não c
 
 Uma linha CSV com a string da lista de rotas 0-based, ex.: `"[[0, 26, 7, ...], [0, 20, ...]]"`.
 Gerado por `main.py --save_routes` (`save_best_routes`): o arquivo só é sobrescrito se a nova solução
-for melhor pela chave `(rotas acima de k, custo)` que a existente (ou se a existente for inválida). Lido por `main_plot.py` com `ast.literal_eval`.
+for melhor pela chave `(rotas acima de k, custo)` que a existente (ou se a existente for inválida). Lido por `scripts/main_plot.py` com `ast.literal_eval`.
 
 ### Gráficos — `images/pt/*.png`, `images/in/*.png`
 
-Gerados por `main_plot.py` via `CVRP.plot(..., stop=False, ext=...)` com legenda "Rota"/"Route". Cores aleatórias por rota.
+Gerados por `scripts/main_plot.py` via `CVRP.plot(..., stop=False, ext=...)` com legenda "Rota"/"Route". Cores aleatórias por rota.

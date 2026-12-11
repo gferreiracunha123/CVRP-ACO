@@ -33,6 +33,7 @@ Efeito em resultados, compatibilidade com CSVs anteriores, trabalho futuro.
 | [0004](0004-busca-penalizada-split-desempenho.md) | Busca penalizada, OX + Split e aceleração exata da busca local | aceita |
 | [0005](0005-numba-busca-local-e-referencia-pyvrp.md) | Kernels numba exatos na busca local e referência PyVRP (HGS) | aceita |
 | [0006](0006-xl-retomada-e-trace.md) | Conjunto XL: retomada a partir de rotas salvas e registro de convergência | aceita |
+| [0007](0007-remocao-ag-antigo-e-codigo-morto.md) | Remoção do AG antigo e de código sem uso; pacote `cvrp_aco/` | aceita |
 
 ## Decisões implícitas identificadas no código (não registradas, [não confirmado] pelo autor)
 

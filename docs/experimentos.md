@@ -53,13 +53,13 @@ Cada mudança que altera a busca foi validada antes de ser adotada:
 
 1. Rodada oficial, semente 1, 9 processos em paralelo, ~29 s por instância:
    ```bash
-   python main.py --dataset dataset/Vrp-Set-A Vrp-Set-B --elitist --AG --save_routes --seed 1 --workers 9
+   python main.py --dataset dataset/Vrp-Set-A dataset/Vrp-Set-B --elitist --AG --save_routes --seed 1 --workers 9
    ```
    Resultado: 41/46 ótimos.
 2. Nas 5 restantes (A-n61-k9, A-n65-k9, A-n80-k10, B-n50-k8, B-n68-k9): sementes 2–9, mais iterações,
    2 em paralelo, 3–15 min cada:
    ```bash
-   python main.py --dataset dataset/Vrp-Set-A Vrp-Set-B --file A-n61-k9 --elitist --AG --save_routes \
+   python main.py --dataset dataset/Vrp-Set-A dataset/Vrp-Set-B --file A-n61-k9 --elitist --AG --save_routes \
        --ite 500 --patience 200 --seed 2
    ```
    Todas fecharam (cada uma em 2 a 7 das 8 sementes). Conclusão: uma semente não basta; o ótimo
@@ -71,7 +71,7 @@ Cada mudança que altera a busca foi validada antes de ser adotada:
 2. Rodada oficial: 6 h por instância, semente 1, **12 em paralelo nos 10 núcleos**,
    01/12 22:55 → 02/12 04:55 (6 h de relógio, ~72 h de CPU):
    ```bash
-   python main.py --dataset Vrp-Set-Li --granular 30 --beta 4 --ants 10 --ite 1000000 --patience 1000000 \
+   python main.py --dataset dataset/Vrp-Set-Li --granular 30 --beta 4 --ants 10 --ite 1000000 --patience 1000000 \
        --time_limit 21600 --elitist --AG --save_routes --seed 1 --workers 12
    ```
    Resultado: 4/12 ótimos, gap médio 0,43%.
@@ -88,7 +88,7 @@ Cada mudança que altera a busca foi validada antes de ser adotada:
 2. Teste de 2 min em Loggi-n401-k23 (1,15%), depois rodada oficial: 2 h por instância, semente 1,
    6 em paralelo (02/12 23:31 → 03/12 01:31):
    ```bash
-   python main.py --dataset Vrp-Set-D --file Loggi-n401-k23.vrp --granular 30 --beta 4 --ants 10 \
+   python main.py --dataset dataset/Vrp-Set-D --file Loggi-n401-k23.vrp --granular 30 --beta 4 --ants 10 \
        --ite 1000000 --patience 1000000 --time_limit 7200 --elitist --AG --save_routes --seed 1
    ```
    Resultado: gap médio 1,03%.
@@ -139,6 +139,6 @@ avisa); o ótimo declarado (1312 e 1153) coincide com Uchoa et al. (2017) e noss
 ```bash
 conda activate cvrp-env
 # comandos da seção 4 (ajuste --seed e --file); depois:
-python main_plot.py --dataset Vrp-Set-D --filter Loggi     # gráficos PNG
+python scripts/main_plot.py --dataset dataset/Vrp-Set-D --filter Loggi     # gráficos PNG
 python web/export_data.py && open index.html            # animação das rotas
 ```

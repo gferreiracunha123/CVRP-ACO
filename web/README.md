@@ -19,7 +19,7 @@ python web/export_data.py          # A, B, Li e Loggi (Vrp-Set-D) -> data.js (ra
 open index.html                # abre direto do disco, sem servidor
 ```
 
-- `--dataset` e `--filter` escolhem as instâncias (ex.: `--dataset Vrp-Set-D --filter Loggi`).
+- `--dataset` e `--filter` escolhem as instâncias (ex.: `--dataset dataset/Vrp-Set-D --filter Loggi`).
 - Rode o exportador de novo depois de `main.py --save_routes` para ver as rotas novas.
 - O link `index.html#A-n36-k5` abre direto numa instância.
 

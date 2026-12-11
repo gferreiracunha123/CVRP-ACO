@@ -1,9 +1,8 @@
 # Regras de arquitetura
 
 - Leia `docs/architecture.md` antes de mover código entre módulos.
-- Respeite a convenção de cada lado: `CVRP`/`Heuristicas` = 0-based, rota `[0, ...]` com retorno
-  implícito, custos arredondados; AG (`cvrp_ag_*`) = 1-based, rota `[1, ..., 1]`, custos float.
-  Converta explicitamente na fronteira; nunca compare custos dos dois lados diretamente.
+- Convenção única (ADR 0007): 0-based, depósito 0, rota `[0, c1, ...]` com retorno implícito, custos
+  inteiros (`CVRP.cost_scale`). Código novo vai no pacote `cvrp_aco/`; ferramentas em `scripts/`.
 - Vizinhanças e `tsp.*` modificam rotas in-place e devolvem `(changed, cost)`; preserve esse contrato
   ou atualize todos os chamadores (`VND`, `tabu_search`).
 - Não acrescente responsabilidades novas a `main.py` nem a `Heuristicas`; prefira novos módulos

@@ -1,19 +1,22 @@
 """Plot the routes saved in arq_sol/*.result into images/pt and images/in.
 
-Usage: python main_plot.py [--dataset DIR ...] [--filter TEXT] [--ext png|svg]
+Usage: python scripts/main_plot.py [--dataset DIR ...] [--filter TEXT] [--ext png|svg]
 """
 import argparse
 import os
+import sys
 
 import matplotlib
 
 matplotlib.use("Agg")  # file output only; no window needed
 
-from cvrp import CVRP
-from main import read_routes_file
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-DEFAULT_DATASETS = ["dataset/Vrp-Set-A", "Vrp-Set-B", "Vrp-Set-D", "Vrp-Set-E", "Vrp-Set-Li", "Vrp-Set-M",
-                    "Vrp-Set-X"]
+from cvrp_aco.cvrp import CVRP  # noqa: E402
+from main import read_routes_file  # noqa: E402
+
+DEFAULT_DATASETS = ["dataset/Vrp-Set-A", "dataset/Vrp-Set-B", "dataset/Vrp-Set-D", "dataset/Vrp-Set-E", "dataset/Vrp-Set-Li", "dataset/Vrp-Set-M",
+                    "dataset/Vrp-Set-X"]
 
 
 def find_instance(vrp_name, folders):
