@@ -56,3 +56,6 @@ AG inicial: melhor custo 1206621.00
 [trace] t=5359s it=347 cost=1205924.00 routes=1134
 [trace] t=5770s it=369 cost=1205920.00 routes=1134
 [trace] t=5894s it=376 cost=1205919.00 routes=1134
+[trace] t=6024s it=382 cost=1205904.00 routes=1134
+[trace] t=6055s it=384 cost=1205884.00 routes=1134
+[trace] t=6107s it=387 cost=1205851.00 routes=1134
